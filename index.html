@@ -2189,6 +2189,12 @@ hr {
   .results p { max-width: none; margin: 0; }
   .results img { display: block; }
   .results-head { margin: 0 0 16px; }
+  .results-stars { display: flex; justify-content: center; gap: 5px; margin: 0 0 12px; }
+  .results-stars svg { width: 14px; height: 14px; fill: #C89B4B; stroke: #C89B4B; stroke-width: 1.4; stroke-linejoin: round; }
+  .results-stars svg:nth-child(1) { transform: translateY(4px) rotate(-12deg); }
+  .results-stars svg:nth-child(2) { transform: translateY(1px) rotate(-6deg); }
+  .results-stars svg:nth-child(4) { transform: translateY(1px) rotate(6deg); }
+  .results-stars svg:nth-child(5) { transform: translateY(4px) rotate(12deg); }
   /* a thin pen stroke in place of the flat bar */
   .results .results-head h2 em { border-bottom: 0; padding-bottom: 7px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 10' preserveAspectRatio='none'%3E%3Cpath fill='%23262119' d='M1 7.200C30 4.700 74 3 118 3.100c30 .1 56 1.100 81 2.900-27-.6-52-1-81-.9C76 5.200 34 6.300 1 7.200Z'/%3E%3C/svg%3E") center bottom / 100% 10px no-repeat; }
   .results-strip { --edge: max(40px, calc(50% - 500px)); display: flex; overflow-x: auto; overflow-y: hidden; padding: 24px var(--edge); scroll-padding-inline: var(--edge); scroll-snap-type: x proximity; overscroll-behavior-x: contain; scrollbar-width: none; cursor: grab; }
@@ -2230,6 +2236,13 @@ hr {
   .result-replay { position: absolute; display: block; height: auto; object-fit: cover; pointer-events: none; background: #f4f1ea; }
   .result-replay.is-jay { left: -2.5%; bottom: 5%; width: 41%; aspect-ratio: 560 / 314; border-radius: 5px; box-shadow: 0 0 0 2px #FDFDFC, 0 10px 24px -4px rgba(0,0,0,.55); }
   .result-replay.is-bailey { background: none; left: 0; top: 1.75%; width: 38.96%; aspect-ratio: 560 / 314; border-radius: 4px; }
+  /* registrations inbox: a still strip of the real rows, rolled upward behind her */
+  .result-inbox { position: absolute; left: 62.18%; top: 0; width: 37.83%; height: 63.93%; overflow: hidden; border-radius: 4px; background: #dfe0e8; box-shadow: 0 0 0 .5px rgba(38,33,25,.1), 0 5px 12px -2px rgba(38,33,25,.3); }
+  .result-inbox i { display: block; width: 100%; aspect-ratio: 560 / 1680; background: url("assets/inbox-roll.webp") 0 0 / 100% 50% repeat-y; animation: inbox-roll 12s linear infinite paused; }
+  .result-inbox.is-live i { animation-play-state: running; }
+  @keyframes inbox-roll { to { transform: translateY(-50%); } }
+  .result-front { pointer-events: none; }
+  @media (prefers-reduced-motion: reduce){ .result-inbox i { animation: none; } }
   .results .result-who { font-size: 16px; line-height: 1.5; margin-top: 16px; color: var(--umber); }
   .result-by { display: flex; align-items: center; gap: 12px; margin-top: 16px; }
   .results .result-by .result-who { margin-top: 0; }
@@ -2385,6 +2398,7 @@ hr {
   <section class="results" id="case-studies" aria-labelledby="case-studies-title">
     <div class="wrap">
       <div class="plan-head results-head">
+        <div class="results-stars" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10.0 1.2L12.5 6.9L18.7 7.6L14.1 11.7L15.4 17.8L10.0 14.7L4.6 17.8L5.9 11.7L1.3 7.6L7.5 6.9Z"/></svg><svg viewBox="0 0 20 20"><path d="M10.0 1.2L12.5 6.9L18.7 7.6L14.1 11.7L15.4 17.8L10.0 14.7L4.6 17.8L5.9 11.7L1.3 7.6L7.5 6.9Z"/></svg><svg viewBox="0 0 20 20"><path d="M10.0 1.2L12.5 6.9L18.7 7.6L14.1 11.7L15.4 17.8L10.0 14.7L4.6 17.8L5.9 11.7L1.3 7.6L7.5 6.9Z"/></svg><svg viewBox="0 0 20 20"><path d="M10.0 1.2L12.5 6.9L18.7 7.6L14.1 11.7L15.4 17.8L10.0 14.7L4.6 17.8L5.9 11.7L1.3 7.6L7.5 6.9Z"/></svg><svg viewBox="0 0 20 20"><path d="M10.0 1.2L12.5 6.9L18.7 7.6L14.1 11.7L15.4 17.8L10.0 14.7L4.6 17.8L5.9 11.7L1.3 7.6L7.5 6.9Z"/></svg></div>
         <div class="icp"><span class="rule"></span><span>Case study highlights</span><span class="rule"></span></div>
         <h2 id="case-studies-title">A few of our <em>launches</em></h2>
       </div>
@@ -2413,7 +2427,9 @@ hr {
             <p class="result-num">$350K+</p>
           </div>
           <div class="result-pic">
-            <img class="result-scene" src="assets/scene-creator-5.webp" alt="Bailey Vann beside her live event replay and ThriveCart totals: $77,572.69 and $40,225.00 gross revenue, 27 orders with $26,065.98 net revenue, and an inbox full of WebinarJam registrations." width="1280" height="740" loading="lazy" draggable="false">
+            <img class="result-scene" src="assets/scene-creator-6.webp" alt="Bailey Vann beside her live event replay and ThriveCart totals: $77,572.69 and $40,225.00 gross revenue, 27 orders with $26,065.98 net revenue, and an inbox full of WebinarJam registrations." width="1280" height="740" loading="lazy" draggable="false">
+            <div class="result-inbox" aria-hidden="true"><i></i></div>
+            <img class="result-scene result-front" src="assets/cutout-creator-2.webp" alt="" width="1280" height="740" loading="lazy" draggable="false">
             <video class="result-replay is-bailey" data-src="assets/replay-bailey.mp4" aria-label="Bailey Vann presenting live in her event replay" muted loop playsinline disablepictureinpicture preload="none" width="560" height="314"></video>
           </div>
           <div class="result-by">
@@ -4277,6 +4293,10 @@ hr {
       });
     }, { threshold: 0.25 });
     clips.forEach(function (v) { see.observe(v); });
+    var inbox = document.querySelector('.result-inbox');
+    if (inbox) new IntersectionObserver(function (list) {
+      inbox.classList.toggle('is-live', list[list.length - 1].isIntersecting);
+    }, { threshold: 0.25 }).observe(inbox);
   })();
 </script>
 <script>
