@@ -2192,6 +2192,13 @@ hr {
   .results-strip:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
   .results-track { flex: none; display: flex; gap: var(--gap); }
   .result { flex: none; width: var(--card); scroll-snap-align: start; }
+  /* the end of the row: only the words, level with the pictures, with a pen stroke that draws itself */
+  .results-last { margin-top: 182px; height: 268px; display: flex; align-items: center; justify-content: center; }
+  .results .results-last p { font-family: 'Olivera', var(--font-display); font-size: 50px; line-height: 1.1; white-space: nowrap; -webkit-text-stroke: .8px currentColor; }
+  .results-last span { position: relative; display: inline-block; }
+  .results-last span::after { content: ""; position: absolute; left: 0; right: 0; bottom: -12px; height: 11px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 10' preserveAspectRatio='none'%3E%3Cpath fill='%23262119' d='M1 7.200C30 4.700 74 3 118 3.100c30 .1 56 1.100 81 2.900-27-.6-52-1-81-.9C76 5.200 34 6.300 1 7.200Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; animation: results-stroke 7s cubic-bezier(.6,0,.3,1) infinite; }
+  @keyframes results-stroke { 0% { clip-path: inset(0 100% 0 0); } 20%, 80% { clip-path: inset(0); } 100% { clip-path: inset(0 0 0 100%); } }
+  @media (prefers-reduced-motion: reduce) { .results-last span::after { animation: none; } }
   .results-nav { display: flex; justify-content: center; gap: 10px; margin-top: 12px; }
   .results-nav button { width: 44px; height: 44px; padding: 0; display: grid; place-items: center; background: none; border: 1.5px solid var(--ink); border-radius: 2px; color: var(--ink); cursor: pointer; }
   .results-nav button:disabled { opacity: .28; cursor: default; }
@@ -2228,6 +2235,8 @@ hr {
     .result-pic { margin-top: 14px; }
     .result-video svg { width: 46px; }
     .results .result-who { font-size: 14px; }
+    .results-last { margin-top: 0; height: calc(var(--card) * .9035 + 18px); }
+    .results .results-last p { font-size: calc(var(--card) * .115); }
     .result-by { gap: 10px; }
     .result-mark { width: 36px; height: 36px; }
   }
@@ -2421,14 +2430,8 @@ hr {
           </div>
           <p class="result-who"><b>Past speakers from Google and Meta</b><br>Online event, name kept private</p>
         </div>
-        <div class="result">
-          <div class="result-top">
-            <p class="result-say">More on the way.</p>
-          </div>
-          <div class="result-pic">
-            <img class="result-teaser" src="assets/proof-teaser-next.jpg" alt="Three sales pages and a workshop slide, with every name and face pixelated." width="1280" height="720" loading="lazy" draggable="false">
-          </div>
-          <p class="result-who"><b>Concept pages and slides we made</b><br>Names kept private</p>
+        <div class="result results-last">
+          <p>More <span>on the way</span></p>
         </div>
       </div>
     </div>
