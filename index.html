@@ -2198,6 +2198,8 @@ hr {
   .results p { max-width: none; margin: 0; }
   .results img { display: block; }
   .results-head { margin: 0 0 16px; }
+  /* a thin pen stroke in place of the flat bar */
+  .results .results-head h2 em { border-bottom: 0; padding-bottom: 7px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 10' preserveAspectRatio='none'%3E%3Cpath fill='%23262119' d='M1 7.200C30 4.700 74 3 118 3.100c30 .1 56 1.100 81 2.900-27-.6-52-1-81-.9C76 5.200 34 6.300 1 7.200Z'/%3E%3C/svg%3E") center bottom / 100% 10px no-repeat; }
   .results-strip { --edge: max(40px, calc(50% - 500px)); display: flex; overflow-x: auto; overflow-y: hidden; padding: 24px var(--edge); scroll-padding-inline: var(--edge); scroll-snap-type: x proximity; overscroll-behavior-x: contain; scrollbar-width: none; cursor: grab; }
   .results-strip::-webkit-scrollbar { display: none; }
   .results-strip.is-dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; -webkit-user-select: none; }
