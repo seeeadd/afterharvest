@@ -1986,7 +1986,7 @@ hr {
   /* ---------- THE FLOCK ----------
      Page-level, so the birds range the whole document and follow you down it.
      Each carries a perched pose plus twelve wing phases on separate canvases. */
-  .flock { position: absolute; left: 0; top: 0; width: 100%; z-index: 7; pointer-events: none; }
+  .flock { position: absolute; left: 0; top: 0; width: 100%; z-index: 7; pointer-events: none; overflow-x: clip; }   /* clip: a bird flying past the edge must not widen the page */
   .flyer { position: absolute; left: 0; top: 0; will-change: transform; pointer-events: auto; cursor: pointer;
     filter: drop-shadow(0 2px 3px rgba(122,96,64,0.18)); }
   .flyer canvas { display: block; }

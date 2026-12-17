@@ -1988,7 +1988,7 @@ hr {
   /* ---------- THE FLOCK ----------
      Page-level, so the birds range the whole document and follow you down it.
      Each carries a perched pose plus twelve wing phases on separate canvases. */
-  .flock { position: absolute; left: 0; top: 0; width: 100%; z-index: 7; pointer-events: none; }
+  .flock { position: absolute; left: 0; top: 0; width: 100%; z-index: 7; pointer-events: none; overflow-x: clip; }   /* clip: a bird flying past the edge must not widen the page */
   .flyer { position: absolute; left: 0; top: 0; will-change: transform; pointer-events: auto; cursor: pointer;
     filter: drop-shadow(0 2px 3px rgba(122,96,64,0.18)); }
   .flyer canvas { display: block; }
@@ -2466,11 +2466,11 @@ hr {
         <div class="result results-last">
           <div class="next-row" aria-hidden="true"><div class="next-move">
             <img src="assets/soon-1.webp" alt="" width="640" height="400" loading="lazy" draggable="false">
-            <video class="next-call" data-src="assets/soon-call.mp4" poster="assets/soon-call.jpg" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" width="480" height="300"></video>
+            <video class="next-call" data-src="assets/soon-call-3.mp4" poster="assets/soon-call-3.jpg" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" width="480" height="300"></video>
             <img src="assets/soon-2.webp" alt="" width="640" height="400" loading="lazy" draggable="false">
             <img src="assets/soon-3.webp" alt="" width="640" height="400" loading="lazy" draggable="false">
             <img src="assets/soon-1.webp" alt="" width="640" height="400" loading="lazy" draggable="false">
-            <video class="next-call" data-src="assets/soon-call.mp4" poster="assets/soon-call.jpg" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" width="480" height="300"></video>
+            <video class="next-call" data-src="assets/soon-call-3.mp4" poster="assets/soon-call-3.jpg" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" width="480" height="300"></video>
             <img src="assets/soon-2.webp" alt="" width="640" height="400" loading="lazy" draggable="false">
             <img src="assets/soon-3.webp" alt="" width="640" height="400" loading="lazy" draggable="false">
           </div></div>
