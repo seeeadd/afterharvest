@@ -2206,9 +2206,6 @@ hr {
   .results-strip:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
   .results-track { flex: none; display: flex; gap: var(--gap); }
   .result { flex: none; width: var(--card); scroll-snap-align: start; }
-  /* sits level with the pictures, so it reads as the end of the row */
-  .results-more { flex: none; width: 300px; margin-top: 182px; height: 268px; display: flex; flex-direction: column; justify-content: center; scroll-snap-align: end; }
-  .results .results-more-say { font-size: 24px; font-weight: 500; line-height: 1.35; max-width: 250px; }
   .results-nav { display: flex; justify-content: center; gap: 10px; margin-top: 12px; }
   .results-nav button { width: 44px; height: 44px; padding: 0; display: grid; place-items: center; background: none; border: 1.5px solid var(--ink); border-radius: 2px; color: var(--ink); cursor: pointer; }
   .results-nav button:disabled { opacity: .28; cursor: default; }
@@ -2244,8 +2241,6 @@ hr {
     .results .result-num { font-size: calc(var(--card) * .165); margin: 10px 0 6px -1px; }
     .result-pic { margin-top: 14px; }
     .result-video svg { width: 46px; }
-    .results-more { width: var(--card); margin-top: 0; height: calc(var(--card) * .9035 + 18px); text-align: center; }
-    .results .results-more-say { font-size: 21px; margin: 0 auto; max-width: 230px; }
     .results .result-who { font-size: 14px; }
     .result-by { gap: 10px; }
     .result-mark { width: 36px; height: 36px; }
@@ -2440,8 +2435,14 @@ hr {
           </div>
           <p class="result-who"><b>Past speakers from Google and Meta</b><br>Online event, name kept private</p>
         </div>
-        <div class="results-more">
-          <p class="results-more-say">More on the way.</p>
+        <div class="result">
+          <div class="result-top">
+            <p class="result-say">More on the way.</p>
+          </div>
+          <div class="result-pic">
+            <img class="result-teaser" src="assets/proof-teaser-next.jpg" alt="Three people, pixelated." width="1280" height="720" loading="lazy" draggable="false">
+          </div>
+          <p class="result-who"><b>In talks now</b><br>Names kept private</p>
         </div>
       </div>
     </div>
