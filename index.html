@@ -2208,19 +2208,38 @@ hr {
   .next-row { --tile: calc(var(--card) * .385); width: calc(var(--card) + clamp(0px, 50vw - 520px, 240px)); overflow: hidden; padding: 8px 0 30px; margin-bottom: -30px;
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 38%, rgba(0,0,0,.45) 66%, transparent 97%); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 38%, rgba(0,0,0,.45) 66%, transparent 97%); }
   .next-move { display: flex; width: max-content; animation: next-arrive 85s linear infinite; }
-  .results-next ~ .next-row .next-move { animation-duration: 82s; animation-delay: -30s; }
+  .results-next ~ .next-row .next-move { animation-duration: 108s; animation-delay: -18s; }
   .next-move img, .next-move video { flex: none; width: var(--tile); height: auto; margin-right: 14px; border-radius: 4px; box-shadow: 0 0 0 1px rgba(38,33,25,.07), 0 12px 26px -10px rgba(38,33,25,.28); }
   .next-move video { display: block; aspect-ratio: 8 / 5; object-fit: cover; pointer-events: none; }
   @keyframes next-arrive { to { transform: translateX(-50%); } }
   .results-next { position: relative; text-align: center; padding: calc(var(--card) * .055) 0 calc(var(--card) * .045); }
   .results .results-next .result-num { font-size: calc(var(--card) * .146); line-height: 1; margin: 8px 0 0; background: linear-gradient(90deg, #262119 34%, #8A4A2A 66%, #D6A044 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
   @media (prefers-reduced-motion: reduce) { .next-move { animation: none; } }
-  .results-nav { display: flex; justify-content: center; gap: 10px; margin-top: 12px; }
-  .results-nav button { width: 44px; height: 44px; padding: 0; display: grid; place-items: center; background: none; border: 1.5px solid var(--ink); border-radius: 2px; color: var(--ink); cursor: pointer; }
+  .results-nav { display: flex; justify-content: center; align-items: center; gap: 18px; margin-top: 14px; }
+  .results-nav button { padding: 0; display: grid; place-items: center; background: none; border: 0; color: var(--ink); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .results-nav button[data-go] { width: 64px; height: 64px; border: 1.5px solid var(--ink); border-radius: 2px; }
   .results-nav button:disabled { opacity: .28; cursor: default; }
   .results-nav button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
   .results-nav[hidden] { display: none; }
-  .results-nav svg { width: 18px; height: 18px; }
+  .results-nav svg { width: 26px; height: 26px; }
+  /* at the last card the arrow becomes an infinity sign: it draws itself in, then a gold light keeps travelling round it */
+  .results-nav [data-go="1"] svg { grid-area: 1 / 1; transition: opacity .25s; }
+  .results-nav .loop { width: 40px; height: 24px; opacity: 0; }
+  .results-nav .loop path { stroke-dasharray: 100; stroke-dashoffset: 100; }
+  .results-nav .loop .glint { stroke: #C89B4B; stroke-dasharray: 16 84; stroke-dashoffset: 0; opacity: 0; }
+  .results-nav .is-end svg:not(.loop) { opacity: 0; }
+  .results-nav .is-end .loop { opacity: 1; }
+  .results-nav .is-end .loop path:first-child { stroke-dashoffset: 0; transition: stroke-dashoffset .9s cubic-bezier(.4,0,.2,1) .1s; }
+  .results-nav .is-end .loop .glint { opacity: 1; transition: opacity .4s 1s; animation: loop-round 3.4s linear infinite; }
+  @keyframes loop-round { to { stroke-dashoffset: -100; } }
+  .results-dots { display: flex; }
+  .results-dots button { width: 26px; height: 44px; }
+  .results-dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--ink); opacity: .22; transition: opacity .25s, transform .25s; }
+  .results-dots [aria-current] i { opacity: 1; transform: scale(1.25); }
+  /* a small push to the right, then a rest: there is more this way */
+  .results-nav [data-go="1"]:not(.is-end) svg:not(.loop) { animation: more-nudge 2.6s ease-in-out infinite; }
+  @keyframes more-nudge { 0%, 52%, 100% { transform: none; } 64% { transform: translateX(8px); } 76% { transform: none; } 86% { transform: translateX(5px); } }
+  @media (prefers-reduced-motion: reduce) { .results-nav [data-go="1"]:not(.is-end) svg:not(.loop), .results-nav .is-end .loop .glint { animation: none; } .results-nav .is-end .loop path:first-child { transition: none; } .results-dots i { transition: none; } }
   .result-top { height: 162px; display: flex; flex-direction: column; justify-content: flex-end; }
   .result-shot { border-radius: 3px; box-shadow: 0 1px 2px rgba(38,33,25,.10), 0 6px 20px rgba(38,33,25,.06); }
   .result-post { width: 100%; height: auto; }
@@ -2480,9 +2499,11 @@ hr {
           </div>
           <div class="next-row" aria-hidden="true"><div class="next-move">
             <img src="assets/soon-6.webp" alt="" width="640" height="400" loading="lazy" draggable="false">
+            <video class="next-call" data-src="assets/soon-call-b.mp4" poster="assets/soon-call-b.jpg" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" width="480" height="300"></video>
             <img src="assets/soon-4.webp" alt="" width="640" height="400" loading="lazy" draggable="false">
             <img src="assets/soon-5.webp" alt="" width="640" height="400" loading="lazy" draggable="false">
             <img src="assets/soon-6.webp" alt="" width="640" height="400" loading="lazy" draggable="false">
+            <video class="next-call" data-src="assets/soon-call-b.mp4" poster="assets/soon-call-b.jpg" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" width="480" height="300"></video>
             <img src="assets/soon-4.webp" alt="" width="640" height="400" loading="lazy" draggable="false">
             <img src="assets/soon-5.webp" alt="" width="640" height="400" loading="lazy" draggable="false">
           </div></div>
@@ -2491,7 +2512,8 @@ hr {
     </div>
     <div class="results-nav" hidden>
       <button type="button" data-go="-1" aria-label="Previous case study"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 9H3M8 4 3 9l5 5"/></svg></button>
-      <button type="button" data-go="1" aria-label="Next case study"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></button>
+      <div class="results-dots"></div>
+      <button type="button" data-go="1" aria-label="Next case study"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg><svg class="loop" viewBox="0 0 30 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path pathLength="100" d="M15 9C12.5 5.5 10.3 4 7.8 4a5 5 0 0 0 0 10c2.5 0 4.7-1.5 7.2-5s4.7-5 7.2-5a5 5 0 0 1 0 10c-2.5 0-4.7-1.5-7.2-5z"/><path class="glint" pathLength="100" d="M15 9C12.5 5.5 10.3 4 7.8 4a5 5 0 0 0 0 10c2.5 0 4.7-1.5 7.2-5s4.7-5 7.2-5a5 5 0 0 1 0 10c-2.5 0-4.7-1.5-7.2-5z"/></svg></button>
     </div>
   </section>
 
@@ -4307,29 +4329,51 @@ hr {
 <script>
   /* ---------- case studies: a row you move yourself ----------
      A plain scroll container, so swiping and arrow keys work without this script.
-     This adds the two arrows and click-and-drag for a mouse. Nothing moves on its own. */
+     This adds the two arrows, the dots, and click-and-drag for a mouse. The row never moves on its own. */
   (function(){
     var strip = document.querySelector('.results-strip'), nav = document.querySelector('.results-nav');
     if (!strip || !nav) return;
     var cards = strip.querySelectorAll('.result');
     var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     var back = nav.querySelector('[data-go="-1"]'), next = nav.querySelector('[data-go="1"]');
+    var dots = nav.querySelector('.results-dots'), stops = [];
 
     function end(){ return strip.scrollWidth - strip.clientWidth; }
+    function stepBy(){ return cards[1].offsetLeft - cards[0].offsetLeft; }
+    // one dot per place the row can stop: a wide screen shows more cards at once, so it has fewer
+    function plot(){
+      var step = stepBy(), last = end(), n = last < 4 ? 1 : Math.ceil(last / step - .05) + 1;
+      if (n !== dots.children.length) {
+        dots.textContent = '';
+        for (var i = 0; i < n; i++) {
+          var b = document.createElement('button'); b.type = 'button'; b.setAttribute('data-stop', i);
+          b.setAttribute('aria-label', 'Go to case study ' + (i + 1) + ' of ' + n);
+          b.appendChild(document.createElement('i')); dots.appendChild(b);
+        }
+      }
+      stops = [].map.call(dots.children, function(d, i){ return Math.min(i * step, last); });
+    }
     function sync(){
       nav.hidden = end() < 4;
+      var near = 0;
+      stops.forEach(function(x, i){ if (Math.abs(x - strip.scrollLeft) < Math.abs(stops[near] - strip.scrollLeft)) near = i; });
+      [].forEach.call(dots.children, function(d, i){ if (i === near) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
       back.disabled = strip.scrollLeft < 4;
-      next.disabled = strip.scrollLeft > end() - 4;
+      var done = strip.scrollLeft > end() - 4;      // the row never ends on a dead button: the last stop leads back to the first
+      next.classList.toggle('is-end', done);
+      next.setAttribute('aria-label', done ? 'Back to the first case study' : 'Next case study');
     }
     nav.addEventListener('click', function(e){
       var b = e.target.closest('button'); if (!b) return;
-      var step = cards[1].offsetLeft - cards[0].offsetLeft;
+      if (b.hasAttribute('data-stop')) { strip.scrollTo({ left: stops[+b.getAttribute('data-stop')], behavior: still ? 'auto' : 'smooth' }); return; }
+      if (b === next && b.classList.contains('is-end')) { strip.scrollTo({ left: 0, behavior: still ? 'auto' : 'smooth' }); return; }
+      var step = stepBy();
       var now = strip.scrollLeft / step, at = b === next ? Math.floor(now + .05) + 1 : Math.ceil(now - .05) - 1;
       strip.scrollTo({ left: at * step, behavior: still ? 'auto' : 'smooth' });
     });
     strip.addEventListener('scroll', sync, { passive: true });
-    window.addEventListener('resize', sync);
-    sync();
+    window.addEventListener('resize', function(){ plot(); sync(); });
+    plot(); sync();
 
     var from = null, moved = false;
     strip.addEventListener('mousedown', function(e){
