@@ -1950,7 +1950,7 @@ hr {
   /* over the form or the video the glass brightens, so the links stay readable */
   .nav-wrap[data-over="video"] .nav { background-color: rgba(255,255,255,0.22); }
   .nav-wrap[data-over="dark"] .nav { background-color: rgba(255,255,255,0.56); }
-  .dock-card { background: linear-gradient(176deg, rgba(255,255,255,0.97), rgba(252,251,248,0.92) 55%, rgba(255,255,255,0.96)); }
+  .dock-card { background: linear-gradient(178deg, rgba(255,255,255,0.985), rgba(254,253,251,0.95) 60%, rgba(255,255,255,0.975)); }
   .pill, .pf-go, .pf-next, .pf-book { position: relative; isolation: isolate; -webkit-tap-highlight-color: transparent; }
   .pill.is-cut, .pf-go.is-cut, .pf-next.is-cut, .pf-book.is-cut { clip-path: none; background: none; filter: drop-shadow(0 2px 4px rgba(38,33,25,0.14)); }
   .cut .base { fill: #2A231A; transition: fill 0.25s var(--ease-out); }
@@ -1992,16 +1992,17 @@ hr {
   .nav .wm, .nav-wrap[data-compact="1"] .nav .wm { height: 21px; }
   .nav-links a { font-size: 14px; padding: 6px 0; }
   .nav-wrap[data-compact="1"] .nav-shell { width: min(800px, 100%); }
-  .dock { width: 300px; }
-  .dock-card { padding: 28px 25px 24px; }
-  .dock-x { top: 20px; right: 13px; }
+  .dock { width: 340px; right: 28px; bottom: 30px; }
+  .dock-card { padding: 33px 30px 29px; }
+  .dock-x { top: 25px; right: 17px; }
   .dock-x svg { width: 12px; height: 12px; }
-  .dock-who { margin-bottom: 14px; gap: 10px; } .dock-av { width: 36px; height: 36px; } .dock-av i { width: 9px; height: 9px; right: 1px; top: 1px; }
-  .dock-id b { font-size: 14px; } .dock-head { font-family: var(--font-sans); font-size: 19px; font-weight: 600; line-height: 1.25; letter-spacing: -0.005em; -webkit-text-stroke: 0; margin-bottom: 6px; }
-  .dock-copy { font-size: 13.5px; line-height: 1.5; margin-bottom: 14px; }
-  .dock-days { gap: 5px; margin-bottom: 13px; } .dock-day { padding: 6px 2px; } .dock-day .dom { font-size: 14.5px; }
-  .dock-day[aria-pressed="true"] { box-shadow: none; }
-  .dock-cta { padding: 10px 14px 11px; font-size: 14.5px; }
+  .dock-who { margin-bottom: 18px; gap: 12px; } .dock-av { width: 44px; height: 44px; } .dock-av i { width: 10px; height: 10px; right: 1px; top: 1px; }
+  .dock-id b { font-size: 15.5px; } .dock-id em { font-size: 13.5px; } .dock-head { font-family: var(--font-sans); font-size: 21.5px; font-weight: 600; line-height: 1.25; letter-spacing: -0.015em; -webkit-text-stroke: 0; margin-bottom: 8px; }
+  .dock-copy { font-size: 15px; line-height: 1.5; margin-bottom: 18px; }
+  .dock-pick { font-size: 13.5px; margin-bottom: 9px; }
+  .dock-days { gap: 6px; margin-bottom: 17px; } .dock-day { padding: 8px 2px; background: #FFFFFF; border-color: rgba(120,104,78,0.20); border-radius: 5px; } .dock-day .dom { font-size: 16px; }
+  .dock-day[aria-pressed="true"] { box-shadow: none; border-color: var(--ink); }
+  .dock-cta { padding: 13px 16px 14px; font-size: 16px; }
   @media (max-width: 900px){ .nav-wrap[data-compact="1"] .nav-shell { width: min(580px, 100%); } }
   @media (max-width: 760px){ .nav, .nav-wrap[data-compact="1"] .nav { padding: 5px 6px 6px 13px; } .nav .pill { padding: 0 15px 1px; } }
   #watch, #book-call { scroll-margin-top: 110px; }
@@ -3724,8 +3725,8 @@ hr {
         s += '<clipPath id="' + id + 'c">' + poly(t, '') + '</clipPath><g clip-path="url(#' + id + 'c)">'
           + poly([[0,0],[W*0.47,0],[W*0.31,H],[0,H]], 'class="plane"') + '<path class="glint" d="M-60 0h26l-18 ' + H + 'h-26z"/></g>';
       }
-      // a single soft facet across the glass, enough to say stone
-      else s += poly(shape === 'bar' ? [[W*0.30,0],[W*0.56,0],[W*0.50,H],[W*0.16,H]] : [[W*0.62,2],[W-4,H*0.22],[W-4,H*0.46],[4,H*0.86],[4,H*0.60]], 'fill="rgba(128,108,74,0.035)"');
+      // a single soft facet across the header, enough to say stone
+      else if (shape === 'bar') s += poly([[W*0.30,0],[W*0.56,0],[W*0.50,H],[W*0.16,H]], 'fill="rgba(128,108,74,0.035)"');
       if (shape === 'bar') s += poly(t, 'fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="9"') + poly(t, 'fill="none" stroke="rgba(255,255,255,0.34)" stroke-width="3.5"');
       s += poly(t, 'fill="none" stroke-width="0.5" stroke="' + (dark ? 'rgba(255,236,204,0.16)' : gem ? 'rgba(96,78,50,0.10)' : 'rgba(255,255,255,0.95)') + '"');
       svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.innerHTML = s; svg.style.setProperty('--run', (W+130) + 'px');
@@ -3761,7 +3762,11 @@ hr {
       if (shape !== 'gem') {
         // the shadow is drawn only outside the glass, so the glass itself stays clean
         cast = svgIn(el.parentNode, 'cast', el); var f = 'cast' + (++n);
-        cast.innerHTML = '<filter id="' + f + '" x="-20%" y="-60%" width="140%" height="260%"><feGaussianBlur in="SourceAlpha" stdDeviation="9"/><feOffset dy="6"/><feComposite in2="SourceAlpha" operator="out"/></filter><polygon filter="url(#' + f + ')" fill="rgba(38,33,25,0.15)"/>';
+// three shadows, not one: contact, body, and a wide faint pool of warm light loss
+        var L = shape === 'stone' ? [[1.2,1,0.16],[9,8,0.10],[30,30,0.20]] : [[0.8,0.6,0.12],[5,4,0.07],[16,14,0.11]];
+        cast.innerHTML = '<filter id="' + f + '" filterUnits="userSpaceOnUse" x="-120" y="-80" width="2400" height="900" color-interpolation-filters="sRGB">'
+          + L.map(function(l, i){ return '<feGaussianBlur in="SourceAlpha" stdDeviation="' + l[0] + '"/><feOffset dy="' + l[1] + '" result="o' + i + '"/><feFlood flood-color="rgb(58,42,22)" flood-opacity="' + l[2] + '"/><feComposite in2="o' + i + '" operator="in" result="s' + i + '"/>'; }).join('')
+          + '<feMerge result="all"><feMergeNode in="s2"/><feMergeNode in="s1"/><feMergeNode in="s0"/></feMerge><feComposite in="all" in2="SourceAlpha" operator="out"/></filter><polygon filter="url(#' + f + ')" fill="#000"/>';
       }
       draw(el, svg, shape, tone, cast); el.classList.add('is-cut');
       var wait = 0; if (shape === 'bar') bend(el);
