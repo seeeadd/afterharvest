@@ -280,6 +280,7 @@ hr {
 <style>
   /* ===== copied verbatim from index.html so the hero renders identically standalone ===== */
   * { box-sizing: border-box; }
+  .at-rest, .at-rest *, .at-rest::before, .at-rest::after, .at-rest *::before, .at-rest *::after { animation-play-state: paused !important; }
   html { scroll-behavior: smooth; }
   html { overflow-x: hidden; overflow-x: clip; }
   body {
@@ -308,12 +309,8 @@ hr {
   .nav {
     position: relative; z-index: 2; border-radius: 13px;
     display: flex; align-items: center; gap: 22px; padding: 8px 10px 8px 20px;
-    background: rgba(254,253,250,0.88);
-    /* the blur is held at one value across both states on purpose: animating a
-       backdrop-filter forces a full re-raster of everything behind the bar on
-       every frame, which is what made the compression stutter. */
-    -webkit-backdrop-filter: blur(20px) saturate(168%);
-    backdrop-filter: blur(20px) saturate(168%);
+    /* nearly solid, not a live blur: a blur behind a fixed bar is redrawn on every scrolled frame */
+    background: rgba(254,253,250,0.965);
     border: 1px solid var(--hairline);
   }
   .nav .brand { display: flex; align-items: center; }
@@ -357,8 +354,7 @@ hr {
   .nav-wrap[data-compact="1"] { top: 8px; }
   .nav-wrap[data-compact="1"] .nav-shell { width: min(580px, 100%); }
   /* frosted, and still the hand-cut crystal edge: shapeNav keeps clipping it */
-  .nav-wrap[data-compact="1"] .nav { padding: 8px 9px 8px 15px; gap: 14px;
-    background-color: rgba(254,253,250,0.70); }
+  .nav-wrap[data-compact="1"] .nav { padding: 8px 9px 8px 15px; gap: 14px; }
   .nav-wrap[data-compact="1"] .nav .wm { height: 21px; }
   .nav-wrap[data-compact="1"] .nav .wm-mark { height: 21px; width: 21px; opacity: 1; margin-right: 10px; }
   .nav-wrap[data-compact="1"] .nav .pill { font-size: 9.5px; padding: 9px 15px 11px; letter-spacing: 0.075em; }
@@ -442,8 +438,7 @@ hr {
   .hero .sub { font-size: 18px; line-height: 1.62; color: var(--umber); max-width: 76ch; margin: 26px auto 0; }
   .cats-wrap { position: relative; left: 50%; transform: translateX(-50%); width: min(90vw, 720px); margin: 6px 0 2px; padding: 15px 64px 17px; text-align: center;
     clip-path: polygon(0% 46%, 2.4% 15%, 7% 5%, 34% 1%, 61% 5%, 95% 2%, 99% 22%, 100% 60%, 96.5% 91%, 88% 99%, 54% 100%, 29% 95%, 4.5% 93%, 1% 68%);
-    background: linear-gradient(180deg, rgba(255,253,248,0.2), rgba(245,240,231,0.1));
-    backdrop-filter: blur(9px) saturate(1.18); -webkit-backdrop-filter: blur(9px) saturate(1.18);
+    background: linear-gradient(180deg, rgba(255,253,248,0.42), rgba(245,240,231,0.3));
     filter: drop-shadow(0 12px 16px rgba(45,35,22,0.34)) drop-shadow(0 30px 50px rgba(45,35,22,0.24)) drop-shadow(0 0 1px rgba(110,94,64,0.6)); isolation: isolate; }
   .cats-wrap .cats-cv { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: 0.92;
     clip-path: polygon(0% 46%, 2.4% 15%, 7% 5%, 34% 1%, 61% 5%, 95% 2%, 99% 22%, 100% 60%, 96.5% 91%, 88% 99%, 54% 100%, 29% 95%, 4.5% 93%, 1% 68%); }
@@ -695,7 +690,7 @@ hr {
   /* soft painting halo anchored behind each side scarecrow */
   .plan-art { position: absolute; bottom: 0; z-index: 0; pointer-events: none;
     width: 360px; height: 470px;
-    background-image: url("assets/asset-16.png"); background-size: cover; background-position: center 35%;
+    background-image: url("assets/asset-16.webp"); background-size: cover; background-position: center 35%;
     opacity: 0.3;
     -webkit-mask-image: radial-gradient(ellipse 60% 52% at 50% 58%, #000 0%, #000 36%, transparent 80%);
             mask-image: radial-gradient(ellipse 60% 52% at 50% 58%, #000 0%, #000 36%, transparent 80%); }
@@ -1817,29 +1812,20 @@ hr {
      drop-shadow declared on .nav is generated and then clipped away by that same
      path. The same clip also eats any border. Warm beige-brown rather than grey:
      a grey shadow on cream reads as a hole punched in the paper. */
-  /* ---- GLASS ---------------------------------------------------------------
-     The bar was rgba(...,0.7) with backdrop-filter:none - plain transparency,
-     no blur, which is why it read as thin rather than as glass.
-
-     The blur could not simply be switched on. An ancestor carrying a `filter`
-     creates a BACKDROP ROOT, and a backdrop-filter inside one samples only that
-     root's own content, so it blurs nothing. .nav-shell carried the bar's
-     drop-shadow, which is exactly that situation. The shadow is now a blurred
-     sibling shape rather than a filter on the ancestor, so .nav has a real
-     backdrop to sample. */
+  /* The bar is a solid, neutral sheet with a sheen. It used to blur whatever was
+     behind it; that blur was redrawn on every scrolled frame and made scrolling stutter. */
   .nav {
     border: none; box-shadow: none; filter: none;
     /* Neutral glass, not beige. The tint is plain white over whatever is behind
        it - the warmth of the page comes through the blur on its own, so the bar
        does not need a beige fill of its own to belong. */
-    background-color: rgba(255,255,255,0.62);
+    background-color: rgb(251,250,248);
     background-image:
       /* the sheen down the top third, which is what sells glass */
       linear-gradient(180deg, rgba(255,255,255,0.86) 0%, rgba(255,255,255,0.18) 46%,
                               rgba(255,255,255,0) 72%),
       /* a neutral settle at the bottom edge, low chroma so it reads as shade */
       linear-gradient(180deg, rgba(56,54,50,0) 76%, rgba(56,54,50,0.07) 100%); }
-  .nav-wrap[data-compact="1"] .nav { background-color: rgba(255,255,255,0.55); }
 
   /* the shadow: a blurred copy of the bar's own shape, sitting behind it. It is
      a SIBLING of .nav, not an ancestor, so it cannot create a backdrop root. */
@@ -2440,9 +2426,9 @@ hr {
             <p class="result-say">More on the way.</p>
           </div>
           <div class="result-pic">
-            <img class="result-teaser" src="assets/proof-teaser-next.jpg" alt="Three people, pixelated." width="1280" height="720" loading="lazy" draggable="false">
+            <img class="result-teaser" src="assets/proof-teaser-next.jpg" alt="Three sales pages and a workshop slide, with every name and face pixelated." width="1280" height="720" loading="lazy" draggable="false">
           </div>
-          <p class="result-who"><b>In talks now</b><br>Names kept private</p>
+          <p class="result-who"><b>Concept pages and slides we made</b><br>Names kept private</p>
         </div>
       </div>
     </div>
@@ -4267,11 +4253,6 @@ hr {
     window.addEventListener('resize', sync);
     sync();
 
-    // sideways wheel belongs to the row; up and down still belongs to the page
-    strip.addEventListener('wheel', function(e){
-      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) e.stopPropagation();
-    }, { passive: true });
-
     var from = null, moved = false;
     strip.addEventListener('mousedown', function(e){
       if (e.button) return;
@@ -4291,97 +4272,15 @@ hr {
   })();
 </script>
 <script>
-  /* ---------- scroll smoothing ----------
-     Momentum, not a position lerp. A lerp chases a fixed target, so it either snaps or
-     drags; this gives each wheel delta an impulse and lets friction carry it out, which
-     is what flows. Fast flicks accumulate velocity, so the page keeps up with the hand.
-     Tune live: window.AHScroll.friction / .travel . */
+  /* ---------- decorative motion rests while it is off screen ----------
+     Every looping animation costs the graphics card time on every frame, seen or not,
+     which is what made scrolling stutter. Scrolling itself is the browser's own. */
   (function(){
-    if (window.matchMedia &&
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var root = document.scrollingElement || document.documentElement;
-    var pos = null, vel = 0, raf = null, lastT = 0, prevBehavior = '';
-
-    var PRESETS = {
-      native: 0.60,   // barely there, almost the browser's own step
-      crisp:  0.76,   // ~170ms. Responsive, minimal glide
-      light:  0.70,   // ~130ms. A short settle, no float. The default
-      just:   0.82,   // ~250ms. Moves instantly, lands soft
-      flow:   0.87,   // ~360ms. Long glide, more obviously animated
-      heavy:  0.91    // ~550ms. What felt like too much
-    };
-    var cfg = window.AHScroll = {
-      friction: PRESETS.light,  // per 60Hz frame. Higher glides longer.
-      kick: 0.25,      // fraction applied instantly, so a longer tail never costs
-                       // response. Without it, friction and start speed are the same
-                       // knob and you cannot have a long glide that still feels light.
-      travel: 1,       // distance per notch against native
-      presets: PRESETS,
-      preset: function(name){
-        if (PRESETS[name] == null) return Object.keys(PRESETS).join(', ');
-        cfg.friction = PRESETS[name];
-        return name + ' → friction ' + cfg.friction;
-      }
-    };
-
-    function maxY(){ return Math.max(0, root.scrollHeight - window.innerHeight); }
-    function y(){ return window.pageYOffset || root.scrollTop || 0; }
-
-    function release(){
-      if (raf) { cancelAnimationFrame(raf); raf = null; }
-      if (pos !== null) { root.style.scrollBehavior = prevBehavior; pos = null; }
-      vel = 0;
-    }
-
-    function frame(now){
-      var dt = now - lastT; lastT = now;
-      if (!(dt > 0) || dt > 64) dt = 16.7;
-      var n = dt / 16.7;
-      var f = Math.pow(cfg.friction, n);
-      // distance covered over this frame is the integral of a decaying velocity,
-      // so the motion is identical at 60Hz and 120Hz
-      var move = vel * (1 - f) / (1 - cfg.friction);
-      var lim = maxY();
-      var next = pos + move;
-      if (next <= 0) { next = 0; vel = 0; }
-      else if (next >= lim) { next = lim; vel = 0; }
-      pos = next; vel *= f;
-      root.scrollTop = pos;
-      if (Math.abs(vel) < 0.35) { root.scrollTop = Math.round(pos); release(); return; }
-      raf = requestAnimationFrame(frame);
-    }
-
-    window.addEventListener('wheel', function(e){
-      if (e.ctrlKey || e.defaultPrevented) return;          // pinch zoom, or already handled
-      var d = e.deltaY;
-      if (e.deltaMode === 1) d *= 33;                       // lines
-      else if (e.deltaMode === 2) d *= window.innerHeight;   // pages
-      d *= cfg.travel;
-      if (!d) return;
-
-      var cur = y(), lim = maxY();
-      if ((d < 0 && cur <= 0) || (d > 0 && cur >= lim)) return;   // pinned: let the browser have it
-      e.preventDefault();
-
-      if (pos === null) {
-        pos = cur;
-        // html carries scroll-behavior: smooth, which would re-animate every frame here
-        prevBehavior = root.style.scrollBehavior;
-        root.style.scrollBehavior = 'auto';
-        lastT = (window.performance ? performance.now() : Date.now());
-      }
-      // part of the delta lands on this frame, the rest glides out
-      var kick = d * cfg.kick;
-      pos = Math.max(0, Math.min(lim, pos + kick));
-      root.scrollTop = pos;
-      vel += (d - kick) * (1 - cfg.friction);
-      if (!raf) raf = requestAnimationFrame(frame);
-    }, { passive: false });
-
-    // any other input takes control straight back
-    ['keydown','mousedown','touchstart'].forEach(function(t){
-      window.addEventListener(t, release, { passive: true });
-    });
+    if (!('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ e.target.classList.toggle('at-rest', !e.isIntersecting); });
+    }, { rootMargin: '120px 0px' });
+    document.querySelectorAll('.wallbranch,.hero .pill,.hero h1,.cats-wrap,.vsl,.vsl-step,.results,.plan,.foot').forEach(function(el){ io.observe(el); });
   })();
 
   /* ================= REBUILT ANIMATION SYSTEMS =============================

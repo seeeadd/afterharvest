@@ -2704,6 +2704,24 @@
     return { stop:function(){ cancelAnimationFrame(raf); cancelAnimationFrame(tw); } };
   }
 
+  /* Runs a slow canvas glimmer cheaply: about 20 frames a second, never off screen, and
+     never while the page is scrolling, so scrolling has the graphics card to itself.
+     Its own clock only advances on drawn frames, so it resumes exactly where it paused. */
+  var scrolledAt=-1e9;
+  window.addEventListener('scroll', function(){ scrolledAt=performance.now(); }, { passive:true });
+  function glimmer(canvas, draw, speed, start){
+    var raf=null, last=0, clock=start, seen=true, on=true, io;
+    function loop(ts){
+      raf=null; if(!on||!seen) return;
+      if(ts-scrolledAt>160 && ts-last>=48){ clock+=Math.min(ts-last,60)/1000*speed; last=ts; draw(clock); }
+      raf=requestAnimationFrame(loop);
+    }
+    function go(){ if(!raf&&on&&seen) raf=requestAnimationFrame(loop); }
+    if('IntersectionObserver' in window){ io=new IntersectionObserver(function(e){ seen=e[e.length-1].isIntersecting; go(); }); io.observe(canvas); }
+    go();
+    return { redraw:function(){ draw(clock); }, stop:function(){ on=false; if(raf) cancelAnimationFrame(raf); if(io) io.disconnect(); } };
+  }
+
   /* animated crystal SHIMMER — soft drifting iridescent glow + twinkling glints on a
      canvas (blended 'lighter' over eggshell). Reads as living crystal, not flat vector. */
   function mountShimmer(canvas, opts){
@@ -2740,9 +2758,9 @@
     }
     if(reduce){ draw(2); return { stop:function(){} }; }
     draw(0.6);   // paint a first frame immediately (visible even before rAF / in an unfocused tab)
-    var raf, on=true; function loop(ts){ if(!on) return; draw(ts/1000); raf=requestAnimationFrame(loop); } raf=requestAnimationFrame(loop);
-    var ro; try{ ro=new ResizeObserver(function(){ size(); }); ro.observe(canvas); }catch(e){}
-    return { stop:function(){ on=false; cancelAnimationFrame(raf); if(ro) ro.disconnect(); } };
+    var glim=glimmer(canvas, draw, 1, 0.6);
+    var ro; try{ ro=new ResizeObserver(function(){ size(); glim.redraw(); }); ro.observe(canvas); }catch(e){}
+    return { stop:function(){ glim.stop(); if(ro) ro.disconnect(); } };
   }
 
   /* faceted CRYSTAL — visible shattered-glass facets on egg-white, iridescent (cool
@@ -2750,7 +2768,7 @@
      Reads like real crystal catching light, not a flat gradient. */
   function mountCrystal(canvas, opts){
     opts=opts||{};
-    var dpr=Math.min(2, window.devicePixelRatio||1);
+    var dpr=1;   // a soft background: full retina quadruples the pixels for no visible gain
     var ctx=canvas.getContext('2d');
     var W,H,tris=[],glow=[];
     var TINTS=[[239,224,221],[239,233,221],[227,232,222],[229,226,235],[235,225,231],[239,227,226],[225,230,236],[244,242,238],[232,234,235],[241,239,235],[227,231,227]];
@@ -2819,9 +2837,9 @@
     }
     if(reduce){ draw(1.4); return {stop:function(){}}; }
     draw(0.5);
-    var raf,on=true; function loop(ts){ if(!on) return; draw(ts/1000*1.5); raf=requestAnimationFrame(loop); } raf=requestAnimationFrame(loop);
-    var ro; try{ ro=new ResizeObserver(function(){ build(); }); ro.observe(canvas); }catch(e){}
-    return { stop:function(){ on=false; cancelAnimationFrame(raf); if(ro) ro.disconnect(); } };
+    var glim=glimmer(canvas, draw, 1.5, 0.5);
+    var ro; try{ ro=new ResizeObserver(function(){ build(); glim.redraw(); }); ro.observe(canvas); }catch(e){}
+    return { stop:function(){ glim.stop(); if(ro) ro.disconnect(); } };
   }
 
   window.AHStitch = { mount:mount, shimmer:mountShimmer, crystal:mountCrystal, buildSpray:buildSpray, buildMotif:buildMotif, buildGarland:buildGarland, buildText:buildText, palette:P };
