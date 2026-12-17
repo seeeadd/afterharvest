@@ -2207,9 +2207,10 @@ hr {
   .results-last { align-self: center; }
   .next-row { --tile: calc(var(--card) * .385); width: calc(var(--card) + clamp(0px, 50vw - 520px, 240px)); overflow: hidden; padding: 8px 0 30px; margin-bottom: -30px;
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 38%, rgba(0,0,0,.45) 66%, transparent 97%); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 38%, rgba(0,0,0,.45) 66%, transparent 97%); }
-  .next-move { display: flex; width: max-content; animation: next-arrive 64s linear infinite; }
+  .next-move { display: flex; width: max-content; animation: next-arrive 85s linear infinite; }
   .results-next ~ .next-row .next-move { animation-duration: 82s; animation-delay: -30s; }
-  .next-move img { flex: none; width: var(--tile); height: auto; margin-right: 14px; border-radius: 4px; box-shadow: 0 0 0 1px rgba(38,33,25,.07), 0 12px 26px -10px rgba(38,33,25,.28); }
+  .next-move img, .next-move video { flex: none; width: var(--tile); height: auto; margin-right: 14px; border-radius: 4px; box-shadow: 0 0 0 1px rgba(38,33,25,.07), 0 12px 26px -10px rgba(38,33,25,.28); }
+  .next-move video { display: block; aspect-ratio: 8 / 5; object-fit: cover; pointer-events: none; }
   @keyframes next-arrive { to { transform: translateX(-50%); } }
   .results-next { position: relative; text-align: center; padding: calc(var(--card) * .055) 0 calc(var(--card) * .045); }
   .results .results-next .result-num { font-size: calc(var(--card) * .146); line-height: 1; margin: 8px 0 0; background: linear-gradient(90deg, #262119 34%, #8A4A2A 66%, #D6A044 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -2465,9 +2466,11 @@ hr {
         <div class="result results-last">
           <div class="next-row" aria-hidden="true"><div class="next-move">
             <img src="assets/soon-1.webp" alt="" width="640" height="400" loading="lazy" draggable="false">
+            <video class="next-call" data-src="assets/soon-call.mp4" poster="assets/soon-call.jpg" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" width="480" height="300"></video>
             <img src="assets/soon-2.webp" alt="" width="640" height="400" loading="lazy" draggable="false">
             <img src="assets/soon-3.webp" alt="" width="640" height="400" loading="lazy" draggable="false">
             <img src="assets/soon-1.webp" alt="" width="640" height="400" loading="lazy" draggable="false">
+            <video class="next-call" data-src="assets/soon-call.mp4" poster="assets/soon-call.jpg" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" width="480" height="300"></video>
             <img src="assets/soon-2.webp" alt="" width="640" height="400" loading="lazy" draggable="false">
             <img src="assets/soon-3.webp" alt="" width="640" height="400" loading="lazy" draggable="false">
           </div></div>
@@ -4283,7 +4286,7 @@ hr {
 <script>
   /* event replay loops: load when close, play only while visible, stay still if the visitor prefers less motion */
   (function () {
-    var clips = document.querySelectorAll('.result-replay');
+    var clips = document.querySelectorAll('.result-replay, .next-call');
     if (!clips.length || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var see = new IntersectionObserver(function (list) {
       list.forEach(function (e) {
