@@ -2513,6 +2513,29 @@ footer.foot{margin-top:0}
 .hem+.seam{margin:0;background:#fbf7ec}
 .foot .foot-mark{display:none}
 footer.foot{border-top:0}
+/* Let neighboring launches extend across the page, keeping the selected spread centered. */
+.results{--card:min(1040px,78vw);--gap:clamp(36px,4.6vw,76px)}
+.results .results-strip{--gutter:calc((100% - var(--card))/2);width:100%;padding-inline:var(--gutter);scroll-padding-inline:var(--gutter);max-width:none;margin:0}
+.results-track{position:relative}
+.results .result{scroll-snap-align:start}
+@media(min-width:761px){
+.results .result-num{font-size:min(5.1vw,68px)}
+.results .result-say{font-size:clamp(15px,1.7vw,20px)}
+.results .result-who{font-size:clamp(13px,1.12vw,15px)}
+}
+@media(max-width:1000px) and (min-width:761px){
+.results{--card:82vw;--gap:36px}
+.volumes button{font-size:13px;padding-inline:4px}
+.volumes{gap:4px}
+.results .result-num{font-size:4.5vw}
+}
+@media(max-width:760px){
+.results{--card:min(490px,82vw);--gap:18px}
+.results .result-num{font-size:min(9vw,48px)}
+.volumes{max-width:calc(100vw - 36px)}
+.results .result-who{font-size:13px}
+.results .result-mark{width:32px;height:32px}
+}
 </style></head>
 <body>
 
@@ -2651,7 +2674,7 @@ btn.onclick=()=>{clear();if(typeof player.play==='function')Promise.resolve(play
       <div class="results-track">
         <div class="result">
           <div class="result-top">
-            <img class="result-shot result-post" src="/assets/proof-jay-threads-post.jpg" alt="Jay Clouse on Threads: It took nine years, but we just had our first $100,000+ launch." width="1254" height="427" loading="lazy" draggable="false">
+            <p class="result-say">Creator Science</p><p class="result-num">$101,666</p><img class="result-shot result-post" src="/assets/proof-jay-threads-post.jpg" alt="Jay Clouse on Threads: It took nine years, but we just had our first $100,000+ launch." width="1254" height="427" loading="lazy" draggable="false">
           </div>
           <div class="result-live">
           <a class="result-pic result-video" href="https://www.youtube.com/watch?v=nvtJH4wRPEk" target="_blank" rel="noopener">
