@@ -2303,7 +2303,6 @@ hr {
 .mic span{position:absolute;top:50%;left:75%;width:clamp(50px,9%,94px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#fffaf0f5;box-shadow:0 3px 22px #23170936;display:grid;place-items:center;transition:scale .2s}
 .mic span:before{content:"";width:26%;height:30%;margin-left:6%;background:#35291d;clip-path:polygon(0 0,100% 50%,0 100%)}
 .mic:hover span,.mic:focus-visible span{background:white;outline:2px solid white;outline-offset:5px}
-.results{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='178' height='178'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.81' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' opacity='.036' filter='url(%23grain)' d='M0 0h178v178H0z'/%3E%3C/svg%3E")}
 .nav-shell:before,.pill:after,.pf-go:after,.pf-go-bar,.pf-go-ring,.cats-wrap:after{display:none!important}
 .nav-shell{filter:drop-shadow(0 2px 2px #39251112) drop-shadow(0 6px 12px #3925110b)}
 .pill,.pill:hover{background:#21180f;filter:none;box-shadow:none}
@@ -2315,7 +2314,6 @@ hr {
 .hero .cats,.hero .hword{animation:none;filter:none}
 .hero .vsl{margin-top:36px}
 .hero .vsl-frame{box-shadow:0 0 0 1px #403528,0 4px 0 #654c2926,0 14px 35px #45351c1a}
-.results{background-color:#fbf9f2;padding:65px 0 52px;border-block:1px solid #5239181a}
 .plan{background:#faf8f1}
 .plan .pf-start-draft{opacity:.38}
 .plan .pf-go{animation:none;filter:none;background:#cab78f}
@@ -2324,8 +2322,6 @@ hr {
 .plan-book{scroll-margin-top:96px}
 .plan-book h3{text-align:center;font:normal 34px var(--font-display);margin-bottom:12px}
 @media(min-width:1000px){
-.results{--card:min(476px,calc(50vw - 54px))}
-.results-strip{max-width:1000px;width:calc(100% - 60px);padding-inline:0;margin:auto;scroll-padding:0;scroll-snap-type:x mandatory}
 .hero .hero-inner{max-width:1000px}
 .hero h1.headline{font-size:min(4.55vw,66px);letter-spacing:.015em;word-spacing:.01em}
 }
@@ -2335,11 +2331,9 @@ hr {
 .plan .plan-head p{margin-bottom:12px}
 .plan .pf-start{padding:16px 10px 20px}
 .plan .pf-go{margin-top:16px}
-.results{padding:44px 0 38px}
 .hero .vsl{margin-top:26px}
 }
 @media(max-width:360px){.nav-wrap .nav .pill,.nav-wrap[data-compact="1"] .nav .pill{font-size:9px;padding-inline:10px}}
-@media(min-width:1000px){.result-replay.is-jay{left:1.25%}}
 @media(min-width:1241px) and (max-width:1580px){
 .wallbranch{mask-image:radial-gradient(ellipse 250px 220px at calc(488px - 20vw) 435px,transparent 0%,#000 60%)}
 }
@@ -2386,32 +2380,8 @@ body{background:var(--fibre),#fdfaf1}
 .mic span:after{content:'';position:absolute;inset:6px;border:1.5px dashed #a47d48;border-radius:50%}
 .mic span:before{background:var(--pine)}
 .hero{padding-bottom:66px}
-.results{--card:min(1040px,calc(100vw - 100px));--gap:80px;background:var(--fibre),linear-gradient(175deg,#f6efdb,#f9f2e4);padding:76px 0 66px}
-.results .results-head h2,.plan .plan-head h2{font-size:clamp(34px,4.1vw,58px);line-height:1.16;letter-spacing:.01em}
-.results .results-head h2 em,.plan-head h2 em{font-style:italic;color:var(--pine)}
-.volumes{display:flex;margin:38px auto 20px;max-width:var(--card);position:relative;overflow:auto;scrollbar-width:none;border-bottom:1px solid #a57d4955;gap:12px}
-.volumes button{flex:1;white-space:nowrap;padding:12px 8px 16px;cursor:pointer;font:500 16px var(--font-sans);color:#6d5c44;background:none;border:0;border-bottom:2px solid transparent}
-.volumes small{font:500 11px var(--font-mono);margin-right:9px;color:#935c29}
-.volumes [aria-pressed=true],.volumes button:hover{border-color:#995830;color:#332416}
-.results .results-strip{display:flex;width:var(--card);max-width:none;scroll-snap-type:x mandatory;padding:22px 0;margin:auto;scroll-padding:0}
-.results .result:not(.results-last){display:grid;grid-template-columns:39% 55%;column-gap:6%;grid-template-rows:1fr auto;align-items:center}
-.result-top{height:auto;align-items:flex-start}
-.result-live,.result>.result-pic{grid-column:2;grid-row:1/3;align-self:center;width:98%}
-.result .result-pic{margin-top:0}
-.results .result-num{font:500 clamp(46px,5.3vw,76px)/1.08 var(--font-serif);color:var(--pine);letter-spacing:-.055em;margin:6px 0 18px}
-.results .result-say{font:italic 23px var(--font-serif);color:#5f422a}
-.result-post{width:95%}
-.results .result-by,.results .result>.result-who{grid-column:1;grid-row:2;margin-top:18px}
-.results .result-who{font-size:15px}
-.result-replay.is-jay{left:-5%}
-.results-nav{margin-top:16px}
-.results-nav button[data-go]{border:1px dashed #996d35;border-radius:50%;background:#fffbef80;color:var(--pine)}
-.results-nav button[data-go]:hover{background:#fffaf0;color:#442318}
-.results-last{--tile:135px}
-.results-last .next-row{--tile:calc(var(--card)*.16);padding:0;margin:0}
-.results .results-next .result-num{font:italic 500 clamp(35px,5vw,68px)/1 var(--font-serif);letter-spacing:-.045em}
-.results .results-next{padding:18px 0}
-.six-seven i{animation:none}
+.plan .plan-head h2{font-size:clamp(34px,4.1vw,58px);line-height:1.16;letter-spacing:.01em}
+.plan .plan-head h2 em{font-style:italic;color:var(--pine)}
 .plan{background:var(--fibre),linear-gradient(#fffaf0 0%,#f8edda 62%,#f6dfbc);padding:86px 0 0}
 .plan .pf{box-shadow:0 20px 45px -20px #3c230c61}
 .plan .pf-start-draft{opacity:.56}
@@ -2429,9 +2399,6 @@ body{background:var(--fibre),#fdfaf1}
 footer.foot{margin-top:0;background:var(--fibre),#f9f1df}
 @media(max-width:1000px){
 .jump{display:none}.nav .spacer:nth-last-child(2){display:none}
-.results{--card:calc(100vw - 70px)}
-.volumes button{font-size:14px}.results .result-say{font-size:20px}
-.results .result-num{font-size:4.7vw}
 }
 @media(max-width:760px){
 .hero .cats{font:500 clamp(11px,3vw,14px) var(--font-sans);gap:4px;margin-top:6px}
@@ -2443,30 +2410,13 @@ footer.foot{margin-top:0;background:var(--fibre),#f9f1df}
 .nav-wrap .nav{padding:7px 8px 7px 12px}
 .nav-wrap .nav .pill{padding:10px 14px 13px}
 .hero{padding-bottom:46px}
-.results{--card:min(490px,calc(100vw - 44px));--gap:44px;padding:48px 0}
-.results .results-head h2,.plan .plan-head h2{font-size:clamp(27px,7.1vw,40px)}
-.volumes{margin:20px auto 4px;gap:4px}
-.volumes button{padding:12px 10px;font-size:13px}
-.volumes small{margin-right:5px;font-size:10px}
-.results .result:not(.results-last){display:flex;flex-direction:column;align-items:stretch;justify-content:center}
-.result-top{margin-bottom:20px}
-.results .result-num{font-size:clamp(36px,10vw,50px);margin:4px 0 12px}
-.results .result-say{font-size:18px}
-.results .result-who{font-size:14px}
-.result-post,.result-live,.result>.result-pic{width:100%}
-.result-replay.is-jay{left:2%}
-.results-last .next-row{--tile:calc(var(--card)*.38)}
-.results-nav{margin-top:4px}
+.plan .plan-head h2{font-size:clamp(27px,7.1vw,40px)}
 .plan{padding-top:50px}
 footer.foot{margin-top:0}
 }
 @media(max-width:365px){.nav-wrap .nav .pill{padding-inline:10px}.hero .sub{font-size:15px}}
-.volumes button,.jump a{font-family:var(--font-sans)}
-.results .result-num{font-family:Literata,Georgia,serif;font-weight:450;letter-spacing:-.045em;font-variant-numeric:lining-nums}
-.results .result-say{font:italic 20px Literata,Georgia,serif;margin-bottom:6px}
-.results .results-next .result-num{font-family:Literata,Georgia,serif}
+.jump a{font-family:var(--font-sans)}
 .plan-book h3{font-style:normal}
-.result .result-by{align-self:end}
 @media(min-width:1001px){
 .hero h1.headline{font-size:min(4.34vw,66px)}
 .hero .cats{font:normal 15px/1.55 Literata,Georgia,serif}
@@ -2476,9 +2426,6 @@ footer.foot{margin-top:0}
 .grove-clip .wallbranch{mask-image:linear-gradient(to right,transparent 12%,#000 44%),linear-gradient(to bottom,#000 60%,transparent 91%);mask-composite:intersect}
 .hero .cats-wrap{margin-top:25px}
 .hero .cats{font-size:clamp(11px,3vw,14px)}
-.results .result-say{font-size:16px}
-.volumes{mask-image:linear-gradient(90deg,black 93%,transparent)}
-.volumes button:last-child{padding-right:32px}
 }
 @media(min-width:901px) and (max-width:1420px){
 .dock{right:10px;width:clamp(285px,calc((100vw - 750px)/2),320px);padding:30px 22px 24px}
@@ -2513,29 +2460,7 @@ footer.foot{margin-top:0}
 .hem+.seam{margin:0;background:#fbf7ec}
 .foot .foot-mark{display:none}
 footer.foot{border-top:0}
-/* Let neighboring launches extend across the page, keeping the selected spread centered. */
-.results{--card:min(1040px,78vw);--gap:clamp(36px,4.6vw,76px)}
-.results .results-strip{--gutter:calc((100% - var(--card))/2);width:100%;padding-inline:var(--gutter);scroll-padding-inline:var(--gutter);max-width:none;margin:0}
-.results-track{position:relative}
-.results .result{scroll-snap-align:start}
-@media(min-width:761px){
-.results .result-num{font-size:min(5.1vw,68px)}
-.results .result-say{font-size:clamp(15px,1.7vw,20px)}
-.results .result-who{font-size:clamp(13px,1.12vw,15px)}
-}
-@media(max-width:1000px) and (min-width:761px){
-.results{--card:82vw;--gap:36px}
-.volumes button{font-size:13px;padding-inline:4px}
-.volumes{gap:4px}
-.results .result-num{font-size:4.5vw}
-}
-@media(max-width:760px){
-.results{--card:min(490px,82vw);--gap:18px}
-.results .result-num{font-size:min(9vw,48px)}
-.volumes{max-width:calc(100vw - 36px)}
-.results .result-who{font-size:13px}
-.results .result-mark{width:32px;height:32px}
-}
+.results{background:var(--eggshell) url("/assets/asset-14.svg") repeat;background-image:url("/assets/asset-14.svg"),url("/assets/asset-15.svg");background-size:220px 220px,30px 30px}
 </style></head>
 <body>
 
@@ -2672,11 +2597,11 @@ btn.onclick=()=>{clear();if(typeof player.play==='function')Promise.resolve(play
         <h2 id="case-studies-title">A few of our <em>launches</em></h2>
       </div>
     </div>
-    <div class="volumes" role="group" aria-label="Choose a launch"><button type="button" aria-pressed="true"><small>01</small>Jay Clouse</button><button type="button" aria-pressed="false"><small>02</small>Bailey Vann</button><button type="button" aria-pressed="false"><small>03</small>B2B summit</button><button type="button" aria-pressed="false"><small>04</small>Substack</button><button type="button" aria-pressed="false"><small>05</small>2027 launches</button></div><div class="results-strip" tabindex="0" role="group" aria-label="Case studies, scroll sideways for more">
+    <div class="results-strip" tabindex="0" role="group" aria-label="Case studies, scroll sideways for more">
       <div class="results-track">
         <div class="result">
           <div class="result-top">
-            <p class="result-say">Creator Science</p><p class="result-num">$101,666</p><img class="result-shot result-post" src="/assets/proof-jay-threads-post.jpg" alt="Jay Clouse on Threads: It took nine years, but we just had our first $100,000+ launch." width="1254" height="427" loading="lazy" draggable="false">
+            <img class="result-shot result-post" src="/assets/proof-jay-threads-post.jpg" alt="Jay Clouse on Threads: It took nine years, but we just had our first $100,000+ launch." width="1254" height="427" loading="lazy" draggable="false">
           </div>
           <div class="result-live">
           <a class="result-pic result-video" href="https://www.youtube.com/watch?v=nvtJH4wRPEk" target="_blank" rel="noopener">
@@ -2692,7 +2617,7 @@ btn.onclick=()=>{clear();if(typeof player.play==='function')Promise.resolve(play
         </div>
         <div class="result">
           <div class="result-top">
-            <p class="result-say">Bailey’s live events</p>
+            <p class="result-say">This creator made</p>
             <p class="result-num">$350K+</p>
           </div>
           <div class="result-pic">
@@ -2708,7 +2633,7 @@ btn.onclick=()=>{clear();if(typeof player.play==='function')Promise.resolve(play
         </div>
         <div class="result">
           <div class="result-top">
-            <p class="result-say">A two-day event for an agency</p>
+            <p class="result-say">An agency’s big 2-day</p>
             <p class="result-num">B2B summit</p>
           </div>
           <div class="result-pic">
@@ -2719,7 +2644,7 @@ btn.onclick=()=>{clear();if(typeof player.play==='function')Promise.resolve(play
         </div>
         <div class="result">
           <div class="result-top">
-            <p class="result-say">A Substack newsletter with</p>
+            <p class="result-say">A top Substack creator</p>
             <p class="result-num">70K+ readers</p>
           </div>
           <div class="result-pic">
@@ -4587,35 +4512,36 @@ btn.onclick=()=>{clear();if(typeof player.play==='function')Promise.resolve(play
     var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     var back = nav.querySelector('[data-go="-1"]'), next = nav.querySelector('[data-go="1"]');
     var dots = nav.querySelector('.results-dots'), track = strip.querySelector('.results-track');
-    var count = cards.length, ends = [cards[count-1]];
+    var count = cards.length, again = [].map.call(cards, function(c){ return c.cloneNode(true); }), ends = [cards[count - 1]];
 
+    // the launches come round again: another set joins on the right before the row can run out
+    function grow(){
+      var set = document.createDocumentFragment(), added = [];
+      again.forEach(function(c){
+        var n = c.cloneNode(true); n.setAttribute('aria-hidden', 'true');
+        n.querySelectorAll('a').forEach(function(l){ l.tabIndex = -1; });
+        added.push(n); set.appendChild(n);
+      });
+      track.appendChild(set); ends.push(added[count - 1]);
+      if (window.watchLoops) added.forEach(window.watchLoops);
+    }
     for (var i = 0; i < count; i++) {
       var d = document.createElement('button'); d.type = 'button'; d.setAttribute('data-stop', i);
       d.setAttribute('aria-label', 'Go to case study ' + (i + 1) + ' of ' + count);
       d.appendChild(document.createElement('i')); dots.appendChild(d);
     }
     function stepBy(){ return cards[1].offsetLeft - cards[0].offsetLeft; }
-    function go(at){ at=(at+count)%count; strip.scrollTo({ left: at * stepBy(), behavior: still ? 'auto' : 'smooth' }); }
+    function go(at){ strip.scrollTo({ left: at * stepBy(), behavior: still ? 'auto' : 'smooth' }); }
     function sync(){
-      var step = stepBy(), x = strip.scrollLeft;
-      
+      var step = stepBy(), x = strip.scrollLeft, guard = 0;
+      while (strip.scrollWidth - strip.clientWidth - x < step * 2.5 && guard++ < 4) grow();
       var near = Math.round(x / step) % count;
       [].forEach.call(dots.children, function(d, i){ if (i === near) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
       back.disabled = x < 4;
-      tabs.forEach(function(tab,i){
-        var active = i===near;
-        if(active && tab.getAttribute('aria-pressed')!=='true'){
-          var shelf = tab.parentElement;
-          shelf.scrollLeft=tab.offsetLeft-(shelf.clientWidth-tab.offsetWidth)/2;
-        }
-        tab.setAttribute('aria-pressed',String(active));
-      });
       // while "More on the way" is fully in view, the arrow is an infinity sign
       var box = strip.getBoundingClientRect();
       next.classList.toggle('is-end', ends.some(function(c){ var q = c.getBoundingClientRect(); return q.left > box.left - 8 && q.right < box.right + 8; }));
     }
-    var tabs = Array.from(document.querySelectorAll('.volumes button'));
-    tabs.forEach(function(tab,i){tab.onclick=function(){go(i)}});
     nav.hidden = false;
     nav.addEventListener('click', function(e){
       var b = e.target.closest('button'); if (!b) return;
