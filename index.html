@@ -2192,15 +2192,13 @@ hr {
   .results-strip:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
   .results-track { flex: none; display: flex; gap: var(--gap); }
   .result { flex: none; width: var(--card); scroll-snap-align: start; }
-  /* the end of the row: cut-out pages drifting around the words, straight on the page */
-  .results-last { position: relative; align-self: center; height: calc(var(--card) * .98); display: grid; place-items: center; }
-  .results .results-last p { position: relative; z-index: 1; font-size: calc(var(--card) * .122); font-weight: 600; line-height: 1; letter-spacing: -.04em; white-space: nowrap; }
-  .results-last img { position: absolute; height: auto; border-radius: 6px; box-shadow: 0 1px 2px rgba(38,33,25,.12), 0 10px 26px rgba(38,33,25,.16); animation: results-drift 7s ease-in-out infinite alternate; }
-  .results-last img:nth-of-type(1) { width: 53%; left: 0; top: 1%; rotate: -3deg; }
-  .results-last img:nth-of-type(2) { width: 48%; right: 0; top: 4.5%; rotate: 2.5deg; animation-duration: 8.5s; animation-delay: -3s; }
-  .results-last img:nth-of-type(3) { width: 50%; left: 3%; bottom: 4.5%; rotate: 2deg; animation-duration: 9s; animation-delay: -5s; }
-  .results-last img:nth-of-type(4) { width: 46%; right: 1%; bottom: 9.5%; rotate: -2.5deg; animation-duration: 7.5s; animation-delay: -1.5s; }
-  @keyframes results-drift { from { translate: 0 -5px; } to { translate: 0 5px; } }
+  /* the end of the row: four pages set square around the words, straight on the page */
+  .results-last { align-self: center; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .results-last img { width: 100%; height: auto; border-radius: 4px; box-shadow: 0 0 0 1px rgba(38,33,25,.07), 0 12px 28px -10px rgba(38,33,25,.28); animation: results-drift 8s ease-in-out infinite alternate; }
+  .results-last img:nth-of-type(even) { animation-direction: alternate-reverse; }
+  .results-next { grid-column: 1 / -1; text-align: center; padding: calc(var(--card) * .05) 0 calc(var(--card) * .058); }
+  .results .results-next .result-num { font-size: calc(var(--card) * .146); line-height: 1; margin: 8px 0 0; }
+  @keyframes results-drift { from { translate: 0 -3px; } to { translate: 0 3px; } }
   @media (prefers-reduced-motion: reduce) { .results-last img { animation: none; } }
   .results-nav { display: flex; justify-content: center; gap: 10px; margin-top: 12px; }
   .results-nav button { width: 44px; height: 44px; padding: 0; display: grid; place-items: center; background: none; border: 1.5px solid var(--ink); border-radius: 2px; color: var(--ink); cursor: pointer; }
@@ -2433,11 +2431,14 @@ hr {
           <p class="result-who"><b>Past speakers from Google and Meta</b><br>Online event, name kept private</p>
         </div>
         <div class="result results-last">
-          <img src="assets/cutout-1.webp" alt="" width="560" height="363" loading="lazy" draggable="false">
-          <img src="assets/cutout-2.webp" alt="" width="560" height="363" loading="lazy" draggable="false">
-          <img src="assets/cutout-3.webp" alt="" width="560" height="363" loading="lazy" draggable="false">
-          <img src="assets/cutout-4.webp" alt="" width="504" height="282" loading="lazy" draggable="false">
-          <p>More on the way</p>
+          <img src="assets/launch-1.webp" alt="" width="576" height="360" loading="lazy" draggable="false">
+          <img src="assets/launch-2.webp" alt="" width="576" height="360" loading="lazy" draggable="false">
+          <div class="results-next">
+            <p class="result-say">More on the way</p>
+            <p class="result-num">2027 launches</p>
+          </div>
+          <img src="assets/launch-3.webp" alt="" width="576" height="360" loading="lazy" draggable="false">
+          <img src="assets/launch-4.webp" alt="" width="576" height="360" loading="lazy" draggable="false">
         </div>
       </div>
     </div>
