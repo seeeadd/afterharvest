@@ -2215,6 +2215,14 @@ hr {
   .results-next { position: relative; text-align: center; padding: calc(var(--card) * .055) 0 calc(var(--card) * .045); }
   .results .results-next .result-num { font-size: calc(var(--card) * .146); line-height: 1; margin: 8px 0 0; background: linear-gradient(90deg, #262119 34%, #8A4A2A 66%, #D6A044 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
   @media (prefers-reduced-motion: reduce) { .next-move { animation: none; } }
+  /* 6 7: the two digits trade places like the hands in the meme, then rest. Hover keeps it going. */
+  .six-seven { white-space: nowrap; }
+  .six-seven i { display: inline-block; font-style: normal; animation: six-seven 5s ease-in-out infinite; }
+  .six-seven i + i { animation-name: seven-six; }
+  .result-who:hover .six-seven i { animation-duration: 2.6s; }
+  @keyframes six-seven { 0%, 56%, 100% { transform: none; } 63%, 77%, 91% { transform: translateY(-.2em); } 70%, 84% { transform: translateY(.2em); } }
+  @keyframes seven-six { 0%, 56%, 100% { transform: none; } 63%, 77%, 91% { transform: translateY(.2em); } 70%, 84% { transform: translateY(-.2em); } }
+  @media (prefers-reduced-motion: reduce) { .six-seven i { animation: none; } }
   .results-nav { display: flex; justify-content: center; align-items: center; gap: 18px; margin-top: 14px; }
   .results-nav button { padding: 0; display: grid; place-items: center; background: none; border: 0; color: var(--ink); cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .results-nav button[data-go] { width: 64px; height: 64px; border: 1.5px solid var(--ink); border-radius: 2px; }
@@ -2455,7 +2463,7 @@ hr {
           </div>
           <div class="result-by">
             <img class="result-mark" src="assets/mark-creator.jpg" alt="" width="46" height="46" loading="lazy" draggable="false">
-            <p class="result-who"><b>Bailey Vann</b>, 67K YouTube subscribers<br>ThriveCart sales from her live events</p>
+            <p class="result-who"><b>Bailey Vann</b>, <span class="six-seven" role="img" aria-label="67K"><i>6</i><i>7</i>K</span> YouTube subscribers<br>ThriveCart sales from her live events</p>
           </div>
         </div>
         <div class="result">
