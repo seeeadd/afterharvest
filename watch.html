@@ -99,6 +99,10 @@
   --umber:    #58513F; /* secondary text, captions, metadata */
   --hairline: #CBC7BC; /* 1px borders, dividers, table rules */
 
+  /* ---- The cut: straight edges, corners taken off at 45 degrees ---- */
+  --cut-12: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
+  --cut-8: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px);
+
   /* ---- Accents (UI — rationed; unchanged) ---- */
   --yolk:  #C98F2E; /* THE accent. ≤3% of any screen */
   --wheat: #C89B4B; /* stitch mid-tone, subdued gold */
@@ -288,8 +292,9 @@ hr {
   html { overflow-x: hidden; overflow-x: clip; }
   body {
     margin: 0; background: var(--eggshell);
-    background-image: url("assets/asset-14.svg"), url("assets/asset-15.svg");
-    background-size: 220px 220px, 30px 30px;
+    /* fine cotton paper. The strip above the hero stays plain */
+    background-image: linear-gradient(var(--eggshell) 0 110px, transparent 110px), url("assets/paper.webp");
+    background-size: 100% 110px, 256px 256px; background-repeat: no-repeat, repeat;
     color: var(--ink); font-family: var(--font-serif);
     /* clip, not hidden. The branches deliberately sit past the page edge, and
        overflow-x:hidden on body alone still left the viewport scrollable a few
@@ -310,23 +315,14 @@ hr {
   .nav-garland { position: absolute; left: -60px; right: -60px; top: -34px; height: 132px; z-index: 1; pointer-events: none; overflow: visible; }
   .nav-garland canvas { display: block; margin: 0 auto; filter: drop-shadow(0 4px 7px rgba(38,33,25,0.13)); }
   .nav {
-    position: relative; z-index: 2; border-radius: 13px;
-    display: flex; align-items: center; gap: 22px; padding: 8px 10px 8px 20px;
-    /* nearly solid, not a live blur: a blur behind a fixed bar is redrawn on every scrolled frame */
-    background: rgba(254,253,250,0.965);
-    border: 1px solid var(--hairline);
+    position: relative; z-index: 2; clip-path: var(--cut-12);
+    display: flex; align-items: center; gap: 22px; padding: 7px 7px 7px 20px;
+    background: var(--card);
   }
   .nav .brand { display: flex; align-items: center; }
   .nav .wm { height: 26px; display: block; width: auto; }
   .nav .spacer { margin-left: auto; }
-  .nav .pill { padding: 8px 16px 11px; font-size: 10px; }
-  .nav .pill .pill-ico { width: 15px; height: 15px; transition: width 460ms var(--ease-out), height 460ms var(--ease-out); }
   @media (max-width: 760px){
-    .nav .pill { padding: 10px 14px 13px; }
-    /* the full sentence plus the wordmark exceeds a 375px bar, so the CTA drops its
-       filler words here and reads "free plan" rather than being clipped */
-    .nav .pill .pw { display: none; }
-    .nav .pill .pill-ico { width: 13px; height: 13px; }
     .nav-garland { left: -20px; right: -20px; }
   }
   .nav { flex-wrap: nowrap; }
@@ -342,9 +338,6 @@ hr {
   .nav { transition: padding var(--nav-dur) var(--nav-ease), gap var(--nav-dur) var(--nav-ease),
                      background-color var(--nav-dur) var(--nav-ease); }
   .nav .wm { transition: height var(--nav-dur) var(--nav-ease); }
-  .nav .pill { transition: font-size var(--nav-dur) var(--nav-ease), padding var(--nav-dur) var(--nav-ease),
-                           transform var(--dur-fast) var(--ease-out), filter 0.28s var(--ease-out),
-                           color 0.28s var(--ease-out); }
   .nav-garland { transition: opacity 240ms linear, transform var(--nav-dur) var(--nav-ease);
     will-change: opacity, transform; }
   .nav .brand .lockup { display: flex; align-items: center; gap: 0; }
@@ -356,70 +349,29 @@ hr {
 
   .nav-wrap[data-compact="1"] { top: 8px; }
   .nav-wrap[data-compact="1"] .nav-shell { width: min(580px, 100%); }
-  /* frosted, and still the hand-cut crystal edge: shapeNav keeps clipping it */
-  .nav-wrap[data-compact="1"] .nav { padding: 8px 9px 8px 15px; gap: 14px; }
+  .nav-wrap[data-compact="1"] .nav { padding: 7px 7px 7px 18px; gap: 14px; }
   .nav-wrap[data-compact="1"] .nav .wm { height: 21px; }
-  .nav-wrap[data-compact="1"] .nav .wm-mark { height: 21px; width: 21px; opacity: 1; margin-right: 10px; }
-  .nav-wrap[data-compact="1"] .nav .pill { font-size: 9.5px; padding: 9px 15px 11px; letter-spacing: 0.075em; }
-  .nav-wrap[data-compact="1"] .nav .pill .pill-ico { width: 13px; height: 13px; }
+  .nav-wrap[data-compact="1"] .nav .wm-mark { height: 26px; width: 26px; opacity: 1; margin-right: 10px; }
   /* the garland spills far wider than the compressed bar, so it retracts rather than clipping */
   .nav-wrap[data-compact="1"] .nav-garland { opacity: 0; transform: translateY(-12px) scale(0.96); }
 
-  /* ---------- crystal CTA button ---------- */
+  /* ---------- CTA button: one flat cut stone ---------- */
   .cta-row { margin-top: 40px; display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
   .micro { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--umber); }
   .pill {
-    position: relative; z-index: 0; color: var(--eggshell); text-decoration: none;
-    font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase;
-    display: inline-flex; align-items: center; gap: 9px; white-space: nowrap;
-    padding: 17px 34px 22px; border: none; cursor: pointer;
-    clip-path: polygon(7% 8%, 2% 58%, 10% 100%, 90% 100%, 98% 60%, 93% 10%, 50% 0);
-    background: linear-gradient(180deg, #0e0a06, #040302);
-    filter: drop-shadow(0 13px 20px rgba(38,33,25,0.5)) drop-shadow(0 0 16px rgba(200,155,75,0.34));
-    transition: transform var(--dur-fast) var(--ease-out), filter var(--dur-fast) var(--ease-out);
+    display: inline-flex; align-items: center; gap: 9px; white-space: nowrap; border: 0; cursor: pointer;
+    padding: 17px 40px 18px; clip-path: var(--cut-8); background: var(--ink); color: var(--eggshell); text-decoration: none;
+    font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 17px; font-weight: 600; line-height: 1.3; letter-spacing: 0.005em;
+    transition: background-color 0.25s var(--ease-out);
   }
-  .pill::before {
-    content: ""; position: absolute; inset: 0 0 7px 0; z-index: -1;
-    clip-path: polygon(7% 8%, 2% 58%, 10% 100%, 90% 100%, 98% 60%, 93% 10%, 50% 0);
-    background: conic-gradient(from 202deg at 50% 4%, #4a3d2a 0deg 40deg, rgba(244,235,214,0.7) 40deg 41.5deg, #241d13 41.5deg 82deg, rgba(244,235,214,0.55) 82deg 83.5deg, #463829 83.5deg 124deg, rgba(244,235,214,0.7) 124deg 125.5deg, #1e1710 125.5deg 166deg, rgba(244,235,214,0.55) 166deg 167.5deg, #4a3d2a 167.5deg 208deg, rgba(244,235,214,0.7) 208deg 209.5deg, #241d13 209.5deg 250deg, rgba(244,235,214,0.55) 250deg 251.5deg, #463829 251.5deg 292deg, rgba(244,235,214,0.7) 292deg 293.5deg, #1e1710 293.5deg 334deg, rgba(244,235,214,0.55) 334deg 335.5deg, #4a3d2a 335.5deg 360deg);
-    box-shadow: inset 0 2px 0 rgba(242,233,212,0.34), inset 0 -3px 5px rgba(0,0,0,0.55);
-  }
-  .pill::after {
-    content: ""; position: absolute; inset: 0 0 7px 0; z-index: -1;
-    clip-path: polygon(7% 8%, 2% 58%, 10% 100%, 90% 100%, 98% 60%, 93% 10%, 50% 0);
-    /* The first layer is the travelling glint. It rides on ::after rather than
-       on .pill itself because .pill's own background is painted underneath
-       ::before, whose conic facets would hide it completely. */
-    background:
-      linear-gradient(104deg, transparent 36%, rgba(255,247,227,0.10) 43%,
-                      rgba(255,250,236,0.62) 49%, rgba(255,247,227,0.12) 55%, transparent 63%),
-      linear-gradient(180deg, rgba(244,235,214,0.2), rgba(244,235,214,0) 32%),
-      linear-gradient(180deg, transparent calc(56% - 1px), rgba(244,235,214,0.5) 56%, transparent calc(56% + 1px)),
-      linear-gradient(180deg, transparent calc(76% - 1px), rgba(0,0,0,0.38) 76%, transparent calc(76% + 1px));
-    background-size: 260% 100%, auto, auto, auto;
-    background-repeat: no-repeat, repeat, repeat, repeat;
-    background-position: 190% 0, 0 0, 0 0, 0 0;
-    animation: pillShine 5.2s var(--ease-out, ease) infinite;
-  }
-  /* sweeps across, then waits off-frame - a glint, not a strobe */
-  @keyframes pillShine {
-    0%   { background-position: 190% 0, 0 0, 0 0, 0 0; }
-    34%  { background-position: -90% 0, 0 0, 0 0, 0 0; }
-    100% { background-position: -90% 0, 0 0, 0 0, 0 0; }
-  }
-  @media (prefers-reduced-motion: reduce){ .pill::after { animation: none; } }
-  .pill b { font-weight: 800; color: var(--yolk); }
-  .pill::before, .pill::after { transition: filter 0.28s var(--ease-out, ease), opacity 0.28s var(--ease-out, ease); }
-  .pill { transition: transform var(--dur-fast) var(--ease-out), filter 0.28s var(--ease-out), color 0.28s var(--ease-out); }
-  .pill:hover { transform: translateY(-2px); color: #FFFDF6;
-    filter: drop-shadow(0 16px 26px rgba(38,33,25,0.45)) drop-shadow(0 0 30px rgba(232,161,0,0.8)) drop-shadow(0 0 14px rgba(255,251,240,0.75)); }
-  .pill:hover::before { filter: brightness(2.5) saturate(1.15); }            /* facets flare toward white-gold */
-  .pill:hover::after { opacity: 1; filter: brightness(1.7); }
-  .pill:hover .arrow { color: #FFFDF6; }
-  @media (prefers-reduced-motion: reduce){ .pill:hover { transform: none; } }
-  .pill:focus-visible { outline: 2px solid var(--yolk); outline-offset: 4px; }
-  .pill .arrow { color: var(--wheat); font-family: var(--font-serif); }
-  .pill .pill-ico { width: 17px; height: 17px; display: block; margin-bottom: 2px; flex: none; }
+  .pill .arrow { color: var(--wheat); transition: transform 0.25s var(--ease-out); }
+  .pill:hover { background: #3A3226; color: var(--eggshell); }
+  .pill:hover .arrow { transform: translateX(3px); }
+  /* the cut trims anything outside the shape, so the focus ring sits inside it */
+  .pill:focus-visible { outline: 2px solid var(--wheat); outline-offset: -8px; }
+  .nav .pill { font-size: 15px; height: 44px; padding: 0 20px 1px; }
+  .pill .pw-s { display: none; }
+  @media (max-width: 760px){ .nav .pill .pw { display: none; } .nav .pill .pw-s { display: inline; } .nav .pill { padding: 0 16px 1px; } }
 
   /* ---------- S1 hero ---------- */
   .hero { position: relative; padding: 30px 0 40px; }
@@ -688,24 +640,18 @@ hr {
 
   /* ---------- Fillout form slot ---------- */
   .plan { position: relative; padding: 64px 0 88px; overflow: hidden; }
+  /* the crystal ends on the plain page colour; the paper's grain comes up out of it */
+  .plan { background: linear-gradient(var(--eggshell), rgba(249,249,247,0)) no-repeat 0 0 / 100% 200px; }
   .plan .wrap { position: relative; z-index: 2; }
-  /* subtle palette-knife harbour painting behind the form */
-  /* soft painting halo anchored behind each side scarecrow */
-  .plan-art { position: absolute; bottom: 0; z-index: 0; pointer-events: none;
-    width: 360px; height: 470px;
-    background-image: url("assets/asset-16.webp"); background-size: cover; background-position: center 35%;
-    opacity: 0.3;
-    -webkit-mask-image: radial-gradient(ellipse 60% 52% at 50% 58%, #000 0%, #000 36%, transparent 80%);
-            mask-image: radial-gradient(ellipse 60% 52% at 50% 58%, #000 0%, #000 36%, transparent 80%); }
-  .plan-art.left  { left:  max(0px, calc(50% - 744px)); }
-  .plan-art.right { right: max(0px, calc(50% - 744px)); transform: scaleX(-1); }
   /* scarecrows standing at the sides of the form */
   .plan-cast { position: absolute; bottom: 0; z-index: 1; pointer-events: none; user-select: none;
-    width: 168px; filter: drop-shadow(0 12px 20px rgba(38,33,25,0.14)); }
+    width: 168px; }
+  /* standing on the ground: a soft shadow at the feet only */
+  .plan-cast::before { content: ""; position: absolute; z-index: -1; left: 30%; right: 28%; bottom: 19px; height: 12px; border-radius: 50%; background: rgba(38,33,25,0.16); filter: blur(5px); }
   .plan-cast img { width: 100%; height: auto; display: block; }
   .plan-cast.left  { left:  max(14px, calc(50% - 648px)); }
   .plan-cast.right { right: max(14px, calc(50% - 648px)); transform: scaleX(-1); }
-  @media (max-width: 1180px) { .plan-cast, .plan-art { display: none; } }
+  @media (max-width: 1180px) { .plan-cast { display: none; } }
 
   /* ---------- the cast peeks out from behind the form ----------
      Every figure sits fully BEHIND the card in its resting state, so it is invisible.
@@ -865,13 +811,15 @@ hr {
   .pf-opt[aria-checked="true"] i::after { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--ftx); }
   .pf-opt:focus-visible { outline: 2px solid var(--yolk); outline-offset: 2px; }
 
-  .pf-next { margin-top: 30px; display: inline-flex; align-items: center; gap: 10px;
-    background: var(--ftx); color: #201C15; border: 0; border-radius: 6px;
-    padding: 15px 26px; cursor: pointer;
-    font-family: var(--font-serif); font-size: 19px; font-weight: 600;
-    transition: transform var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out); }
-  .pf-next:hover { transform: translateY(-1px); background: #fff; }
-  .pf-next:focus-visible { outline: 2px solid var(--yolk); outline-offset: 3px; }
+  /* every button in the form shares one cut */
+  .pf-next { margin-top: 30px; display: inline-flex; align-items: center; gap: 9px; border: 0; cursor: pointer;
+    padding: 17px 40px 18px; clip-path: var(--cut-8); background: var(--eggshell); color: var(--ink); text-decoration: none;
+    font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 17px; font-weight: 600; line-height: 1.3; letter-spacing: 0.005em;
+    transition: background-color 0.25s var(--ease-out); }
+  .pf-next span { color: var(--rust); transition: transform 0.25s var(--ease-out); }
+  .pf-next:hover, .pf-book:hover { background: #FFFFFF; color: var(--ink); }
+  .pf-next:hover span { transform: translateX(3px); }
+  .pf-next:focus-visible, .pf-book:focus-visible { outline: 2px solid var(--rust); outline-offset: -8px; }
   .pf-err { margin-top: 13px; font-size: 15px; color: #E9A78E; min-height: 1em; }
   /* the foot row: a worded Back and Start over, side by side, both quiet */
   .pf-foot { display: flex; align-items: center; justify-content: center; gap: 26px; margin-top: 20px; }
@@ -1032,77 +980,22 @@ hr {
     animation: pfp-sweep 7.5s cubic-bezier(0.4, 0, 0.6, 1) 1.8s infinite; }
   @keyframes pfp-sweep { 0%, 78% { transform: skewX(-12deg) translateX(0); } 100% { transform: skewX(-12deg) translateX(480%); } }
 
-  /* the button: the page's crystal, cut in light so it sits on the dark card */
-  .pf-go { position: relative; z-index: 0; margin-top: 26px; display: inline-flex; align-items: center; gap: 12px;
-    padding: 18px 40px 23px; border: 0; cursor: pointer; color: #1E1810;
-    font-family: var(--font-mono); font-size: 12.5px; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase;
-    clip-path: polygon(7% 8%, 2% 58%, 10% 100%, 90% 100%, 98% 60%, 93% 10%, 50% 0);
-    background: linear-gradient(180deg, #FFFDF8, #EEE7D7);
-    filter: drop-shadow(0 14px 22px rgba(0,0,0,0.5)) drop-shadow(0 0 16px rgba(200,155,75,0.3));
-    transition: transform var(--dur-fast) var(--ease-out), filter 0.34s var(--ease-out), color 0.28s var(--ease-out); }
-  .pf-go::before { content: ""; position: absolute; inset: 0 0 7px 0; z-index: -1;
-    clip-path: polygon(7% 8%, 2% 58%, 10% 100%, 90% 100%, 98% 60%, 93% 10%, 50% 0);
-    background: conic-gradient(from 202deg at 50% 4%,
-      #F4EDDD 0deg 40deg, #FFFFFF 40deg 41.5deg, #E6DDC8 41.5deg 82deg, #FFFFFF 82deg 83.5deg,
-      #F0E8D6 83.5deg 124deg, #FFFFFF 124deg 125.5deg, #E2D8C1 125.5deg 166deg, #FFFFFF 166deg 167.5deg,
-      #F4EDDD 167.5deg 208deg, #FFFFFF 208deg 209.5deg, #E6DDC8 209.5deg 250deg, #FFFFFF 250deg 251.5deg,
-      #F0E8D6 251.5deg 292deg, #FFFFFF 292deg 293.5deg, #E2D8C1 293.5deg 334deg, #FFFFFF 334deg 335.5deg, #F4EDDD 335.5deg 360deg);
-    box-shadow: inset 0 2px 0 rgba(255,255,255,0.9), inset 0 -3px 5px rgba(120,100,60,0.22);
-    transition: filter 0.3s var(--ease-out); }
-  .pf-go::after { content: ""; position: absolute; inset: 0 0 7px 0; z-index: -1; pointer-events: none;
-    clip-path: polygon(7% 8%, 2% 58%, 10% 100%, 90% 100%, 98% 60%, 93% 10%, 50% 0);
-    background:
-      linear-gradient(180deg, transparent calc(56% - 1px), rgba(255,255,255,0.7) 56%, transparent calc(56% + 1px)),
-      linear-gradient(180deg, transparent calc(76% - 1px), rgba(120,100,60,0.22) 76%, transparent calc(76% + 1px)),
-      linear-gradient(105deg, rgba(255,255,255,0) 40%, rgba(255,255,255,0.9) 50%, rgba(255,255,255,0) 60%);
-    background-size: 100% 100%, 100% 100%, 240% 100%;
-    background-position: 0 0, 0 0, 140% 0;
-    background-repeat: no-repeat; }
-  .pf-go-ico { width: 17px; height: 17px; flex: none; display: block; margin-bottom: 1px; }
-  .pf-go-a { color: var(--rust); font-family: var(--font-serif); font-size: 16px; line-height: 1;
-    transition: transform 0.3s var(--ease-out), color 0.3s var(--ease-out);
-    animation: pfgo-nudge 4.6s ease-in-out 2s infinite; }
-  @keyframes pfgo-nudge { 0%, 82%, 100% { transform: translateX(0); } 88% { transform: translateX(4px); } 94% { transform: translateX(0); } }
-  /* a light runs round the cut edge so the thing reads as live before any hand reaches it */
-  @property --ring { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
-  .pf-go-ring { position: absolute; inset: -3px -3px 4px -3px; z-index: -2; pointer-events: none;
-    clip-path: polygon(7% 8%, 2% 58%, 10% 100%, 90% 100%, 98% 60%, 93% 10%, 50% 0);
-    background: conic-gradient(from var(--ring) at 50% 50%,
-      rgba(200,155,75,0) 0deg, rgba(200,155,75,0) 250deg, rgba(232,161,0,0.9) 300deg,
-      rgba(255,251,240,1) 320deg, rgba(232,161,0,0.9) 340deg, rgba(200,155,75,0) 360deg);
-    animation: pfgo-ring 5.2s linear infinite; }
-  @keyframes pfgo-ring { to { --ring: 360deg; } }
-  /* the facet sweep passes on its own every few seconds, and the build bar breathes */
-  .pf-go::after { animation: pfgo-idle-sweep 6s cubic-bezier(0.4, 0, 0.3, 1) 1.4s infinite; }
-  @keyframes pfgo-idle-sweep { 0%, 76% { background-position: 0 0, 0 0, 140% 0; } 100% { background-position: 0 0, 0 0, -60% 0; } }
-  .pf-go-bar { animation: pfgo-bar-idle 6s cubic-bezier(0.4, 0, 0.3, 1) 1.4s infinite; }
-  @keyframes pfgo-bar-idle { 0%, 70% { transform: scaleX(0); } 86% { transform: scaleX(1); } 100% { transform: scaleX(1); opacity: 0; } }
-  .pf-go { animation: pfgo-breathe 6s ease-in-out 1.4s infinite; }
-  @keyframes pfgo-breathe { 0%, 72%, 100% { filter: drop-shadow(0 14px 22px rgba(0,0,0,0.5)) drop-shadow(0 0 16px rgba(200,155,75,0.3)); }
-    86% { filter: drop-shadow(0 16px 24px rgba(0,0,0,0.48)) drop-shadow(0 0 26px rgba(232,161,0,0.62)); } }
-  .pf-go:hover, .pf-start[data-hot="1"] .pf-go { animation: none; }
-  .pf-go:hover .pf-go-bar, .pf-start[data-hot="1"] .pf-go-bar { animation: none; }
-  .pf-go:hover .pf-go-a, .pf-start[data-hot="1"] .pf-go-a { animation: none; }
-  /* the build bar: fills as you hold the hand there, the same way the plan fills */
-  .pf-go-bar { position: absolute; left: 14%; right: 14%; bottom: 10px; height: 2px; border-radius: 1px;
-    background: var(--wheat); transform: scaleX(0); transform-origin: 0 50%;
-    transition: transform 700ms cubic-bezier(0.3, 0.9, 0.4, 1); }
-  .pf-go:hover, .pf-start[data-hot="1"] .pf-go { transform: translateY(-2px); color: #120E08;
-    filter: drop-shadow(0 18px 28px rgba(0,0,0,0.42)) drop-shadow(0 0 30px rgba(232,161,0,0.72)) drop-shadow(0 0 12px rgba(255,251,240,0.7)); }
-  .pf-go:hover::before, .pf-start[data-hot="1"] .pf-go::before { filter: brightness(1.06); }
-  .pf-go:hover::after, .pf-start[data-hot="1"] .pf-go::after { animation: pfgo-sweep 0.9s cubic-bezier(0.4, 0, 0.3, 1) forwards; }
-  @keyframes pfgo-sweep { from { background-position: 0 0, 0 0, 140% 0; } to { background-position: 0 0, 0 0, -60% 0; } }
-  .pf-go:hover .pf-go-a, .pf-start[data-hot="1"] .pf-go-a { transform: translateX(5px); color: #8E4B2E; }
-  .pf-go:hover .pf-go-bar, .pf-start[data-hot="1"] .pf-go-bar { transform: scaleX(1); }
-  .pf-go:focus-visible { outline: 2px solid var(--yolk); outline-offset: 4px; }
+  /* the button: the same cut as every other, in light so it sits on the dark card */
+  .pf-go { margin-top: 26px; display: inline-flex; align-items: center; gap: 9px; border: 0; cursor: pointer;
+    padding: 17px 40px 18px; clip-path: var(--cut-8); background: var(--eggshell); color: var(--ink);
+    font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 17px; font-weight: 600; line-height: 1.3; letter-spacing: 0.005em;
+    transition: background-color 0.25s var(--ease-out); }
+  .pf-go-a { color: var(--rust); transition: transform 0.25s var(--ease-out); }
+  .pf-go:hover { background: #FFFFFF; }
+  .pf-go:hover .pf-go-a { transform: translateX(3px); }
+  .pf-go:focus-visible { outline: 2px solid var(--rust); outline-offset: -8px; }
 
   @media (prefers-reduced-motion: reduce){
     .pf-plan-glow, .pf-doc, .pf-doc-sweep { animation: none; }
     .pf-doc { transform: rotate(-3deg); }
     .pf-doc img, .pf-doc-stitch { transition: none; }
     .pf-doc-stitch { --p: 100%; }
-    .pf-go:hover, .pf-start[data-hot="1"] .pf-go { transform: none; }
-    .pf-go, .pf-go::after, .pf-go-bar, .pf-go-a, .pf-go-ring, .pf-start-bg, .pf-start-rim, .pf-start-draft, .pfd-scan,
+    .pf-start-bg, .pf-start-rim, .pf-start-draft, .pfd-scan,
     .pfd-grid, .pfd-s *, .pfd-tb *, .pfd-caret, .pfd-env, .pfd-day, .pfd-line, .pfd-dot, .pfd-ring { animation: none !important; }
     .pfd-s path, .pfd-s rect, .pfd-s circle, .pfd-tb path, .pfd-tb rect, .pfd-line { stroke-dashoffset: 0; }
     .pfd-s text, .pfd-tb text, .pfd-dot { opacity: 1; } .pfd-s .pfd-fill { fill-opacity: 1; } }
@@ -1111,7 +1004,7 @@ hr {
     .pf-plan { width: 146px; }
     .pf-start-h { font-size: 25px; margin-top: 18px; }
     .pf-start-p { font-size: 15.5px; }
-    .pf-go { padding: 16px 32px 21px; font-size: 11.5px; } }
+ }
 
   /* ---------- thank-you: the plan is laid out, stitched, and sent ---------- */
   .pf-make { margin: 22px auto 24px; max-width: 360px; }
@@ -1270,12 +1163,12 @@ hr {
     .pf-name { font-size: 13px; }
     .pf-q h3 { font-size: 21px; }
     .pf-q p { font-size: 15px; }
-    .pf-opt, .pf-in input, .pf-in textarea, .pf-next { font-size: 16.5px; }
+    .pf-opt, .pf-in input, .pf-in textarea { font-size: 16.5px; }
     .pf-opt { min-width: 100%; box-sizing: border-box; }
   }
   @media (prefers-reduced-motion: reduce){
     .pf-screen[data-on="1"] { animation: none; }
-    .pf-next:hover, .pf-back:hover { transform: none; }
+    .pf-back:hover { transform: none; }
   }
 
   /* placeholder frame — remove once the real Fillout embed is pasted in */
@@ -1476,12 +1369,10 @@ hr {
     /* the hero's decorative background paints over static content; the video escapes it
        with position:relative, and this line needs the same escape or it vanishes */
     position: relative; z-index: 3; }
-  .vsl-step .rule { height: 1px; width: 56px; background: var(--hairline); }
 
   .plan-book-head { display: flex; align-items: center; justify-content: center; gap: 12px;
     margin-bottom: 12px; font-family: var(--font-mono); font-size: 10.5px; font-weight: 600;
     letter-spacing: 0.09em; text-transform: uppercase; color: var(--umber); }
-  .plan-book-head .rule { height: 1px; flex: 1; max-width: 90px; background: var(--hairline); }
   .plan-book-lead { text-align: center; font-family: var(--font-serif);
     font-size: 15.5px; line-height: 1.65; color: var(--umber); margin: 0 auto 22px; max-width: 84ch; }
   .plan-book-frame { background: var(--card); border: 1px solid var(--hairline);
@@ -1502,12 +1393,10 @@ hr {
     transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out); }
   .plan-alt-link:hover { color: var(--ink); border-color: var(--ink); }
   /* and the same offer on the thank-you screen, the highest-intent moment on the page */
-  .pf-book { display: inline-flex; align-items: center; gap: 9px; margin-top: 22px;
-    padding: 14px 26px; cursor: pointer; text-decoration: none;
-    background: var(--ftx); color: #201C15; border: 0; border-radius: 6px;
-    font-family: var(--font-serif); font-size: 17px; font-weight: 600;
-    transition: transform var(--dur-fast) var(--ease-out); }
-  .pf-book:hover { transform: translateY(-1px); }
+  .pf-book { margin-top: 22px; display: inline-flex; align-items: center; gap: 9px; border: 0; cursor: pointer;
+    padding: 17px 40px 18px; clip-path: var(--cut-8); background: var(--eggshell); color: var(--ink); text-decoration: none;
+    font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 17px; font-weight: 600; line-height: 1.3; letter-spacing: 0.005em;
+    transition: background-color 0.25s var(--ease-out); }
   .pf-done .pf-book { margin-top: 26px; }
   /* the handset rings every few seconds: a quick wobble, and the two arcs pulse out */
   .pf-book-ico { width: 17px; height: 17px; flex: none; display: block; overflow: visible; }
@@ -1522,168 +1411,72 @@ hr {
   @media (prefers-reduced-motion: reduce){ .pf-book-ico .hs, .pf-book-ico .w1, .pf-book-ico .w2 { animation: none; } }
 
 
-  /* ---------- booking dock: a cut stone, dark, sat on the cream page ---------- */
-  .dock { position: fixed; right: 22px; bottom: 22px; z-index: 60; width: 336px;
-    /* The page's own paper. The silhouette does the gem work; the surface stays quiet.
-       No radiating wedges: a conic from a single point reads as a pinwheel, not a cut. */
-    background:
-      linear-gradient(160deg, #FEFDFA 0%, #F8F5EF 54%, #FCFAF6 100%);
-    border: 0; padding: 38px 30px 30px; color: var(--ink);
-    filter:
-      drop-shadow(0 24px 44px rgba(38,33,25,0.19))
-      drop-shadow(0 3px 8px rgba(38,33,25,0.10));
-    /* Sixteen sides and not one of them square to the page. Every edge is slanted,
-       every edge is a different length, and the widest point sits above centre on the
-       right and below centre on the left, so the outline cannot resolve as a rectangle
-       with the corners taken off. */
-    clip-path: polygon(
-      46px 6px,
-      calc(100% - 62px) 0,
-      calc(100% - 18px) 22px,
-      calc(100% - 3px) 74px,
-      100% 46%,
-      calc(100% - 9px) 63%,
-      calc(100% - 2px) 79%,
-      calc(100% - 14px) calc(100% - 34px),
-      calc(100% - 58px) calc(100% - 4px),
-      52px 100%,
-      14px calc(100% - 30px),
-      2px calc(100% - 72px),
-      0 57%,
-      10px 41%,
-      1px 30%,
-      5px 62px);
+  /* ---------- booking dock: a sheet of the page's paper, cut like the header ---------- */
+  .dock { position: fixed; right: 22px; bottom: 22px; z-index: 60; width: 336px; color: var(--ink); font-family: var(--font-sans);
+    /* the shadow sits out here: .dock-card is cut, and the cut would trim it */
+    filter: drop-shadow(0 0 0.6px rgba(38,33,25,0.38)) drop-shadow(0 1px 1px rgba(38,33,25,0.05)) drop-shadow(0 14px 28px rgba(38,33,25,0.13));
     opacity: 0; transform: translateY(14px);
     transition: opacity 460ms var(--ease-out), transform 520ms var(--ease-out); }
-  /* two planes, not ten. Light rakes across the stone from the upper right and the
-     lower left falls into shadow, which is the only place any colour lives. */
-  .dock::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
-    background:
-      linear-gradient(232deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.34) 26%,
-                      rgba(255,255,255,0) 50%),
-      linear-gradient(52deg, rgba(146,134,176,0.13) 0%, rgba(146,134,176,0.04) 24%,
-                      rgba(146,134,176,0) 44%),
-      /* one seam where the two planes meet, and nothing else */
-      linear-gradient(146deg, transparent calc(52% - 0.7px), rgba(255,255,255,0.55) 52%,
-                      transparent calc(52% + 0.7px)); }
-  .dock > * { position: relative; z-index: 1; }
-  .dock .dock-thread { z-index: 2; }
   .dock[hidden] { display: none; }
-  /* the girdle: a lit edge all the way round, brightest where the light comes from */
-  .dock::before { content: ""; position: absolute; inset: -1px; z-index: -1;
-    background: linear-gradient(150deg,
-      rgba(255,255,255,0.92) 0%, var(--hairline) 44%,
-      rgba(228,221,204,0.9) 70%, rgba(168,157,190,0.5) 100%);
-    clip-path: inherit; }
   .dock[data-in="1"] { opacity: 1; transform: none; }
-  .dock-thread { position: absolute; left: 58px; right: 70px; top: 9px; height: 2px;
-    transform: rotate(-1.5deg); transform-origin: left center;
-    background: repeating-linear-gradient(90deg,
-      rgba(200,155,75,0.6) 0 7px, transparent 7px 12px); }
-  .dock-x { position: absolute; top: 26px; right: 20px; width: 24px; height: 24px; padding: 0;
+  .dock[data-in="0"] { opacity: 0; transform: none; pointer-events: none; transition: opacity 200ms linear; }
+  .dock-card { position: relative; padding: 24px; background: var(--card); clip-path: var(--cut-12); }
+  /* one of the page's own stitched birds, sat on the top edge */
+  .dock-bird { position: absolute; right: 54px; bottom: calc(100% - 2px); line-height: 0; pointer-events: none; }
+  .dock-bird canvas { display: block; }
+
+  .dock-x { position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; padding: 0;
     display: grid; place-items: center; background: none; border: 0; cursor: pointer;
-    color: var(--umber); opacity: 0.5; transition: opacity var(--dur-fast) var(--ease-out); }
-  .dock-x svg { width: 13px; height: 13px; }
-  .dock-x:hover { opacity: 1; }
+    color: var(--umber); transition: color 0.2s var(--ease-out); }
+  .dock-x svg { width: 14px; height: 14px; }
+  .dock-x:hover { color: var(--ink); }
 
-  .dock-who { display: flex; align-items: center; gap: 11px; margin: 2px 0 16px; }
+  .dock-who { display: flex; align-items: center; gap: 12px; margin: 0 0 18px; }
   .dock-av { position: relative; flex: none; width: 42px; height: 42px; }
-  .dock-av img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block;
-    border: 1px solid rgba(255,255,255,0.95); }
-  .dock-av i { position: absolute; right: 0; top: 1px; width: 10px; height: 10px; border-radius: 50%;
-    background: var(--sage, #8A9068); border: 2px solid #FAF8F3; }
+  .dock-av img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+  .dock-av i { position: absolute; right: 2px; top: 2px; width: 10px; height: 10px; border-radius: 50%;
+    background: var(--sage, #8A9068); border: 2px solid var(--card); }
   .dock-id { display: block; min-width: 0; }
-  .dock-id b { display: block; font-family: var(--font-serif); font-size: 15px;
-    font-weight: 600; color: var(--ink); line-height: 1.2; }
-  .dock-id em { display: block; font-family: var(--font-mono); font-style: normal; font-size: 10px;
-    letter-spacing: 0.05em; color: var(--umber); margin-top: 3px; }
+  .dock-id b { display: block; font-size: 15px; font-weight: 600; line-height: 1.3; }
+  .dock-id em { display: block; font-style: normal; font-size: 13px; line-height: 1.4; color: var(--umber); }
 
-  .dock-head { font-family: 'Olivera', var(--font-display); font-weight: 700; font-size: 21px;
-    letter-spacing: 0.02em; line-height: 1.14; color: var(--ink); margin: 0 0 8px; }
-  .dock-copy { font-family: var(--font-serif); font-size: 14px; line-height: 1.58;
-    color: var(--umber); margin: 0 0 16px; }
+  .dock-head { font-family: 'Olivera', 'Literata', Georgia, serif; font-weight: 400; font-size: 23px;
+    line-height: 1.14; margin: 0 0 8px; -webkit-text-stroke: 0.3px currentColor; }
+  /* Olivera has no question mark, so this one comes from another face: lighter, to match */
+  .dock-head .qm { font-weight: 300; -webkit-text-stroke: 0; }
+  .dock-copy { font-size: 14px; line-height: 1.58; color: var(--umber); margin: 0 0 18px; }
 
-  .dock-pick { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.06em;
-    text-transform: uppercase; color: var(--umber); margin: 0 0 8px; }
-  .dock-days { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 14px; }
-  .dock-day { display: flex; flex-direction: column; align-items: center; gap: 2px;
-    padding: 9px 2px; cursor: pointer; background: rgba(255,255,255,0.55);
-    border: 1px solid var(--hairline); border-radius: 5px;
-    color: var(--umber);
-    transition: border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out),
-                background var(--dur-fast) var(--ease-out); }
-  .dock-day .dow { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.06em;
-    text-transform: uppercase; }
-  .dock-day .dom { font-family: var(--font-serif); font-size: 15px; font-weight: 600;
-    color: var(--ink); line-height: 1.1; }
-  .dock-day:hover { border-color: var(--wheat); background: rgba(255,255,255,0.92);
-    color: var(--ink); }
-  .dock-day[aria-pressed="true"] { border-color: var(--wheat); background: rgba(200,155,75,0.09);
-    color: var(--ink); }
+  .dock-pick { font-size: 13px; font-weight: 500; line-height: 1.4; color: var(--umber); margin: 0 0 8px; }
+  .dock-days { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 16px; }
+  .dock-day { display: flex; flex-direction: column; align-items: center; gap: 1px;
+    padding: 8px 2px; cursor: pointer; background: none; font-family: inherit;
+    border: 1px solid var(--hairline); border-radius: 2px; color: var(--umber);
+    transition: border-color 0.2s var(--ease-out); }
+  .dock-day .dow { font-size: 12px; font-weight: 500; line-height: 1.3; }
+  .dock-day .dom { font-size: 16px; font-weight: 600; color: var(--ink); line-height: 1.2; }
+  .dock-day:hover { border-color: var(--umber); }
+  .dock-day[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+  .dock-day:focus-visible, .dock-x:focus-visible { outline: 2px solid var(--wheat); outline-offset: 2px; }
 
-  .dock-cta { display: flex; align-items: center; justify-content: center; gap: 9px;
-    width: 100%; box-sizing: border-box; text-align: center;
-    text-decoration: none; color: var(--eggshell);
-    background: linear-gradient(178deg, #332C22 0%, #262119 60%, #201C15 100%);
-    border-radius: 5px; padding: 13px 16px;
-    font-family: var(--font-mono); font-size: 10px; font-weight: 700; letter-spacing: 0.09em;
-    text-transform: uppercase;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.16);
-    transition: transform var(--dur-fast) var(--ease-out), filter var(--dur-fast) var(--ease-out); }
-  .dock-cta:hover { transform: translateY(-1px); filter: brightness(1.18); color: var(--eggshell); }
-  /* the handset is the same drawing language as the nav pill: hairline outline in the
-     button's own colour, wheat reserved for the detail that carries meaning */
-  .dock-cta-ico { width: 15px; height: 15px; flex: none; display: block; margin-top: -1px; }
-  .dock-cta:hover .dock-cta-ico { transform: rotate(-8deg); }
-  .dock-cta-ico { transition: transform var(--dur-fast) var(--ease-out); }
-  /* ---------- dismiss: the stone cracks from the point you hit, then breaks ---------- */
-  .dock-crack { position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; }
-  .dock[data-shatter="1"] { transition: none; }
-  .dock[data-shatter="1"] .dock-crack { opacity: 1; }
-  .dock[data-shatter="1"] > *:not(.dock-crack) { opacity: 0; transition: opacity 130ms linear; }
-  .dock-crack path { stroke: #FFFDF8; stroke-width: 1.6; fill: none;
-    stroke-linecap: round; stroke-linejoin: round;
-    filter: drop-shadow(0 0 2.5px rgba(255,255,255,0.95))
-            drop-shadow(0 0 6px rgba(200,155,75,0.5));
-    stroke-dasharray: var(--len); stroke-dashoffset: var(--len);
-    animation: ah-crack 165ms cubic-bezier(0.3,0.9,0.4,1) var(--cd, 0ms) forwards; }
-  @keyframes ah-crack { to { stroke-dashoffset: 0; } }
-
-  .dock-shatter { position: fixed; z-index: 61; pointer-events: none; }
-  .dock-shatter .shard { position: absolute; inset: 0; will-change: transform, opacity;
-    animation: ah-shard 640ms cubic-bezier(0.17,0.72,0.3,1) var(--delay, 0ms) forwards; }
-  .dock-shatter .shard-face { position: absolute; inset: 0;
-    filter: drop-shadow(0 1px 2px rgba(38,33,25,0.22)); }
-  @keyframes ah-shard {
-    0%   { transform: translate3d(0,0,0) rotate(0deg); opacity: 1; }
-    14%  { transform: translate3d(calc(var(--tx) * 0.05), calc(var(--ty) * 0.05), 0)
-                     rotate(calc(var(--rot) * 0.07)); opacity: 1; }
-    100% { transform: translate3d(var(--tx), var(--ty), 0) rotate(var(--rot)) scale(0.93);
-           opacity: 0; } }
-  @media (prefers-reduced-motion: reduce){
-    .dock-crack, .dock-shatter { display: none !important; } }
+  .dock-cta { display: flex; justify-content: center; padding: 13px 16px 14px; font-size: 16px; }
 
   @media (max-width: 900px){ .dock { display: none !important; } }
   @media (prefers-reduced-motion: reduce){ .dock { transition: opacity 200ms linear; transform: none; } }
 
   /* ---------- refined closing footer ---------- */
-  footer.foot { position: relative; margin-top: 46px; border-top: 1px solid var(--hairline); background: linear-gradient(180deg, #FFFEFB, #FCFAF4); background-image: url("assets/asset-14.svg"), url("assets/asset-15.svg"); background-size: 200px 200px, 26px 26px; padding: 46px 0 40px; overflow: hidden; }
-  footer.foot::before { content: ""; position: absolute; inset: 0; background: radial-gradient(70% 130% at 88% 0%, rgba(232,161,0,0.06), transparent 62%); pointer-events: none; }
-  footer.foot::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0.5; mix-blend-mode: multiply;
-    background-image: repeating-linear-gradient(0deg, rgba(92,83,64,0.05) 0 1px, transparent 1px 4px), repeating-linear-gradient(90deg, rgba(92,83,64,0.05) 0 1px, transparent 1px 4px); }
-  .foot-mark { position: absolute; top: -6px; left: 50%; transform: translateX(-50%) rotate(45deg); width: 11px; height: 11px; background: linear-gradient(135deg, #FFFDF7, var(--wheat)); border: 1px solid var(--wheat); box-shadow: 0 0 0 5px #FFFEFB; z-index: 4; }
+  footer.foot { position: relative; margin-top: 0; padding: 46px 0 40px; overflow: hidden; }
   .foot-inner { position: relative; z-index: 3; display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; flex-wrap: wrap; }
   .foot-id { display: flex; align-items: flex-end; gap: 15px; }
   .foot-sprig { position: relative; flex: none; align-self: flex-end; line-height: 0; filter: drop-shadow(0 3px 6px rgba(38,33,25,0.14)); }
   .foot-id .wm2 { height: 35px; width: auto; display: block; }
-  .foot-id .tag { font-family: var(--font-mono); font-style: normal; font-size: 10.5px; font-weight: 600;
-    letter-spacing: 0.11em; text-transform: uppercase; color: var(--umber); margin: 11px 0 0; }
+  .foot-id .tag { font-family: var(--font-sans); font-style: normal; font-size: 14px; font-weight: 500;
+    color: var(--umber); margin: 11px 0 0; }
   /* the founder credit is a real entity signal, so it stays in the HTML, but quiet */
   .foot-id .tag.founders { font-family: var(--font-serif); font-style: normal;
     font-size: 12.5px; color: var(--umber); margin-top: 7px; }
   .foot-id .tag.founders b { font-weight: 600; color: var(--ink); }
   .foot-meta { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-  .foot-meta span, .foot-meta a { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--umber); text-decoration: none; }
+  .foot-meta span, .foot-meta a { font-family: var(--font-sans); font-size: 14px; font-weight: 500; color: var(--umber); text-decoration: none; }
   .foot-meta .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--wheat); flex: none; }
   .foot-meta a:hover { color: var(--ink); }
   .foot-tx { display: inline-flex; align-items: center; gap: 6px; }
@@ -1703,11 +1496,9 @@ hr {
     .wrap { padding: 0 22px; }
     .nav { gap: 12px; padding: 11px 10px 11px 16px; }
     .nav .wm { height: 25px; }
-    .nav .pill { font-size: 9.5px; letter-spacing: 0.06em; gap: 6px; }
     .cats-wrap { width: min(94vw, 720px); padding: 13px 22px 15px; }
     .cats { font-size: 14px; gap: 5px; }
     .hero .sub { font-size: 16px; }
-    .cta-row .pill { font-size: 11px; padding: 15px 24px 20px; }
     .plan { padding: 44px 0 64px; }
     .plan-head h2 { font-size: 31px; -webkit-text-stroke: 1px currentColor; }
 
@@ -1735,7 +1526,6 @@ hr {
   @media (max-width: 400px){
     h1.headline { font-size: 34px; }
     .knot-n { display: none; }
-    .nav .pill { font-size: 8.5px; padding: 9px 12px 12px; }
     .cats { font-size: 12.5px; }
   }
   @media (prefers-reduced-motion: reduce){
@@ -1791,73 +1581,29 @@ hr {
   .kf-rail h3    { letter-spacing: 0.020em; word-spacing: 0.045em; }
   .tx-body h3    { letter-spacing: 0.018em; word-spacing: 0.04em; }
   .cats          { letter-spacing: 0.055em; gap: 11px; }
-  .dock-head     { letter-spacing: 0.038em; word-spacing: 0.07em;
-                   -webkit-text-stroke: 1.1px currentColor; }
 
   /* labels stamped, not whispered */
-  .icp, .vsl-step, .vsl-note, .micro, .foot-meta { font-weight: 700; letter-spacing: 0.075em; }
-  /* Step 01 was the odd one out: a near-black number on 2px near-black rules,
-     where Steps 02 and 03 both use the gold number on a faint hairline. Same
-     colours across all three now. */
-  .vsl-step .rule { height: 1px; background: var(--ink); opacity: 0.30; }
-  .vsl-step .step-n { font-size: 15px; font-weight: 700; letter-spacing: 0.06em; color: var(--wheat);
-    font-variant-numeric: tabular-nums slashed-zero; }
+  .vsl-note, .micro { font-weight: 700; letter-spacing: 0.075em; }
+  /* every section label: one quiet line in the body face */
+  .icp, .vsl-step, .plan-book-head { font-family: var(--font-sans); font-size: 17px; font-weight: 500; line-height: 1.4; letter-spacing: 0; text-transform: none; color: var(--umber); }
+  .hero .icp { font-size: 16px; }
+  .step-n { font-weight: 600; color: var(--ink); }
+  .plan-head .icp, .plan-book-head { margin-bottom: 14px; }
+  @media (max-width: 760px){ .icp, .vsl-step, .plan-book-head { font-size: 15px; } .hero .icp { font-size: 14px; } }
   .ch-time, .ch-n, .cal-day, .foot-meta { font-variant-numeric: tabular-nums slashed-zero; }
 
   /* ink carries structure; gold is kept for the CTA */
   .icp i { background: var(--ink); border-radius: 0; width: 5px; height: 5px; }
-  .icp .rule { background: var(--ink); opacity: 0.30; }
   .cats em { color: var(--hairline); }
   .plan-head h2 em { font-style: normal; border-bottom: 3px solid var(--ink); padding-bottom: 2px; }
 
-  /* THE NAV SHADOW LIVES ON THE PARENT, and must.
-     .nav is clip-path'd, and CSS applies `filter` BEFORE `clip-path` — a
-     drop-shadow declared on .nav is generated and then clipped away by that same
-     path. The same clip also eats any border. Warm beige-brown rather than grey:
-     a grey shadow on cream reads as a hole punched in the paper. */
-  /* The bar is a solid, neutral sheet with a sheen. It used to blur whatever was
-     behind it; that blur was redrawn on every scrolled frame and made scrolling stutter. */
-  .nav {
-    border: none; box-shadow: none; filter: none;
-    /* Neutral glass, not beige. The tint is plain white over whatever is behind
-       it - the warmth of the page comes through the blur on its own, so the bar
-       does not need a beige fill of its own to belong. */
-    background-color: rgb(251,250,248);
-    background-image:
-      /* the sheen down the top third, which is what sells glass */
-      linear-gradient(180deg, rgba(255,255,255,0.86) 0%, rgba(255,255,255,0.18) 46%,
-                              rgba(255,255,255,0) 72%),
-      /* a neutral settle at the bottom edge, low chroma so it reads as shade */
-      linear-gradient(180deg, rgba(56,54,50,0) 76%, rgba(56,54,50,0.07) 100%); }
-
-  /* the shadow: a blurred copy of the bar's own shape, sitting behind it. It is
-     a SIBLING of .nav, not an ancestor, so it cannot create a backdrop root. */
-  .nav-shell { filter: none; }
-  .nav-shell::before {
-    content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
-    border-radius: 13px; clip-path: url(#nav-cut);
-    /* near-neutral: a fully grey shadow on cream reads as a hole punched in the
-       paper, so this keeps a trace of warmth without being a beige band */
-    background: rgba(64,60,54,0.26);
-    filter: blur(11px);
-    transform: translateY(6px) scale(0.985);
-    transition: transform var(--nav-dur) var(--nav-ease),
-                opacity var(--nav-dur) var(--nav-ease); }
-  .nav-wrap[data-compact="1"] .nav-shell::before {
-    transform: translateY(4px) scale(0.99); opacity: 0.78; }
-  /* the hairline edge, drawn as a ring rather than a border - the clip-path on
-     .nav eats a real border */
-  .nav-shell::after {
-    content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
-    border-radius: 13px; clip-path: url(#nav-cut);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.80),
-                inset 0 0 0 1px rgba(44,41,37,0.13),
-                inset 0 -1px 0 rgba(44,41,37,0.10); }
+  /* THE NAV SHADOW LIVES ON THE PARENT, and must: .nav is cut with clip-path, which
+     would trim a shadow drawn on .nav itself into a hard ledge. */
+  .nav-shell { filter: drop-shadow(0 0 0.6px rgba(38,33,25,0.38)) drop-shadow(0 1px 1px rgba(38,33,25,0.05)) drop-shadow(0 12px 24px rgba(38,33,25,0.10)); }
 
   /* nothing floats on hover — they press */
-  .pill:hover, .pf-next:hover, .pf-go:hover, .pf-book:hover, .dock-cta:hover { transform: none; }
+  .pf-next:hover, .pf-go:hover, .pf-book:hover { transform: none; }
   .pill:active, .pf-next:active, .pf-go:active, .pf-book:active { transform: translateY(1px); }
-  .pill:hover { box-shadow: inset 0 0 0 2px rgba(251,250,246,0.22); }
 
   /* the video on a letterpress offset rather than a blurred halo */
   .vsl-frame { box-shadow: 0 0 0 2px var(--ink), 16px 16px 0 -2px var(--field), 18px 18px 0 0 var(--hairline); }
@@ -1868,10 +1614,7 @@ hr {
   .pf-opt[aria-checked="true"] i::after { border-radius: 0; width: 8px; height: 8px; }
   .pf-in input[type="text"], .pf-in input[type="email"], .pf-in textarea { border-radius: 2px; border-width: 2px; }
 
-  /* the founders credit must not inherit the mono tagline's uppercase */
-  .foot-id .tag.founders { text-transform: none; letter-spacing: 0; font-weight: 400;
-    font-family: 'Literata', Georgia, serif; font-size: 12.5px; }
-  footer.foot { border-top: 1px solid var(--hairline); }
+  .foot-id .tag.founders { font-family: var(--font-sans); font-size: 14px; }
 
   /* ---- TYPE SCALE ----------------------------------------------------------
      The page had six sizes of the same face doing body work - 20, 18, 17, 16.5,
@@ -2154,20 +1897,13 @@ hr {
     .hero .sub { font-size: 16px; line-height: 1.58; letter-spacing: 0.006em;
       word-spacing: 0.02em; max-width: 100%; padding: 0 4px; }
     .cats { font-size: 13px; letter-spacing: 0.03em; gap: 6px; }
-    .icp { font-size: 10px; letter-spacing: 0.07em; }
     .plan-head h2 { font-size: 26px; letter-spacing: 0.014em; }
     .plan-head p { font-size: 15.5px; line-height: 1.55; }
-    .vsl-step { font-size: 9.5px; letter-spacing: 0.09em; gap: 8px; }
-    .vsl-step .rule { width: 26px; }
-    .vsl-step .step-n { font-size: 12px; }
     /* the bar: the mark plus the full sentence does not fit a phone, so the
        filler words go and the mark holds the brand */
     .nav { padding: 7px 8px 7px 12px; gap: 10px; }
     .nav .wm { height: 20px; }
     .nav .wm-mark { height: 19px; width: 19px; margin-right: 7px; }
-    .nav .pill { font-size: 9px; letter-spacing: 0.07em; padding: 9px 12px 11px; }
-    .nav .pill .pw { display: none; }
-    .nav .pill .pill-ico { width: 12px; height: 12px; }
     /* every decorative layer is off on a phone: they cost paint and there is no
        margin to put them in */
     .flock, .weeptree, .navtree { display: none !important; }
@@ -2177,7 +1913,6 @@ hr {
     h1.headline { font-size: 27px; letter-spacing: 0.010em; }
     .hero .sub { font-size: 15.5px; }
     .cats { font-size: 11.5px; gap: 4px; }
-    .nav .pill { font-size: 8.5px; padding: 8px 10px 10px; }
   }
 
 </style>
@@ -2205,7 +1940,7 @@ hr {
       <div class="nav">
         <div class="brand"><a class="lockup" href="#top" aria-label="AfterHarvest home"><img class="wm-mark" src="assets/ah-mark-nav.svg" alt="" aria-hidden="true"><img class="wm" src="assets/asset-1.svg" alt="AfterHarvest"></a></div>
         <span class="spacer"></span>
-        <a class="pill" href="#plan-form"><svg class="pill-ico" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3.5" y="2.5" width="13" height="15" rx="2" stroke="currentColor" stroke-width="1.4"></rect><rect x="7" y="1" width="6" height="3" rx="1" fill="var(--wheat)"></rect><path d="M6 8.5l1.3 1.3 2-2.4" stroke="var(--wheat)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M6 13l1.3 1.3 2-2.4" stroke="var(--wheat)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path><line x1="11" y1="8.6" x2="14" y2="8.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></line><line x1="11" y1="13.1" x2="14" y2="13.1" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></line></svg><span class="pw">get my </span><b>free</b><span class="pw"> event</span> plan <span class="arrow">→</span></a>
+        <a class="pill" href="#plan-form"><span class="pw">Get my free event plan</span><span class="pw-s">Free plan</span><span class="arrow" aria-hidden="true">→</span></a>
       </div>
     </div>
   </div>
@@ -2231,9 +1966,7 @@ hr {
              <iframe src="https://your-video-host/embed/ID" allow="autoplay; fullscreen" allowfullscreen></iframe>
            (or keep the branded poster and set data-vsl-src on .vsl to a direct video file URL). -->
       <div class="vsl-step" aria-label="Step 1 of 3">
-        <span class="rule"></span>
         <span><span class="step-n">Step 01</span> &middot; Watch the video</span>
-        <span class="rule"></span>
       </div>
       <div class="vsl" data-vsl-src="">
         <div class="vsl-frame">
@@ -2290,17 +2023,7 @@ hr {
 
       <!-- CTA — smooth-scrolls to the Fillout form section below -->
       <div class="cta-row">
-        <a class="pill" href="#plan-form">
-          <svg class="pill-ico" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-            <rect x="3.5" y="2.5" width="13" height="15" rx="2" stroke="currentColor" stroke-width="1.4"></rect>
-            <rect x="7" y="1" width="6" height="3" rx="1" fill="var(--wheat)"></rect>
-            <path d="M6 8.5l1.3 1.3 2-2.4" stroke="var(--wheat)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
-            <path d="M6 13l1.3 1.3 2-2.4" stroke="var(--wheat)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
-            <line x1="11" y1="8.6" x2="14" y2="8.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></line>
-            <line x1="11" y1="13.1" x2="14" y2="13.1" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></line>
-          </svg>
-          get my <b>free</b> event plan <span class="arrow">→</span>
-        </a>
+        <a class="pill" href="#plan-form"><span>Get my free event plan</span><span class="arrow" aria-hidden="true">→</span></a>
       </div>
 
     </div>
@@ -2310,14 +2033,10 @@ hr {
   <section class="plan" id="plan-form">
     <div class="plan-cast left"><img src="assets/ah-cal-left.svg" alt="Cross-stitch scarecrow at a laptop, standing beside the AfterHarvest 3-day virtual event booking calendar" width="540" height="1008"></div>
     <div class="plan-cast right"><img src="assets/ah-cal-right.svg" alt="Cross-stitch scarecrow with arms crossed, marking the AfterHarvest launch event plan request" width="540" height="1008"></div>
-    <div class="plan-art left"></div>
-    <div class="plan-art right"></div>
     <div class="wrap">
       <div class="plan-slot">
         <div class="plan-head">
-          <div class="icp" aria-label="Step 2 of 3"><span class="rule"></span>
-            <span><span class="step-n">Step 02</span> &middot; Get your free plan</span>
-            <span class="rule"></span></div>
+          <div class="icp" aria-label="Step 2 of 3"><span><span class="step-n">Step 02</span> &middot; Get your free plan</span></div>
           <h2>Want a free 3-day live event <em>plan</em>?</h2>
           <p>Wondering if a 3-day event would work for your offer specifically? We’ll make you a plan built around your own offer, numbers, and audience - the topic, the structure, and the numbers we’d project. Answer the questions below. Takes ~5 minutes, and <em>the AfterHarvest team will send you the plan in 24–48 hours</em>.</p>
         </div>
@@ -2346,9 +2065,7 @@ hr {
            The form is the primary path: it produces a plan, and the plan does the selling. -->
       <div class="plan-book">
         <div class="plan-book-head">
-          <span class="rule"></span>
-          <span><span class="step-n">Step 03</span> &middot; book the call</span>
-          <span class="rule"></span>
+          <span><span class="step-n">Step 03</span> &middot; Book the call</span>
         </div>
         <p class="plan-book-lead">Already know you want to run one? Grab a time. Thirty minutes,
           and you&#x27;ll leave with the shape of your event and the revenue floor we&#x27;d put in
@@ -2370,7 +2087,6 @@ hr {
   <!-- ============ refined closing footer ============ -->
   <div class="seam" aria-hidden="true" data-kind="seam-chevron" data-cell="1.7" data-rows="11"></div>
   <footer class="foot" data-screen-label="03 Footer">
-    <span class="foot-mark" aria-hidden="true"></span>
     <div class="wrap foot-inner">
       <div class="foot-id">
         <div class="txt">
@@ -2464,7 +2180,7 @@ hr {
 
         </div>
 
-            <div class="icp tx-lede"><span class="rule"></span> Full transcript <span class="rule"></span></div>
+            <div class="icp tx-lede">Full transcript</div>
           <h3>The Offer in 60 Seconds</h3>
           <p>So if you&#x27;re watching this video so whether you watch the video on our email or not you can watch this video instead to learn exactly what it is we do (in detail) so your next launch is probably already half planned you know you have a bunch of stuff coming up you have launches coming up</p>
           <p>You have course launches coming up you have plans for YouTube a bunch of stuff this is not for like replacing any of your existing stuff or like breaking any of that instead but your friends probably already are so in the next 60 seconds</p>
@@ -2626,57 +2342,8 @@ hr {
   }
   if (document.fonts && document.fonts.ready) { document.fonts.ready.then(mountHero); } else { window.addEventListener('load', mountHero); }
 
-  // shape the floating nav into a soft, irregular organic bar.
-  // The path is built ONCE in objectBoundingBox units, so the browser rescales it
-  // for free as the bar narrows. No per-frame JS, no forced layout, no re-clipping
-  // during the compression — that loop was the stutter.
+  // the floating nav
   (function(){
-    var built = false;
-    function buildNavClip(){
-      var nav = document.querySelector('.nav'); if (!nav) return;
-      var r = nav.getBoundingClientRect(), W = r.width, H = r.height;
-      if (W < 40 || H < 20) return;
-      var cr = 13, ty = 2, by = H - 2, i, x;
-      function wave(v){ return Math.sin(v * 0.017) * 1.4; }
-      var steps = 20;
-      var X = function(px){ return (px / W).toFixed(5); };
-      var Y = function(px){ return (px / H).toFixed(5); };
-      var d = 'M' + X(cr) + ' ' + Y(ty);
-      for (i = 1; i <= steps; i++){ x = cr + (W - 2*cr) * (i/steps);
-        d += 'L' + X(x) + ' ' + Y(ty + wave(x)); }
-      d += 'Q' + X(W) + ' ' + Y(ty) + ' ' + X(W) + ' ' + Y(ty + cr);
-      d += 'L' + X(W) + ' ' + Y(by - cr);
-      d += 'Q' + X(W) + ' ' + Y(by) + ' ' + X(W - cr) + ' ' + Y(by);
-      for (i = 1; i <= steps; i++){ x = (W - cr) - (W - 2*cr) * (i/steps);
-        d += 'L' + X(x) + ' ' + Y(by - wave(x)); }
-      d += 'Q' + X(0) + ' ' + Y(by) + ' ' + X(0) + ' ' + Y(by - cr);
-      d += 'L' + X(0) + ' ' + Y(ty + cr);
-      d += 'Q' + X(0) + ' ' + Y(ty) + ' ' + X(cr) + ' ' + Y(ty) + 'Z';
-
-      var svg = document.getElementById('nav-cut-svg');
-      if (!svg) {
-        svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-        svg.id = 'nav-cut-svg';
-        svg.setAttribute('aria-hidden', 'true');
-        svg.setAttribute('width', '0'); svg.setAttribute('height', '0');
-        svg.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
-        svg.innerHTML = '<defs><clipPath id="nav-cut" clipPathUnits="objectBoundingBox">'
-                      + '<path d=""/></clipPath></defs>';
-        document.body.appendChild(svg);
-      }
-      svg.querySelector('#nav-cut path').setAttribute('d', d);
-      nav.style.webkitClipPath = 'url(#nav-cut)';
-      nav.style.clipPath = 'url(#nav-cut)';
-      built = true;
-    }
-    function run(){ buildNavClip(); }
-    if (document.fonts && document.fonts.ready) { document.fonts.ready.then(run); }
-    else { window.addEventListener('load', run); }
-    // only on resize, and only because the wave phase is tied to absolute width
-    window.addEventListener('resize', function(){
-      clearTimeout(window.__navT); window.__navT = setTimeout(buildNavClip, 180);
-    });
-
     // ---- compress on scroll ----
     (function(){
       var wrap = document.querySelector('.nav-wrap'); if (!wrap) return;
@@ -3617,15 +3284,7 @@ hr {
       st.appendChild(el('h3','pf-start-h', 'Get my free 3-day event plan'));
       st.appendChild(el('p','pf-start-p', 'Quick questions, about 5 minutes. The plan lands in your inbox within 48 hours.'));
       var go = el('button','pf-go',
-        '<span class="pf-go-ring" aria-hidden="true"></span>' +
-        '<svg class="pf-go-ico" viewBox="0 0 20 20" fill="none" aria-hidden="true">' +
-          '<rect x="3.5" y="2.5" width="13" height="15" rx="2" stroke="currentColor" stroke-width="1.4"/>' +
-          '<rect x="7" y="1" width="6" height="3" rx="1" fill="#C89B4B"/>' +
-          '<path d="M6 8.5l1.3 1.3 2-2.4" stroke="#C89B4B" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>' +
-          '<path d="M6 13l1.3 1.3 2-2.4" stroke="#C89B4B" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>' +
-          '<line x1="11" y1="8.6" x2="14" y2="8.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>' +
-          '<line x1="11" y1="13.1" x2="14" y2="13.1" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>' +
-        '<span class="pf-go-l">Build my plan</span><span class="pf-go-a" aria-hidden="true">&rarr;</span><span class="pf-go-bar" aria-hidden="true"></span>');
+        '<span class="pf-go-l">Build my plan</span><span class="pf-go-a" aria-hidden="true">&rarr;</span>');
       go.type = 'button';
       function hot(on){
         st.setAttribute('data-hot', on ? '1' : '0');
@@ -3878,13 +3537,13 @@ hr {
        Styling stays AfterHarvest. Chips are the next five days; each opens Cal on that
        date. Real availability would need a Cal API key, which cannot live in a static page. -->
   <aside class="dock" id="book-dock" aria-label="Book a call" hidden>
+    <span class="dock-bird" aria-hidden="true"></span>
+    <div class="dock-card">
     <button class="dock-x" id="dock-x" type="button" aria-label="Dismiss">
       <svg viewBox="0 0 14 14" fill="none" aria-hidden="true">
         <path d="M3.5 3.5l7 7M10.5 3.5l-7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
       </svg>
     </button>
-    <div class="dock-thread" aria-hidden="true"></div>
-
     <div class="dock-who">
       <span class="dock-av">
         <img src="assets/sean-canela-v2.png" alt="" width="256" height="256">
@@ -3896,17 +3555,18 @@ hr {
       </span>
     </div>
 
-    <p class="dock-head">Rather just talk it through?</p>
+    <p class="dock-head">Rather just talk it through<span class="qm">?</span></p>
     <p class="dock-copy">Skip the form. We&#x27;ll go through your offer and your list on the
       call, and I&#x27;ll give you the number we&#x27;d put in writing.</p>
 
     <p class="dock-pick">What day suits you?</p>
     <div class="dock-days" id="dock-days" role="group" aria-label="Pick a day"></div>
 
-    <a class="dock-cta" id="dock-cta" href="https://cal.com/team/afterharvest/3-day-event"
+    <a class="pill dock-cta" id="dock-cta" href="https://cal.com/team/afterharvest/3-day-event"
        data-cal-namespace="3-day-event"
        data-cal-link="team/afterharvest/3-day-event"
-       data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}'><svg class="dock-cta-ico" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7.1 2.9 4.9 4c-.8.4-1.15 1.35-.8 2.2a16 16 0 0 0 9.7 9.7c.85.35 1.8 0 2.2-.8l1.1-2.2c.3-.6.08-1.32-.5-1.64l-2.3-1.28a1.2 1.2 0 0 0-1.5.27l-.72.83a12 12 0 0 1-3.36-3.36l.83-.72a1.2 1.2 0 0 0 .27-1.5L8.74 3.4a1.2 1.2 0 0 0-1.64-.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"></path><path d="M13.5 2.5a5 5 0 0 1 4 4" stroke="var(--wheat)" stroke-width="1.4" stroke-linecap="round"></path><path d="M13 5.4a2.3 2.3 0 0 1 1.6 1.6" stroke="var(--wheat)" stroke-width="1.4" stroke-linecap="round"></path></svg><span>Book a call with me</span></a>
+       data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}'><span>Book a call with me</span><span class="arrow" aria-hidden="true">→</span></a>
+    </div>
   </aside>
 
   <!-- booking dock logic, isolated from the Cal embed so one cannot break the other -->
@@ -3982,6 +3642,11 @@ hr {
       if (!force && y / span < 0.42) return;   // past the video and the form
       shown = true;
       dock.hidden = false;
+      var perch = dock.querySelector('.dock-bird');
+      if (perch && window.AHStitch && innerWidth > 900) {
+        var c = document.createElement('canvas'); perch.appendChild(c);
+        AHStitch.mount(c, { kind: 'bp-b-0', cols: 64, rows: 64, cell: 0.74, seed: 20, twinkle: false, animate: false });
+      }
       requestAnimationFrame(function(){ dock.setAttribute('data-in', '1'); });
       window.removeEventListener('scroll', onScroll);
     }
@@ -3989,108 +3654,10 @@ hr {
     window.addEventListener('scroll', onScroll, { passive: true });
     if (force) check();
 
-    // ---- dismiss: crack from the point of impact, then break apart ----
-    var REDUCE = window.matchMedia &&
-                 window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    // deterministic jitter, so the break looks the same every time rather than random
-    var JIT = [0.42,-0.63,0.28,-0.35,0.71,-0.19,0.55,-0.48,0.13,-0.77,0.36,-0.24,
-               0.68,-0.41,0.22,-0.59,0.47,-0.31,0.75,-0.15];
-    var jn = 0;
-    function jit(){ return JIT[(jn++) % JIT.length]; }
-
-    // where the box edge is cut, clockwise from the top-left corner. Uneven on purpose.
-    var RIM = [[0,0],[44,0],[100,0],[100,38],[100,100],[61,100],[18,100],[0,63],[0,22]];
-
-    function shatter(){
-      var r = dock.getBoundingClientRect(), W = r.width, H = r.height;
-      var xb = x.getBoundingClientRect();
-      // the crack starts where the pointer actually landed
-      var ox = ((xb.left + xb.right) / 2 - r.left) / W * 100;
-      var oy = ((xb.top + xb.bottom) / 2 - r.top) / H * 100;
-
-      // 1. cracks race out from the impact point across the intact stone
-      var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-      svg.setAttribute('class', 'dock-crack');
-      svg.setAttribute('viewBox', '0 0 100 100');
-      svg.setAttribute('preserveAspectRatio', 'none');
-      svg.setAttribute('aria-hidden', 'true');
-      var picks = [1, 3, 5, 7];
-      for (var c = 0; c < picks.length; c++) {
-        var t = RIM[picks[c]], d = 'M' + ox + ' ' + oy, steps = 4, len = 0;
-        var px = ox, py = oy;
-        for (var k = 1; k <= steps; k++) {
-          var f = k / steps;
-          var nx = ox + (t[0] - ox) * f + (k < steps ? jit() * 9 : 0);
-          var ny = oy + (t[1] - oy) * f + (k < steps ? jit() * 9 : 0);
-          d += 'L' + nx.toFixed(2) + ' ' + ny.toFixed(2);
-          len += Math.sqrt((nx-px)*(nx-px) + (ny-py)*(ny-py)); px = nx; py = ny;
-        }
-        var p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-        p.setAttribute('d', d);
-        p.setAttribute('vector-effect', 'non-scaling-stroke');
-        p.style.setProperty('--len', len.toFixed(1));
-        p.style.setProperty('--cd', (c * 22) + 'ms');
-        svg.appendChild(p);
-      }
-      dock.appendChild(svg);
-      dock.setAttribute('data-shatter', '1');
-
-      // 2. once the cracks land, swap the stone for its pieces
-      setTimeout(function(){
-        var cs = getComputedStyle(dock);
-        var planes = getComputedStyle(dock, '::after').backgroundImage;
-        var faceBg = (planes && planes !== 'none' ? planes + ', ' : '') + cs.backgroundImage;
-        var gem = cs.clipPath;
-
-        var layer = document.createElement('div');
-        layer.className = 'dock-shatter';
-        layer.style.cssText = 'left:' + r.left + 'px;top:' + r.top + 'px;' +
-                              'width:' + W + 'px;height:' + H + 'px';
-
-        for (var i = 0; i < RIM.length; i++) {
-          var a = RIM[i], b = RIM[(i + 1) % RIM.length];
-          var cx = (ox + a[0] + b[0]) / 3, cy = (oy + a[1] + b[1]) / 3;
-          var dx = cx - ox, dy = cy - oy;
-          var m = Math.sqrt(dx*dx + dy*dy) || 1;
-          var throwPx = 74 + Math.abs(jit()) * 96;
-
-          var shard = document.createElement('div');
-          shard.className = 'shard';
-          shard.style.clipPath =
-            'polygon(' + ox + '% ' + oy + '%,' + a[0] + '% ' + a[1] + '%,' +
-                         b[0] + '% ' + b[1] + '%)';
-          shard.style.setProperty('--tx', (dx / m * throwPx).toFixed(1) + 'px');
-          shard.style.setProperty('--ty', (dy / m * throwPx + 26).toFixed(1) + 'px');
-          shard.style.setProperty('--rot', (jit() * 17).toFixed(1) + 'deg');
-          shard.style.setProperty('--delay', Math.round(Math.abs(jit()) * 70) + 'ms');
-
-          var face = document.createElement('div');
-          face.className = 'shard-face';
-          face.style.backgroundImage = faceBg;
-          face.style.webkitClipPath = gem;
-          face.style.clipPath = gem;
-          shard.appendChild(face);
-          layer.appendChild(shard);
-        }
-        document.body.appendChild(layer);
-        dock.style.visibility = 'hidden';
-
-        setTimeout(function(){
-          if (layer.parentNode) layer.parentNode.removeChild(layer);
-          dock.hidden = true;
-        }, 780);
-      }, 175);
-    }
-
     x.addEventListener('click', function(){
       try { store && store.setItem(KEY, '1'); } catch(e){}
-      if (REDUCE) {
-        dock.setAttribute('data-in', '0');
-        setTimeout(function(){ dock.hidden = true; }, 320);
-        return;
-      }
-      shatter();
+      dock.setAttribute('data-in', '0');
+      setTimeout(function(){ dock.hidden = true; }, 220);
     });
   })();
   </script>
