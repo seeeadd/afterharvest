@@ -2199,7 +2199,7 @@ hr {
   .result { flex: none; width: var(--card); scroll-snap-align: start; }
   /* the end of the row: next year's pages drift in from the right, out of the paper, and never quite arrive */
   .results-last { align-self: center; }
-  .next-row { --tile: calc((var(--card) - 14px) / 2); width: calc(var(--card) + clamp(0px, 50vw - 520px, 240px)); overflow: hidden; padding: 8px 0 30px; margin-bottom: -30px;
+  .next-row { --tile: calc(var(--card) * .385); width: calc(var(--card) + clamp(0px, 50vw - 520px, 240px)); overflow: hidden; padding: 8px 0 30px; margin-bottom: -30px;
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 38%, rgba(0,0,0,.45) 66%, transparent 97%); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 38%, rgba(0,0,0,.45) 66%, transparent 97%); }
   .next-move { display: flex; width: max-content; animation: next-arrive 64s linear infinite; }
   .results-next ~ .next-row .next-move { animation-duration: 82s; animation-delay: -30s; }
@@ -2225,6 +2225,11 @@ hr {
   .result-video { border-radius: 3px; overflow: hidden; }
   .result-video img { width: 100%; height: 100%; object-fit: cover; }
   .result-video svg { position: absolute; left: 50%; top: 63%; width: 56px; transform: translate(-50%, -50%); }
+  /* short silent loops from the real event replays; they only load and play while on screen */
+  .result-live { position: relative; }
+  .result-replay { position: absolute; display: block; height: auto; object-fit: cover; pointer-events: none; background: #f4f1ea; }
+  .result-replay.is-jay { left: -2.5%; bottom: 5%; width: 41%; aspect-ratio: 560 / 314; border-radius: 5px; box-shadow: 0 0 0 2px #FDFDFC, 0 10px 24px -4px rgba(0,0,0,.55); }
+  .result-replay.is-bailey { background: none; left: 0; top: 1.6%; width: 45.46%; aspect-ratio: 560 / 314; border-radius: 4px; }
   .results .result-who { font-size: 16px; line-height: 1.5; margin-top: 16px; color: var(--umber); }
   .result-by { display: flex; align-items: center; gap: 12px; margin-top: 16px; }
   .results .result-by .result-who { margin-top: 0; }
@@ -2390,10 +2395,13 @@ hr {
           <div class="result-top">
             <img class="result-shot result-post" src="assets/proof-jay-threads-post.jpg" alt="Jay Clouse on Threads: It took nine years, but we just had our first $100,000+ launch." width="1254" height="427" loading="lazy" draggable="false">
           </div>
+          <div class="result-live">
           <a class="result-pic result-video" href="https://www.youtube.com/watch?v=nvtJH4wRPEk" target="_blank" rel="noopener">
             <img src="assets/proof-jay-video-thumb.jpg" alt="Watch on YouTube: How We Ran Jay Clouse’s $101k Launch (No Ads)" width="1280" height="720" loading="lazy" draggable="false">
             <svg viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.200 0 34 0 34 0S12.800 0 7.500 1.600a8.500 8.500 0 0 0-6 6.100C0 13.100 0 24 0 24s0 10.900 1.500 16.300a8.500 8.500 0 0 0 6 6C12.800 48 34 48 34 48s21.200 0 26.500-1.600a8.500 8.500 0 0 0 6-6.100C68 34.900 68 24 68 24s0-10.900-1.500-16.300z" fill="#f03"/><path d="M45 24 27 14v20z" fill="#fff"/></svg>
           </a>
+            <video class="result-replay is-jay" data-src="assets/replay-jay.mp4" poster="assets/replay-jay.jpg" aria-label="Jay Clouse presenting live in his event replay" muted loop playsinline disablepictureinpicture preload="none" width="560" height="314"></video>
+          </div>
           <div class="result-by">
             <img class="result-mark" src="assets/mark-creator-science.svg" alt="Creator Science" width="46" height="46" loading="lazy" draggable="false">
             <p class="result-who"><b>Jay Clouse</b>, 146K YouTube subscribers<br><a href="https://www.youtube.com/watch?v=nvtJH4wRPEk" target="_blank" rel="noopener">Watch how we ran it</a></p>
@@ -2405,11 +2413,12 @@ hr {
             <p class="result-num">$350K+</p>
           </div>
           <div class="result-pic">
-            <img class="result-scene" src="assets/scene-creator-2.webp" alt="Bailey Vann in front of the event pages and a ThriveCart dashboard showing 27 orders and $26,065 net revenue." width="1280" height="740" loading="lazy" draggable="false">
+            <img class="result-scene" src="assets/scene-creator-4.webp" alt="Bailey Vann beside her live event replay and ThriveCart totals: $77,572.69 and $40,225.00 gross revenue, and 27 orders with $26,065.98 net revenue." width="1280" height="740" loading="lazy" draggable="false">
+            <video class="result-replay is-bailey" data-src="assets/replay-bailey.mp4" aria-label="Bailey Vann presenting live in her event replay" muted loop playsinline disablepictureinpicture preload="none" width="560" height="314"></video>
           </div>
           <div class="result-by">
             <img class="result-mark" src="assets/mark-creator.jpg" alt="" width="46" height="46" loading="lazy" draggable="false">
-            <p class="result-who"><b>Bailey Vann</b>, 67K YouTube subscribers<br>ThriveCart, hours after day 1 of one launch</p>
+            <p class="result-who"><b>Bailey Vann</b>, 67K YouTube subscribers<br>ThriveCart sales from her live events</p>
           </div>
         </div>
         <div class="result">
@@ -2418,17 +2427,17 @@ hr {
             <p class="result-num">B2B summit</p>
           </div>
           <div class="result-pic">
-            <img class="result-scene" src="assets/scene-summit-2.webp" alt="The event sign-up page and phone page with names and faces hidden, and two messages from the client: “The site looks great!!” and “This is great!”" width="1280" height="740" loading="lazy" draggable="false">
+            <img class="result-scene" src="assets/scene-summit-3.webp" alt="The event sign-up page and phone page with names and faces hidden, and two messages from the client: “The site looks great!!” and “This is great!”" width="1280" height="740" loading="lazy" draggable="false">
           </div>
           <p class="result-who"><b>Past speakers from Google and Meta</b><br>Online event, name kept private</p>
         </div>
         <div class="result">
           <div class="result-top">
             <p class="result-say">A top Substack creator</p>
-            <p class="result-num">50K+ readers</p>
+            <p class="result-num">70K+ readers</p>
           </div>
           <div class="result-pic">
-            <img class="result-cutout" src="assets/cutout-call-2.webp" alt="A sales page, a workshop slide, an email and a video call from one launch, with the client’s name and face hidden." width="1232" height="672" loading="lazy" draggable="false">
+            <img class="result-cutout" src="assets/cutout-call-3.webp" alt="A sales page, a workshop slide, an email and a video call from one launch, with the client’s name and face hidden." width="1232" height="672" loading="lazy" draggable="false">
           </div>
           <div class="result-by">
             <svg class="result-mark" viewBox="0 0 46 46" role="img" aria-label="Substack"><rect width="46" height="46" fill="#FF6719"/><path transform="translate(12.200 12) scale(.9)" fill="#fff" d="M22.539 8.242H1.460V5.406h21.080v2.836zM1.460 10.812V24L12 18.110 22.540 24V10.812H1.460zM22.540 0H1.460v2.836h21.080V0z"/></svg>
@@ -2437,24 +2446,24 @@ hr {
         </div>
         <div class="result results-last">
           <div class="next-row" aria-hidden="true"><div class="next-move">
-            <img src="assets/next-1.webp" alt="" width="640" height="400" loading="lazy" draggable="false">
-            <img src="assets/next-2.webp" alt="" width="640" height="400" loading="lazy" draggable="false">
-            <img src="assets/next-3.webp" alt="" width="640" height="400" loading="lazy" draggable="false">
-            <img src="assets/next-1.webp" alt="" width="640" height="400" loading="lazy" draggable="false">
-            <img src="assets/next-2.webp" alt="" width="640" height="400" loading="lazy" draggable="false">
-            <img src="assets/next-3.webp" alt="" width="640" height="400" loading="lazy" draggable="false">
+            <img src="assets/soon-1.webp" alt="" width="640" height="400" loading="lazy" draggable="false">
+            <img src="assets/soon-2.webp" alt="" width="640" height="400" loading="lazy" draggable="false">
+            <img src="assets/soon-3.webp" alt="" width="640" height="400" loading="lazy" draggable="false">
+            <img src="assets/soon-1.webp" alt="" width="640" height="400" loading="lazy" draggable="false">
+            <img src="assets/soon-2.webp" alt="" width="640" height="400" loading="lazy" draggable="false">
+            <img src="assets/soon-3.webp" alt="" width="640" height="400" loading="lazy" draggable="false">
           </div></div>
           <div class="results-next">
             <p class="result-say">More on the way</p>
             <p class="result-num">2027 launches</p>
           </div>
           <div class="next-row" aria-hidden="true"><div class="next-move">
-            <img src="assets/next-6.webp" alt="" width="640" height="400" loading="lazy" draggable="false">
-            <img src="assets/next-4.webp" alt="" width="640" height="400" loading="lazy" draggable="false">
-            <img src="assets/next-5.webp" alt="" width="640" height="400" loading="lazy" draggable="false">
-            <img src="assets/next-6.webp" alt="" width="640" height="400" loading="lazy" draggable="false">
-            <img src="assets/next-4.webp" alt="" width="640" height="400" loading="lazy" draggable="false">
-            <img src="assets/next-5.webp" alt="" width="640" height="400" loading="lazy" draggable="false">
+            <img src="assets/soon-6.webp" alt="" width="640" height="400" loading="lazy" draggable="false">
+            <img src="assets/soon-4.webp" alt="" width="640" height="400" loading="lazy" draggable="false">
+            <img src="assets/soon-5.webp" alt="" width="640" height="400" loading="lazy" draggable="false">
+            <img src="assets/soon-6.webp" alt="" width="640" height="400" loading="lazy" draggable="false">
+            <img src="assets/soon-4.webp" alt="" width="640" height="400" loading="lazy" draggable="false">
+            <img src="assets/soon-5.webp" alt="" width="640" height="400" loading="lazy" draggable="false">
           </div></div>
         </div>
       </div>
@@ -4253,6 +4262,23 @@ hr {
     });
   })();
   </script>
+<script>
+  /* event replay loops: load when close, play only while visible, stay still if the visitor prefers less motion */
+  (function () {
+    var clips = document.querySelectorAll('.result-replay');
+    if (!clips.length || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var see = new IntersectionObserver(function (list) {
+      list.forEach(function (e) {
+        var v = e.target;
+        if (!e.isIntersecting) { v.pause(); return; }
+        if (!v.src) v.src = v.getAttribute('data-src');
+        v.muted = true;
+        var p = v.play(); if (p) p.catch(function () {});
+      });
+    }, { threshold: 0.25 });
+    clips.forEach(function (v) { see.observe(v); });
+  })();
+</script>
 <script>
   /* ---------- case studies: a row you move yourself ----------
      A plain scroll container, so swiping and arrow keys work without this script.
