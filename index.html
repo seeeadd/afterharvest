@@ -2217,11 +2217,11 @@ hr {
   @media (prefers-reduced-motion: reduce) { .next-move { animation: none; } }
   /* 6 7: the two digits trade places like the hands in the meme, then rest. Hover keeps it going. */
   .six-seven { white-space: nowrap; }
-  .six-seven i { display: inline-block; font-style: normal; animation: six-seven 5s ease-in-out infinite; }
+  .six-seven i { display: inline-block; font-style: normal; animation: six-seven 8s ease-in-out infinite; }
   .six-seven i + i { animation-name: seven-six; }
-  .result-who:hover .six-seven i { animation-duration: 2.6s; }
-  @keyframes six-seven { 0%, 56%, 100% { transform: none; } 63%, 77%, 91% { transform: translateY(-.2em); } 70%, 84% { transform: translateY(.2em); } }
-  @keyframes seven-six { 0%, 56%, 100% { transform: none; } 63%, 77%, 91% { transform: translateY(.2em); } 70%, 84% { transform: translateY(-.2em); } }
+  .result-who:hover .six-seven i { animation-duration: 4s; }
+  @keyframes six-seven { 0%, 76%, 100% { transform: none; } 82%, 94% { transform: translateY(-.11em); } 88% { transform: translateY(.11em); } }
+  @keyframes seven-six { 0%, 76%, 100% { transform: none; } 82%, 94% { transform: translateY(.11em); } 88% { transform: translateY(-.11em); } }
   @media (prefers-reduced-motion: reduce) { .six-seven i { animation: none; } }
   .results-nav { display: flex; justify-content: center; align-items: center; gap: 18px; margin-top: 14px; }
   .results-nav button { padding: 0; display: grid; place-items: center; background: none; border: 0; color: var(--ink); cursor: pointer; -webkit-tap-highlight-color: transparent; }
