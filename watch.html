@@ -1444,8 +1444,6 @@ hr {
 
   .dock-head { font-family: 'Olivera', 'Literata', Georgia, serif; font-weight: 400; font-size: 23px;
     line-height: 1.14; margin: 0 0 8px; -webkit-text-stroke: 0.3px currentColor; }
-  /* Olivera has no question mark, so this one comes from another face: lighter, to match */
-  .dock-head .qm { font-weight: 300; -webkit-text-stroke: 0; }
   .dock-copy { font-size: 14px; line-height: 1.58; color: var(--umber); margin: 0 0 18px; }
 
   .dock-pick { font-size: 13px; font-weight: 500; line-height: 1.4; color: var(--umber); margin: 0 0 8px; }
@@ -1943,9 +1941,15 @@ hr {
   /* ---------- cut crystal: header, corner card, buttons ---------- */
   .cut, .cast { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
   .cut { z-index: -1; }
-  .nav, .dock-card { isolation: isolate;
-    background: linear-gradient(176deg, rgba(255,255,255,0.95), rgba(252,251,248,0.86) 55%, rgba(255,255,255,0.93));
-    -webkit-backdrop-filter: blur(14px) saturate(1.35); backdrop-filter: blur(14px) saturate(1.35); }
+  .lens { position: absolute; width: 0; height: 0; pointer-events: none; }
+  .nav, .dock-card { isolation: isolate; -webkit-backdrop-filter: blur(14px) saturate(1.35); backdrop-filter: blur(14px) saturate(1.35); }
+  /* liquid glass: mostly clear, brighter along the top where the light lands */
+  .nav { background: rgba(255,255,255,0) linear-gradient(178deg, rgba(255,255,255,0.62), rgba(255,255,255,0.40) 45%, rgba(255,255,255,0.52));
+    transition: background-color 0.35s var(--ease-out), padding var(--nav-dur) var(--nav-ease), gap var(--nav-dur) var(--nav-ease);
+    -webkit-backdrop-filter: blur(9px) saturate(1.7) brightness(1.06); backdrop-filter: blur(9px) saturate(1.7) brightness(1.06); }
+  /* over the form or the video the glass brightens, so the links stay readable */
+  .nav-wrap[data-over="video"] .nav { background-color: rgba(255,255,255,0.22); }
+  .nav-wrap[data-over="dark"] .nav { background-color: rgba(255,255,255,0.56); }
   .dock-card { background: linear-gradient(176deg, rgba(255,255,255,0.97), rgba(252,251,248,0.92) 55%, rgba(255,255,255,0.96)); }
   .pill, .pf-go, .pf-next, .pf-book { position: relative; isolation: isolate; -webkit-tap-highlight-color: transparent; }
   .pill.is-cut, .pf-go.is-cut, .pf-next.is-cut, .pf-book.is-cut { clip-path: none; background: none; filter: drop-shadow(0 2px 4px rgba(38,33,25,0.14)); }
@@ -1960,6 +1964,15 @@ hr {
   .pf-go .glint, .pf-next .glint, .pf-book .glint { fill: rgba(200,155,75,0.22); }
   .pill.is-cut:focus-visible, .pf-go.is-cut:focus-visible, .pf-next.is-cut:focus-visible, .pf-book.is-cut:focus-visible { outline-offset: 4px; }
   @media (prefers-reduced-motion: reduce){ .cut .glint { display: none; } }
+
+  /* who it is for: two plain lines */
+  .hero .cats-wrap { width: 100%; padding: 0; margin: 10px 0 0; left: auto; transform: none; background: none; filter: none; clip-path: none; animation: none; }
+  .cats-wrap::before, .cats-wrap::after, .cats-wrap .cats-cv { display: none; }
+  .hero .icp { font-size: 17px; font-weight: 600; color: var(--ink); }
+  .hero .cats { font-family: var(--font-sans); font-size: 16px; font-weight: 500; line-height: 1.5; letter-spacing: 0; gap: 12px; margin-top: 4px;
+    color: #5E5B54; -webkit-text-fill-color: currentColor; -webkit-text-stroke: 0; background: none; animation: none; }
+  .hero .cats em { font-size: 1.1em; font-weight: 700; line-height: 1; color: var(--rust); -webkit-text-fill-color: currentColor; opacity: 1; }
+  @media (max-width: 760px){ .hero .icp { font-size: 15px; } .hero .cats { font-size: clamp(12px, 3.6vw, 14.5px); gap: clamp(5px, 1.8vw, 10px); } }
 
   /* the three links, in the true middle of the bar */
   .nav { display: grid; grid-template-columns: 1fr auto 1fr; }
@@ -1984,7 +1997,7 @@ hr {
   .dock-x { top: 20px; right: 13px; }
   .dock-x svg { width: 12px; height: 12px; }
   .dock-who { margin-bottom: 14px; gap: 10px; } .dock-av { width: 36px; height: 36px; } .dock-av i { width: 9px; height: 9px; right: 1px; top: 1px; }
-  .dock-id b { font-size: 14px; } .dock-head { font-size: 20px; margin-bottom: 6px; }
+  .dock-id b { font-size: 14px; } .dock-head { font-family: var(--font-sans); font-size: 19px; font-weight: 600; line-height: 1.25; letter-spacing: -0.005em; -webkit-text-stroke: 0; margin-bottom: 6px; }
   .dock-copy { font-size: 13.5px; line-height: 1.5; margin-bottom: 14px; }
   .dock-days { gap: 5px; margin-bottom: 13px; } .dock-day { padding: 6px 2px; } .dock-day .dom { font-size: 14.5px; }
   .dock-day[aria-pressed="true"] { box-shadow: none; }
@@ -1992,6 +2005,34 @@ hr {
   @media (max-width: 900px){ .nav-wrap[data-compact="1"] .nav-shell { width: min(580px, 100%); } }
   @media (max-width: 760px){ .nav, .nav-wrap[data-compact="1"] .nav { padding: 5px 6px 6px 13px; } .nav .pill { padding: 0 15px 1px; } }
   #watch, #book-call { scroll-margin-top: 110px; }
+
+  /* ---------- tighter top of the page, with a white fade that keeps the branches off the words ---------- */
+  .hero .hero-inner { max-width: 1050px; }
+  .hero .hero-inner::before { content: ""; position: absolute; z-index: -1; pointer-events: none; left: -150px; right: -150px; top: -70px; bottom: -60px;
+    background: radial-gradient(closest-side, rgba(253,253,252,0.97) 0%, rgba(253,253,252,0.95) 52%, rgba(253,253,252,0.72) 70%, rgba(253,253,252,0.28) 86%, rgba(253,253,252,0) 100%); }
+  .hero .cats-wrap { margin-top: 8px; }
+  .hero .icp { font-size: 16px; line-height: 1.4; }
+  .hero .cats { font-size: 15px; gap: 10px; margin-top: 2px; }
+  .hero h1.headline { font-size: min(4.75vw, 66px); line-height: 1.03; letter-spacing: -0.003em; word-spacing: -0.03em; margin-top: 20px; -webkit-text-stroke-width: 1.5px; text-wrap: initial; }
+  .hero h1.headline .hword { letter-spacing: -0.004em; word-spacing: 0; line-height: 1.16; -webkit-text-stroke-width: 1.2px; }
+  .hero .sub { font-size: 18px; line-height: 1.5; letter-spacing: 0; word-spacing: 0; max-width: 685px; margin-top: 20px; text-wrap: balance; }
+  .hero .vsl-step { margin: 30px auto 14px; }
+  .plan-head h2 { letter-spacing: 0; word-spacing: 0; }
+  .plan-head p { letter-spacing: 0; word-spacing: 0; line-height: 1.55; }
+  @media (max-width: 760px){
+    .hero .icp { font-size: 15px; }
+    .hero .cats { font-size: clamp(11px, 3.4vw, 14.5px); gap: clamp(4px, 1.3vw, 9px); }
+    .hero .hero-inner::before { left: -20px; right: -20px; top: -30px; bottom: -20px; }
+    .hero h1.headline { font-size: clamp(27px, 8.1vw, 48px); line-height: 1.06; margin-top: 16px; -webkit-text-stroke-width: 0.9px; text-wrap: balance; }
+    .hero h1.headline .wide { display: none; }
+    .hero h1.headline .hword { line-height: 1.22; -webkit-text-stroke-width: 0.8px; }
+    .hero .sub { font-size: 16px; margin-top: 16px; }
+    .hero .vsl-step { margin: 24px auto 12px; }
+  }
+
+  /* step labels: a small rust number, then the step in grey */
+  .icp .step-n, .vsl-step .step-n, .plan-book-head .step-n { font-family: var(--font-sans); font-size: 0.82em; font-weight: 600; letter-spacing: 0.01em; color: #954829; margin-right: 3px; }
+  .vsl-step, .plan .icp, .plan-book-head { color: #4F4C46; }
 </style>
   </head>
 <body>
@@ -2032,9 +2073,9 @@ hr {
         <div class="cats-wrap">
           <canvas class="cats-cv" aria-hidden="true"></canvas>
           <div class="icp">For creators, experts, and educators</div>
-          <div class="cats">Courses <em>—</em> Cohorts <em>—</em> Memberships <em>—</em> Communities</div>
+          <div class="cats">Courses <em>·</em> Cohorts <em>·</em> Memberships <em>·</em> Communities</div>
         </div>
-        <h1 class="headline">Learn How Our Clients Got Their Biggest Revenue Months With<br><span class="hword">3-Day Virtual Events</span></h1>
+        <h1 class="headline">Learn How Our Clients Got <br class="wide">Their Biggest Revenue Months With<br><span class="hword">3-Day Virtual Events</span></h1>
         <p class="sub">AfterHarvest builds and runs the entire event, you show up and teach, and we only get paid from what the launch collects. It’s $0 upfront, with a revenue floor we put in writing before we start. The exact plan, our entire offer, and our two guarantees are all in the video below.</p>
       </div>
 
@@ -3632,7 +3673,7 @@ hr {
       </span>
     </div>
 
-    <p class="dock-head">Rather just talk it through<span class="qm">?</span></p>
+    <p class="dock-head">Rather just talk it through?</p>
     <p class="dock-copy">Skip the form. We&#x27;ll go through your offer and your list on the
       call, and I&#x27;ll give you the number we&#x27;d put in writing.</p>
 
@@ -3685,9 +3726,34 @@ hr {
       }
       // a single soft facet across the glass, enough to say stone
       else s += poly(shape === 'bar' ? [[W*0.30,0],[W*0.56,0],[W*0.50,H],[W*0.16,H]] : [[W*0.62,2],[W-4,H*0.22],[W-4,H*0.46],[4,H*0.86],[4,H*0.60]], 'fill="rgba(128,108,74,0.035)"');
+      if (shape === 'bar') s += poly(t, 'fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="9"') + poly(t, 'fill="none" stroke="rgba(255,255,255,0.34)" stroke-width="3.5"');
       s += poly(t, 'fill="none" stroke-width="0.5" stroke="' + (dark ? 'rgba(255,236,204,0.16)' : gem ? 'rgba(96,78,50,0.10)' : 'rgba(255,255,255,0.95)') + '"');
       svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.innerHTML = s; svg.style.setProperty('--run', (W+130) + 'px');
       if (cast) { cast.setAttribute('viewBox', '0 0 ' + W + ' ' + H); cast.lastChild.setAttribute('points', p.join(' ')); }
+    }
+    // liquid glass: near its edge the bar bends what is behind it, like a thick lens.
+    // Only Chromium browsers can bend a backdrop; the rest keep the plain frosted glass.
+    var lens = null;
+    function bend(el){
+      if (!/Chrome\//.test(navigator.userAgent) || !window.CSS || !CSS.supports('backdrop-filter', 'url(#x)')) return;
+      var W = el.offsetWidth, H = el.offsetHeight; if (W < 30 || H < 20) return;
+      if (lens && lens.W === W && lens.H === H) return;
+      var c = document.createElement('canvas'); c.width = W; c.height = H;
+      var g = c.getContext('2d'), im = g.createImageData(W, H), d = im.data, R = H * 0.42, x, y, k;
+      for (y = 0; y < H; y++) for (x = 0; x < W; x++) {
+        var ex = Math.max(0, 1 - Math.min(x, W-1-x) / R), ey = Math.max(0, 1 - Math.min(y, H-1-y) / R);
+        k = (y*W + x) * 4;
+        d[k]   = 128 + 127 * ex*ex * (x < W/2 ? 1 : -1);
+        d[k+1] = 128 + 127 * ey*ey * (y < H/2 ? 1 : -1);
+        d[k+2] = 128; d[k+3] = 255;
+      }
+      g.putImageData(im, 0, 0);
+      if (!lens) { lens = { svg: svgIn(document.body, 'lens', null) }; }
+      lens.W = W; lens.H = H; var id = 'lens' + (++n);
+      lens.svg.innerHTML = '<filter id="' + id + '" filterUnits="userSpaceOnUse" x="0" y="0" width="' + W + '" height="' + H + '" color-interpolation-filters="sRGB">'
+        + '<feImage href="' + c.toDataURL() + '" x="0" y="0" width="' + W + '" height="' + H + '" preserveAspectRatio="none" result="m"/>'
+        + '<feDisplacementMap in="SourceGraphic" in2="m" scale="46" xChannelSelector="R" yChannelSelector="G"/></filter>';
+      el.style.backdropFilter = 'blur(5px) url(#' + id + ') saturate(1.7) brightness(1.06)';
     }
     function svgIn(parent, cls, before){ var s = document.createElementNS(NS, 'svg'); s.setAttribute('class', cls); s.setAttribute('aria-hidden', 'true'); parent.insertBefore(s, before); return s; }
     function make(el, shape, tone){
@@ -3698,7 +3764,10 @@ hr {
         cast.innerHTML = '<filter id="' + f + '" x="-20%" y="-60%" width="140%" height="260%"><feGaussianBlur in="SourceAlpha" stdDeviation="9"/><feOffset dy="6"/><feComposite in2="SourceAlpha" operator="out"/></filter><polygon filter="url(#' + f + ')" fill="rgba(38,33,25,0.15)"/>';
       }
       draw(el, svg, shape, tone, cast); el.classList.add('is-cut');
-      if (window.ResizeObserver) new ResizeObserver(function(){ draw(el, svg, shape, tone, cast); }).observe(el);
+      var wait = 0; if (shape === 'bar') bend(el);
+      if (window.ResizeObserver) new ResizeObserver(function(){ draw(el, svg, shape, tone, cast);
+        // the bend is redrawn once the bar has settled, not on every frame of the squeeze
+        if (shape === 'bar') { clearTimeout(wait); wait = setTimeout(function(){ bend(el); }, 120); } }).observe(el);
     }
     function all(){
       [['.nav','bar','glass'], ['.dock-card','stone','glass'], ['.pill','gem','dark'], ['.pf-go,.pf-next,.pf-book','gem','light']].forEach(function(r){
@@ -3707,6 +3776,19 @@ hr {
       });
     }
     all();
+    (function(){
+      var wrap = document.querySelector('.nav-wrap'), on = {}, io; if (!wrap || !window.IntersectionObserver) return;
+      function watch(){
+        if (io) io.disconnect();
+        // a thin band across the top of the window, where the bar sits
+        io = new IntersectionObserver(function(es){
+          es.forEach(function(e){ on[e.target.classList.contains('pf') ? 'dark' : 'video'] = e.isIntersecting; });
+          wrap.setAttribute('data-over', on.dark ? 'dark' : on.video ? 'video' : '');
+        }, { rootMargin: '-22px 0px -' + Math.max(0, window.innerHeight - 70) + 'px 0px' });
+        [].forEach.call(document.querySelectorAll('.pf, .vsl'), function(e){ io.observe(e); });
+      }
+      watch(); var t; window.addEventListener('resize', function(){ clearTimeout(t); t = setTimeout(watch, 200); });
+    })();
     // the form writes its own buttons as you go through it
     var pf = document.querySelector('.pf'); if (pf && window.MutationObserver) new MutationObserver(all).observe(pf, { childList: true, subtree: true });
   })();
