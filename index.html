@@ -17,7 +17,12 @@
 <meta property="og:url" content="https://www.theafterharvest.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AfterHarvest">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://www.theafterharvest.com/assets/link-preview.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How our clients got their biggest revenue months, under a pixel-art autumn branch hung with dollar bills.">
+<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"AfterHarvest","alternateName":["After Harvest"],"url":"https://www.theafterharvest.com/"}
 </script>
@@ -2192,14 +2197,17 @@ hr {
   .results-strip:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
   .results-track { flex: none; display: flex; gap: var(--gap); }
   .result { flex: none; width: var(--card); scroll-snap-align: start; }
-  /* the end of the row: four pages set square around the words, straight on the page */
-  .results-last { align-self: center; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .results-last img { width: 100%; height: auto; border-radius: 4px; box-shadow: 0 0 0 1px rgba(38,33,25,.07), 0 12px 28px -10px rgba(38,33,25,.28); animation: results-drift 8s ease-in-out infinite alternate; }
-  .results-last img:nth-of-type(even) { animation-direction: alternate-reverse; }
-  .results-next { grid-column: 1 / -1; text-align: center; padding: calc(var(--card) * .05) 0 calc(var(--card) * .058); }
-  .results .results-next .result-num { font-size: calc(var(--card) * .146); line-height: 1; margin: 8px 0 0; }
-  @keyframes results-drift { from { translate: 0 -3px; } to { translate: 0 3px; } }
-  @media (prefers-reduced-motion: reduce) { .results-last img { animation: none; } }
+  /* the end of the row: next year's pages drift in from the right, out of the paper, and never quite arrive */
+  .results-last { align-self: center; }
+  .next-row { --tile: calc((var(--card) - 14px) / 2); width: calc(var(--card) + clamp(0px, 50vw - 520px, 240px)); overflow: hidden; padding: 8px 0 30px; margin-bottom: -30px;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 38%, rgba(0,0,0,.45) 66%, transparent 97%); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 38%, rgba(0,0,0,.45) 66%, transparent 97%); }
+  .next-move { display: flex; width: max-content; animation: next-arrive 64s linear infinite; }
+  .results-next ~ .next-row .next-move { animation-duration: 82s; animation-delay: -30s; }
+  .next-move img { flex: none; width: var(--tile); height: auto; margin-right: 14px; border-radius: 4px; box-shadow: 0 0 0 1px rgba(38,33,25,.07), 0 12px 26px -10px rgba(38,33,25,.28); }
+  @keyframes next-arrive { to { transform: translateX(-50%); } }
+  .results-next { position: relative; text-align: center; padding: calc(var(--card) * .055) 0 calc(var(--card) * .045); }
+  .results .results-next .result-num { font-size: calc(var(--card) * .146); line-height: 1; margin: 8px 0 0; background: linear-gradient(90deg, #262119 34%, #8A4A2A 66%, #D6A044 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  @media (prefers-reduced-motion: reduce) { .next-move { animation: none; } }
   .results-nav { display: flex; justify-content: center; gap: 10px; margin-top: 12px; }
   .results-nav button { width: 44px; height: 44px; padding: 0; display: grid; place-items: center; background: none; border: 1.5px solid var(--ink); border-radius: 2px; color: var(--ink); cursor: pointer; }
   .results-nav button:disabled { opacity: .28; cursor: default; }
@@ -2410,7 +2418,7 @@ hr {
             <p class="result-num">B2B summit</p>
           </div>
           <div class="result-pic">
-            <img class="result-scene" src="assets/scene-summit.webp" alt="The event sign-up page and phone page with names and faces hidden, and two messages from the client: “The site looks great!!” and “This is great!”" width="1280" height="740" loading="lazy" draggable="false">
+            <img class="result-scene" src="assets/scene-summit-2.webp" alt="The event sign-up page and phone page with names and faces hidden, and two messages from the client: “The site looks great!!” and “This is great!”" width="1280" height="740" loading="lazy" draggable="false">
           </div>
           <p class="result-who"><b>Past speakers from Google and Meta</b><br>Online event, name kept private</p>
         </div>
@@ -2420,7 +2428,7 @@ hr {
             <p class="result-num">50K+ readers</p>
           </div>
           <div class="result-pic">
-            <img class="result-cutout" src="assets/cutout-call.webp" alt="A sales page, a workshop slide, an email and a video call from one launch, with the client’s name and face hidden." width="1232" height="672" loading="lazy" draggable="false">
+            <img class="result-cutout" src="assets/cutout-call-2.webp" alt="A sales page, a workshop slide, an email and a video call from one launch, with the client’s name and face hidden." width="1232" height="672" loading="lazy" draggable="false">
           </div>
           <div class="result-by">
             <svg class="result-mark" viewBox="0 0 46 46" role="img" aria-label="Substack"><rect width="46" height="46" fill="#FF6719"/><path transform="translate(12.200 12) scale(.9)" fill="#fff" d="M22.539 8.242H1.460V5.406h21.080v2.836zM1.460 10.812V24L12 18.110 22.540 24V10.812H1.460zM22.540 0H1.460v2.836h21.080V0z"/></svg>
@@ -2428,14 +2436,26 @@ hr {
           </div>
         </div>
         <div class="result results-last">
-          <img src="assets/launch-1.webp" alt="" width="576" height="360" loading="lazy" draggable="false">
-          <img src="assets/launch-2.webp" alt="" width="576" height="360" loading="lazy" draggable="false">
+          <div class="next-row" aria-hidden="true"><div class="next-move">
+            <img src="assets/next-1.webp" alt="" width="640" height="400" loading="lazy" draggable="false">
+            <img src="assets/next-2.webp" alt="" width="640" height="400" loading="lazy" draggable="false">
+            <img src="assets/next-3.webp" alt="" width="640" height="400" loading="lazy" draggable="false">
+            <img src="assets/next-1.webp" alt="" width="640" height="400" loading="lazy" draggable="false">
+            <img src="assets/next-2.webp" alt="" width="640" height="400" loading="lazy" draggable="false">
+            <img src="assets/next-3.webp" alt="" width="640" height="400" loading="lazy" draggable="false">
+          </div></div>
           <div class="results-next">
             <p class="result-say">More on the way</p>
             <p class="result-num">2027 launches</p>
           </div>
-          <img src="assets/launch-6.webp" alt="" width="576" height="360" loading="lazy" draggable="false">
-          <img src="assets/launch-4.webp" alt="" width="576" height="360" loading="lazy" draggable="false">
+          <div class="next-row" aria-hidden="true"><div class="next-move">
+            <img src="assets/next-6.webp" alt="" width="640" height="400" loading="lazy" draggable="false">
+            <img src="assets/next-4.webp" alt="" width="640" height="400" loading="lazy" draggable="false">
+            <img src="assets/next-5.webp" alt="" width="640" height="400" loading="lazy" draggable="false">
+            <img src="assets/next-6.webp" alt="" width="640" height="400" loading="lazy" draggable="false">
+            <img src="assets/next-4.webp" alt="" width="640" height="400" loading="lazy" draggable="false">
+            <img src="assets/next-5.webp" alt="" width="640" height="400" loading="lazy" draggable="false">
+          </div></div>
         </div>
       </div>
     </div>
