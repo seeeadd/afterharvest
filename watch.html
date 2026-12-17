@@ -4118,13 +4118,14 @@ hr {
     var PRESETS = {
       native: 0.60,   // barely there, almost the browser's own step
       crisp:  0.76,   // ~170ms. Responsive, minimal glide
-      just:   0.82,   // ~250ms. Moves instantly, lands soft. The default
+      light:  0.70,   // ~130ms. A short settle, no float. The default
+      just:   0.82,   // ~250ms. Moves instantly, lands soft
       flow:   0.87,   // ~360ms. Long glide, more obviously animated
       heavy:  0.91    // ~550ms. What felt like too much
     };
     var cfg = window.AHScroll = {
-      friction: 0.85,  // per 60Hz frame. Higher glides longer.
-      kick: 0.13,      // fraction applied instantly, so a longer tail never costs
+      friction: PRESETS.light,  // per 60Hz frame. Higher glides longer.
+      kick: 0.25,      // fraction applied instantly, so a longer tail never costs
                        // response. Without it, friction and start speed are the same
                        // knob and you cannot have a long glide that still feels light.
       travel: 1,       // distance per notch against native
