@@ -1993,7 +1993,8 @@ hr {
   .pill, .pf-go, .pf-next, .pf-book { padding: 12px 26px 13px; font-size: 16px; font-weight: 500; gap: 8px; }
   .nav, .nav-wrap[data-compact="1"] .nav { padding: 5px 7px 6px 18px; }
   .nav .pill { height: 36px; padding: 0 17px 1px; font-size: 14px; }
-  .nav .wm, .nav-wrap[data-compact="1"] .nav .wm { height: 21px; }
+  .nav .wm, .nav-wrap[data-compact="1"] .nav .wm { height: 20px; position: relative; top: -2px; }
+  @media (max-width: 600px){ .nav .wm, .nav-wrap[data-compact="1"] .nav .wm { height: 18px; } }
   .nav-links a { font-size: 14px; padding: 6px 0; }
   .nav-wrap[data-compact="1"] .nav-shell { width: min(800px, 100%); }
   .dock { width: 340px; right: 28px; bottom: 30px; }
@@ -2061,7 +2062,7 @@ hr {
   <div class="nav-wrap">
     <div class="nav-shell">
       <div class="nav">
-        <div class="brand"><a class="lockup" href="#top" aria-label="AfterHarvest home"><img class="wm-mark" src="assets/ah-mark-nav.svg" alt="" aria-hidden="true"><img class="wm" src="assets/asset-1.svg" alt="AfterHarvest"></a></div>
+        <div class="brand"><a class="lockup" href="#top" aria-label="AfterHarvest home"><img class="wm-mark" src="assets/ah-mark-nav.svg" alt="" aria-hidden="true"><img class="wm" src="assets/wordmark.svg" alt="AfterHarvest"></a></div>
         <nav class="nav-links" aria-label="Main"><a href="#watch">Watch the video</a><a href="/#case-studies">Our launches</a><a href="#book-call">Book a call</a></nav>
         <a class="pill" href="#plan-form"><span class="pw">Get my free event plan</span><span class="pw-s">Free plan</span><span class="arrow" aria-hidden="true">→</span></a>
       </div>
