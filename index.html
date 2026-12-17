@@ -2205,7 +2205,7 @@ hr {
   .result { flex: none; width: var(--card); scroll-snap-align: start; }
   /* the end of the row: next year's pages drift in from the right, out of the paper, and never quite arrive */
   .results-last { align-self: center; }
-  .next-row { --tile: calc(var(--card) * .385); width: calc(var(--card) + clamp(0px, 50vw - 520px, 240px)); overflow: hidden; padding: 8px 0 30px; margin-bottom: -30px;
+  .next-row { --tile: calc(var(--card) * .385); width: var(--card); overflow: hidden; padding: 8px 0 30px; margin-bottom: -30px;
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 38%, rgba(0,0,0,.45) 66%, transparent 97%); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 38%, rgba(0,0,0,.45) 66%, transparent 97%); }
   .next-move { display: flex; width: max-content; animation: next-arrive 85s linear infinite; }
   .results-next ~ .next-row .next-move { animation-duration: 108s; animation-delay: -18s; }
@@ -2222,7 +2222,7 @@ hr {
   .results-nav button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
   .results-nav[hidden] { display: none; }
   .results-nav svg { width: 26px; height: 26px; }
-  /* at the last card the arrow becomes an infinity sign: it draws itself in, then a gold light keeps travelling round it */
+  /* at "More on the way" the arrow becomes an infinity sign: it draws itself in, then a gold light keeps travelling round it */
   .results-nav [data-go="1"] svg { grid-area: 1 / 1; transition: opacity .25s; }
   .results-nav .loop { width: 40px; height: 24px; opacity: 0; }
   .results-nav .loop path { stroke-dasharray: 100; stroke-dashoffset: 100; }
@@ -4308,22 +4308,21 @@ hr {
 <script>
   /* event replay loops: load when close, play only while visible, stay still if the visitor prefers less motion */
   (function () {
-    var clips = document.querySelectorAll('.result-replay, .next-call');
-    if (!clips.length || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var see = new IntersectionObserver(function (list) {
       list.forEach(function (e) {
         var v = e.target;
+        if (v.classList.contains('result-inbox')) { v.classList.toggle('is-live', e.isIntersecting); return; }
         if (!e.isIntersecting) { v.pause(); return; }
         if (!v.src) v.src = v.getAttribute('data-src');
         v.muted = true;
         var p = v.play(); if (p) p.catch(function () {});
       });
     }, { threshold: 0.25 });
-    clips.forEach(function (v) { see.observe(v); });
-    var inbox = document.querySelector('.result-inbox');
-    if (inbox) new IntersectionObserver(function (list) {
-      inbox.classList.toggle('is-live', list[list.length - 1].isIntersecting);
-    }, { threshold: 0.25 }).observe(inbox);
+    window.watchLoops = function (root) {
+      root.querySelectorAll('.result-replay, .next-call, .result-inbox').forEach(function (v) { see.observe(v); });
+    };
+    window.watchLoops(document);
   })();
 </script>
 <script>
@@ -4336,44 +4335,47 @@ hr {
     var cards = strip.querySelectorAll('.result');
     var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     var back = nav.querySelector('[data-go="-1"]'), next = nav.querySelector('[data-go="1"]');
-    var dots = nav.querySelector('.results-dots'), stops = [];
+    var dots = nav.querySelector('.results-dots'), track = strip.querySelector('.results-track');
+    var count = cards.length, again = [].map.call(cards, function(c){ return c.cloneNode(true); }), ends = [cards[count - 1]];
 
-    function end(){ return strip.scrollWidth - strip.clientWidth; }
+    // the launches come round again: another set joins on the right before the row can run out
+    function grow(){
+      var set = document.createDocumentFragment(), added = [];
+      again.forEach(function(c){
+        var n = c.cloneNode(true); n.setAttribute('aria-hidden', 'true');
+        n.querySelectorAll('a').forEach(function(l){ l.tabIndex = -1; });
+        added.push(n); set.appendChild(n);
+      });
+      track.appendChild(set); ends.push(added[count - 1]);
+      if (window.watchLoops) added.forEach(window.watchLoops);
+    }
+    for (var i = 0; i < count; i++) {
+      var d = document.createElement('button'); d.type = 'button'; d.setAttribute('data-stop', i);
+      d.setAttribute('aria-label', 'Go to case study ' + (i + 1) + ' of ' + count);
+      d.appendChild(document.createElement('i')); dots.appendChild(d);
+    }
     function stepBy(){ return cards[1].offsetLeft - cards[0].offsetLeft; }
-    // one dot per place the row can stop: a wide screen shows more cards at once, so it has fewer
-    function plot(){
-      var step = stepBy(), last = end(), n = last < 4 ? 1 : Math.ceil(last / step - .05) + 1;
-      if (n !== dots.children.length) {
-        dots.textContent = '';
-        for (var i = 0; i < n; i++) {
-          var b = document.createElement('button'); b.type = 'button'; b.setAttribute('data-stop', i);
-          b.setAttribute('aria-label', 'Go to case study ' + (i + 1) + ' of ' + n);
-          b.appendChild(document.createElement('i')); dots.appendChild(b);
-        }
-      }
-      stops = [].map.call(dots.children, function(d, i){ return Math.min(i * step, last); });
-    }
+    function go(at){ strip.scrollTo({ left: at * stepBy(), behavior: still ? 'auto' : 'smooth' }); }
     function sync(){
-      nav.hidden = end() < 4;
-      var near = 0;
-      stops.forEach(function(x, i){ if (Math.abs(x - strip.scrollLeft) < Math.abs(stops[near] - strip.scrollLeft)) near = i; });
+      var step = stepBy(), x = strip.scrollLeft, guard = 0;
+      while (strip.scrollWidth - strip.clientWidth - x < step * 2.5 && guard++ < 4) grow();
+      var near = Math.round(x / step) % count;
       [].forEach.call(dots.children, function(d, i){ if (i === near) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
-      back.disabled = strip.scrollLeft < 4;
-      var done = strip.scrollLeft > end() - 4;      // the row never ends on a dead button: the last stop leads back to the first
-      next.classList.toggle('is-end', done);
-      next.setAttribute('aria-label', done ? 'Back to the first case study' : 'Next case study');
+      back.disabled = x < 4;
+      // while "More on the way" is fully in view, the arrow is an infinity sign
+      var box = strip.getBoundingClientRect();
+      next.classList.toggle('is-end', ends.some(function(c){ var q = c.getBoundingClientRect(); return q.left > box.left - 8 && q.right < box.right + 8; }));
     }
+    nav.hidden = false;
     nav.addEventListener('click', function(e){
       var b = e.target.closest('button'); if (!b) return;
-      if (b.hasAttribute('data-stop')) { strip.scrollTo({ left: stops[+b.getAttribute('data-stop')], behavior: still ? 'auto' : 'smooth' }); return; }
-      if (b === next && b.classList.contains('is-end')) { strip.scrollTo({ left: 0, behavior: still ? 'auto' : 'smooth' }); return; }
-      var step = stepBy();
-      var now = strip.scrollLeft / step, at = b === next ? Math.floor(now + .05) + 1 : Math.ceil(now - .05) - 1;
-      strip.scrollTo({ left: at * step, behavior: still ? 'auto' : 'smooth' });
+      var now = strip.scrollLeft / stepBy();
+      if (b.hasAttribute('data-stop')) { go(Math.floor(Math.round(now) / count) * count + +b.getAttribute('data-stop')); return; }
+      go(b === next ? Math.floor(now + .05) + 1 : Math.ceil(now - .05) - 1);
     });
     strip.addEventListener('scroll', sync, { passive: true });
-    window.addEventListener('resize', function(){ plot(); sync(); });
-    plot(); sync();
+    window.addEventListener('resize', sync);
+    sync();
 
     var from = null, moved = false;
     strip.addEventListener('mousedown', function(e){
