@@ -2215,6 +2215,7 @@ hr {
   .results .result-num { font-size: 78px; font-weight: 600; line-height: .8; letter-spacing: -.04em; margin: 16px 0 12px -2px; white-space: nowrap; }
   .result-pic { position: relative; display: block; aspect-ratio: 16 / 9; margin-top: 20px; }
   .result-teaser { width: 100%; height: 100%; object-fit: cover; border-radius: 3px; }
+  .result-cutout { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 1px 1px rgba(38,33,25,.14)) drop-shadow(0 6px 12px rgba(38,33,25,.16)); }
   .result-video { border-radius: 3px; overflow: hidden; }
   .result-video img { width: 100%; height: 100%; object-fit: cover; }
   .result-video svg { position: absolute; left: 50%; top: 63%; width: 56px; transform: translate(-50%, -50%); }
@@ -2414,7 +2415,7 @@ hr {
             <p class="result-num">50K+ readers</p>
           </div>
           <div class="result-pic">
-            <img class="result-teaser" src="assets/proof-teaser-call.jpg" alt="A sales page, a workshop slide, an email and a video call from one launch, with the client’s name and face hidden." width="1280" height="720" loading="lazy" draggable="false">
+            <img class="result-cutout" src="assets/cutout-call.webp" alt="A sales page, a workshop slide, an email and a video call from one launch, with the client’s name and face hidden." width="1232" height="672" loading="lazy" draggable="false">
           </div>
           <div class="result-by">
             <svg class="result-mark" viewBox="0 0 46 46" role="img" aria-label="Substack"><rect width="46" height="46" fill="#FF6719"/><path transform="translate(12.200 12) scale(.9)" fill="#fff" d="M22.539 8.242H1.460V5.406h21.080v2.836zM1.460 10.812V24L12 18.110 22.540 24V10.812H1.460zM22.540 0H1.460v2.836h21.080V0z"/></svg>
