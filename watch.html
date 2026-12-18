@@ -2164,11 +2164,12 @@ hr {
   }
   /* ---------- who it is for: two groups of labels that stack on a phone ---------- */
   .hero .cats .cg { display: inline-flex; align-items: center; gap: inherit; }
-  /* on a phone both lines stay on one row each: they may run past the page's side margin */
+  /* on a phone: who it is for on one row, inside the page margins; the five labels on two short rows */
   @media (max-width: 600px){
-    .hero .icp, .hero .cats { margin-left: -14px; margin-right: -14px; white-space: nowrap; }
-    .hero .icp { font-size: min(15px, 4.25vw); }
-    .hero .cats { flex-wrap: nowrap; justify-content: center; }
+    .hero .icp { white-space: nowrap; font-size: min(15px, calc(4.5vw - 2px)); }
+    .hero .cats { flex-wrap: wrap; justify-content: center; row-gap: 0; }
+    .hero .cats .cg-dot { display: none; }
+    .hero .cats .cg { flex-basis: 100%; justify-content: center; }
   }
   .plan-book .plan-book-alt { margin-top: -10px; font-size: 15.5px; }
   .plan-book-alt b { font-weight: 600; color: var(--ink); }
