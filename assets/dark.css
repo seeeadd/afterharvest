@@ -1,0 +1,56 @@
+/* AfterHarvest dark mode. Loaded only when the device asks for dark
+   (link media="(prefers-color-scheme: dark)"), so light mode is untouched.
+   The page is linen at night: warm near-black paper, cream ink, the same gold. */
+:root {
+  color-scheme: dark;
+  --eggshell: #1B1813;
+  --card:     #24201A;
+  --field:    #2B261F;
+  --ink:      #EFE9DD;
+  --umber:    #BDB29D;
+  --hairline: #4A4337;
+  --olive:    #C9BC9C;
+  --btn-primary-bg:       #EFE9DD;
+  --btn-primary-bg-hover: #FFFFFF;
+  --btn-primary-fg:       #1B1813;
+  --glass:        rgba(36, 32, 26, 0.66);
+  --field-tint-45: rgba(43, 38, 31, 0.55);
+}
+body { background-image: linear-gradient(var(--eggshell) 0 110px, transparent 110px), url("paper-dark.webp"); }
+
+/* the hero's faceted crystal, turned to smoked glass */
+.hero-bg .crystal-cv, .cats-cv, .brief-crystal { filter: invert(1) hue-rotate(180deg) sepia(.35) brightness(.8) contrast(.92); }
+.hero-bg .halo { background: radial-gradient(46% 38% at 50% 40%, rgba(255,236,200,0.05), rgba(255,236,200,0) 72%); }
+.hero .cats { color: var(--umber); }
+
+/* header glass: smoked, brighter along the top edge */
+.nav { background: rgba(0,0,0,0) linear-gradient(178deg, rgba(52,46,37,0.72), rgba(31,27,22,0.62) 45%, rgba(40,35,28,0.68)); }
+.nav-wrap[data-over="video"] .nav { background-color: rgba(20,18,14,0.3); }
+.nav-wrap[data-over="dark"] .nav { background-color: rgba(20,18,14,0.5); }
+.nav-shell::before { box-shadow: 0 1px 2px rgba(0,0,0,0.4), 0 5px 12px rgba(0,0,0,0.25), 0 16px 34px rgba(0,0,0,0.35); }
+.dock-card { background: linear-gradient(178deg, rgba(44,39,31,0.98), rgba(36,32,26,0.96) 60%, rgba(40,35,28,0.98)); }
+.dock-day { background: #2B261F !important; border-color: rgba(239,233,221,0.16) !important; }
+
+/* every dark cut stone becomes a cream one, with dark lettering */
+.cut .base { fill: #EFE9DD; }
+.pill:hover .base { fill: #FFFFFF; }
+.cut .plane { fill: rgba(255,255,255,0.6); }
+.cut .glint { fill: rgba(200,155,75,0.25); }
+.pill .arrow { color: #A0612F; }
+.pill.is-cut, .pf-go.is-cut, .pf-next.is-cut, .pf-book.is-cut { filter: drop-shadow(0 2px 6px rgba(0,0,0,0.45)); }
+
+/* the soft fade that keeps the branches off the words, in the night paper colour */
+.hero .hero-inner::before { background: radial-gradient(closest-side, rgba(27,24,19,0.96) 0%, rgba(27,24,19,0.93) 52%, rgba(27,24,19,0.7) 70%, rgba(27,24,19,0.26) 86%, rgba(27,24,19,0) 100%); }
+h1.headline .hword { background-image: linear-gradient(100deg, #E6DECD 0%, #E6DECD 28%, #FFF8EA 44%, #D6A957 51%, #FFF8EA 58%, #E6DECD 72%, #E6DECD 100%);
+  -webkit-text-stroke-color: #E9E1D1; filter: drop-shadow(0 1px 10px rgba(200,155,75,0.22)); }
+
+/* the plan form was already a dark card: inside it, everything keeps its light-mode colours */
+.pf { --eggshell: #F9F9F7; --card: #FDFDFC; --field: #EBEBE8; --ink: #262119; --umber: #58513F; --hairline: #CBC7BC; --olive: #5C5340; }
+.pf { --fbg: #2E2922; box-shadow: 0 0 0 1px rgba(239,233,221,0.09), 0 24px 60px -20px rgba(0,0,0,0.6); }
+
+/* small inks that were set by hand */
+.vsl-step, .plan .icp, .plan-book-head { color: var(--umber); }
+.icp .step-n, .vsl-step .step-n, .plan-book-head .step-n { color: #D99367; }
+.results .results-head h2 em { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 10' preserveAspectRatio='none'%3E%3Cpath fill='%23EFE9DD' d='M1 7.200C30 4.700 74 3 118 3.100c30 .1 56 1.100 81 2.900-27-.6-52-1-81-.9C76 5.200 34 6.300 1 7.200Z'/%3E%3C/svg%3E"); }
+.results .results-next .result-num { background-image: linear-gradient(90deg, #EFE9DD 34%, #D99367 66%, #E2B25A 100%); }
+.result-shot, .result-cutout, .result-scene { filter: brightness(0.94); }

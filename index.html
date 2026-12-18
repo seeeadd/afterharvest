@@ -10,7 +10,8 @@
 <link rel="icon" href="assets/favicon-16.png?v=2" sizes="16x16" type="image/png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=2">
 <meta name="theme-color" content="#FBFAF6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#262119" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#1B1813" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://www.theafterharvest.com/">
 <meta property="og:title" content="AfterHarvest — done-for-you 3-day virtual launch events & webinars">
 <meta property="og:description" content="AfterHarvest builds and runs done-for-you 3-day virtual events for course creators. $0 upfront, paid from what the launch collects, with a revenue floor.">
@@ -2158,6 +2159,33 @@ hr {
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Done-for-you 3-day virtual launch events","serviceType":"3-day virtual event production and launch strategy","provider":{"@type":"Organization","name":"AfterHarvest","url":"https://www.theafterharvest.com/"},"areaServed":"Worldwide","audience":{"@type":"Audience","audienceType":"Course creators, coaches, educators and community builders with an existing email audience"},"description":"AfterHarvest plans, builds and runs the entire 3-day virtual event: offer strategy, funnels, registration pages, slides, email marketing and the live operation. $0 upfront, paid as a revenue share of what the launch collects.","offers":{"@type":"Offer","priceCurrency":"USD","price":"0","description":"$0 upfront. AfterHarvest is paid a revenue share of what the launch collects, with a revenue floor agreed in writing before the work begins."}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does a 3-day virtual event cost?","acceptedAnswer":{"@type":"Answer","text":"There is $0 upfront and no activation fee. AfterHarvest is paid 20% of what the launch collects, after the launch."}},{"@type":"Question","name":"What happens if the launch does not work?","acceptedAnswer":{"@type":"Answer","text":"Before signing, AfterHarvest models your list, your offer and your numbers, and puts a revenue floor in writing. If the launch comes in under that floor you owe no revenue share."}},{"@type":"Question","name":"Who is a 3-day virtual event not right for?","acceptedAnswer":{"@type":"Answer","text":"It does not work if your audience is no longer active, since an event concentrates an existing audience relationship rather than creating one. It also fails when the wrong topic or offer is chosen, or when the owner is unwilling to increase email frequency during the launch window."}},{"@type":"Question","name":"How much of my time does it take?","acceptedAnswer":{"@type":"Answer","text":"Roughly 15 to 20 hours across about six weeks. AfterHarvest builds and strategises the event; you approve the work, review it, record what is needed and teach live during the three days."}},{"@type":"Question","name":"Who founded AfterHarvest?","acceptedAnswer":{"@type":"Answer","text":"AfterHarvest was co-founded by Theia Ahmadi and Sean Canela. Sean writes the launch plans himself and runs the strategy calls."}},{"@type":"Question","name":"Do I need cold ads or new leads?","acceptedAnswer":{"@type":"Answer","text":"No. A 3-day virtual event sells to the audience you already have using a different conversion mechanism, rather than buying new traffic."}},{"@type":"Question","name":"Can I run 3-day events more than once a year?","acceptedAnswer":{"@type":"Answer","text":"Yes. They are designed to run quarterly. The first event takes the most work because the engine is being built; subsequent events reuse that engine and take considerably less."}}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How AfterHarvest runs a 3-day virtual launch event","description":"The week-by-week process AfterHarvest follows to build and run a 3-day virtual launch event for a course creator, from build through the live event and payment on results.","totalTime":"P8W","estimatedCost":{"@type":"MonetaryAmount","currency":"USD","value":"0","description":"$0 upfront. Paid as a revenue share of what the launch collects."},"supply":[{"@type":"HowToSupply","name":"An active email audience"},{"@type":"HowToSupply","name":"A paid offer, or an offer to be created for the event"}],"step":[{"@type":"HowToStep","position":1,"name":"Weeks 1 to 2: build the funnel","text":"AfterHarvest builds the full 3-day event funnel within 14 days. A two-week walk-away guarantee applies: if the client does not want to continue at that point they can leave with no strings attached, written into the contract."},{"@type":"HowToStep","position":2,"name":"Weeks 4 to 5: pre-marketing","text":"The pre-marketing push begins. Emails go out announcing the event and driving live registrations from the existing audience. No cold advertising is used."},{"@type":"HowToStep","position":3,"name":"Week 8: run the event live","text":"The event runs live across three consecutive days. The host teaches and answers questions live, with the offer typically sold on the second day."},{"@type":"HowToStep","position":4,"name":"After the event: post-event selling and payment","text":"Roughly five days of post-event selling follow. AfterHarvest is then paid 20% of what the launch collected."}]}</script>
+<style>
+  /* ---------- phones: bigger headlines, a shorter opening, and both next steps always in reach ---------- */
+  @media (max-width: 600px){
+    .hero h1.headline { font-size: clamp(30px, 9.4vw, 42px); line-height: 1.05; }
+    .hero .sub .sub-more { display: none; }
+    .results .results-head h2, .plan-head h2 { font-size: clamp(28px, 8.2vw, 34px); line-height: 1.1; }
+    .plan-head p { display: none; }
+  }
+  .mbar { display: none; }
+  @media (max-width: 900px){
+    .mbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 70; display: flex; gap: 10px; isolation: isolate;
+      padding: 14px 14px calc(12px + env(safe-area-inset-bottom)); transform: translateY(120%); transition: transform 0.38s var(--ease-out); }
+    .mbar::before { content: ""; position: absolute; inset: -14px 0 0; z-index: -1; background: var(--eggshell);
+      -webkit-mask-image: linear-gradient(transparent, #000 42%); mask-image: linear-gradient(transparent, #000 42%); }
+    .mbar[hidden] { display: none; }
+    .mbar[data-in="1"] { transform: none; }
+    .mbar a { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; height: 52px; white-space: nowrap;
+      font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 16px; font-weight: 600; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+    .mbar-call { color: var(--ink); background: var(--card); border: 1.5px solid var(--ink); border-radius: 3px; }
+    .mbar-plan { flex: 1.4 !important; color: var(--eggshell); background: var(--ink); clip-path: var(--gem); }
+    .mbar-plan .arrow { color: var(--wheat); }
+    .mbar a:focus-visible { outline: 2px solid var(--wheat); outline-offset: 2px; }
+    .foot { padding-bottom: calc(90px + env(safe-area-inset-bottom)) !important; }
+  }
+  @media (prefers-reduced-motion: reduce){ .mbar { transition: none; } }
+</style>
+<link rel="stylesheet" href="assets/dark.css" media="(prefers-color-scheme: dark)">
 </head>
 <body>
 
@@ -2200,7 +2228,7 @@ hr {
           <div class="cats">Courses <em>·</em> Cohorts <em>·</em> Memberships <em>·</em> Communities</div>
         </div>
         <h1 class="headline">Learn How Our Clients Got <br class="wide">Their Biggest Revenue Months With<br><span class="hword">3-Day Virtual Events</span></h1>
-        <p class="sub">AfterHarvest builds and runs the entire event, you show up and teach, and we only get paid from what the launch collects. It’s $0 upfront, with a revenue floor we put in writing before we start. The exact plan, our entire offer, and our two guarantees are all in the video below.</p>
+        <p class="sub">AfterHarvest builds and runs the entire event, you show up and teach, and we only get paid from what the launch collects. It’s $0 upfront, with a revenue floor we put in writing before we start.<span class="sub-more"> The exact plan, our entire offer, and our two guarantees are all in the video below.</span></p>
       </div>
 
       <!-- ============ 16:9 VIDEO EMBED SLOT ============
@@ -3867,7 +3895,7 @@ hr {
 
   Cal.ns["3-day-event"]("inline", {
     elementOrSelector: "#cal-3-day-event",
-    config: {"layout":"month_view","useSlotsViewOnSmallScreen":"true","theme":"light"},
+    config: {"layout":"month_view","useSlotsViewOnSmallScreen":"true","theme":(window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")},
     calLink: "team/afterharvest/3-day-event"
   });
 
@@ -3878,6 +3906,45 @@ hr {
        Layout follows the pattern Sean asked for: person, offer, day chips, one action.
        Styling stays AfterHarvest. Chips are the next five days; each opens Cal on that
        date. Real availability would need a Cal API key, which cannot live in a static page. -->
+    <!-- ============ PHONE ACTION BAR ============
+       On phones the booking dock never shows, so both next steps sit at the thumb:
+       it slides up once the hero button has scrolled away, and steps aside wherever
+       the form, the calendar or the footer already offer them. -->
+  <nav class="mbar" id="mbar" aria-label="Next steps" hidden>
+    <a class="mbar-call" href="#book-call">Book a call</a>
+    <a class="mbar-plan" href="#plan-form"><span>Get my free plan</span><span class="arrow" aria-hidden="true">→</span></a>
+  </nav>
+  <script>
+  (function(){
+    var bar = document.getElementById('mbar'); if (!bar || !('IntersectionObserver' in window)) return;
+    var mq = window.matchMedia('(max-width: 900px)');
+    var start = document.querySelector('.hero .cta-row');
+    var stops = [document.querySelector('.pf'), document.getElementById('book-call'), document.querySelector('.foot')].filter(Boolean);
+    var past = false, inView = [];
+    function set(){
+      var on = mq.matches && past && !inView.length;
+      if (on) { bar.hidden = false; requestAnimationFrame(function(){ bar.setAttribute('data-in', '1'); }); }
+      else bar.setAttribute('data-in', '0');
+    }
+    if (start) new IntersectionObserver(function(e){ var r = e[0].boundingClientRect; past = !e[0].isIntersecting && r.top < 0; set(); }).observe(start);
+    var io = new IntersectionObserver(function(list){
+      list.forEach(function(e){ var i = inView.indexOf(e.target); if (e.isIntersecting && i < 0) inView.push(e.target); if (!e.isIntersecting && i >= 0) inView.splice(i, 1); });
+      set();
+    }, { rootMargin: '0px 0px -25% 0px' });
+    stops.forEach(function(s){ io.observe(s); });
+    if (mq.addEventListener) mq.addEventListener('change', set);
+    // the calendar opens straight over the page; the link to the calendar section is the fallback
+    bar.querySelector('.mbar-call').addEventListener('click', function(e){
+      if (!(window.Cal && Cal.ns && Cal.ns['3-day-event'])) return;
+      try {
+        Cal.ns['3-day-event']('modal', { calLink: 'team/afterharvest/3-day-event', config: { layout: 'month_view', useSlotsViewOnSmallScreen: 'true',
+          theme: (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') } });
+        e.preventDefault();
+      } catch(err){}
+    });
+  })();
+  </script>
+
   <aside class="dock" id="book-dock" aria-label="Book a call" hidden>
     <span class="dock-bird" aria-hidden="true"></span>
     <div class="dock-card">
@@ -4061,7 +4128,7 @@ hr {
     // opens over the page; returns false so the href can still act as a fallback
     function openCal(iso){
       if (!(window.Cal && Cal.ns && Cal.ns['3-day-event'])) return false;
-      var cfg = { layout: 'month_view', useSlotsViewOnSmallScreen: 'true' };
+      var cfg = { layout: 'month_view', useSlotsViewOnSmallScreen: 'true', theme: (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') };
       if (iso) { cfg.date = iso; cfg.month = iso.slice(0, 7); }
       try { Cal.ns['3-day-event']('modal', { calLink: LINK, config: cfg }); return true; }
       catch(e) { return false; }

@@ -10,7 +10,8 @@
 <link rel="icon" href="assets/favicon-16.png?v=2" sizes="16x16" type="image/png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=2">
 <meta name="theme-color" content="#FBFAF6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#262119" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#1B1813" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex, follow">
   <link rel="canonical" href="https://www.theafterharvest.com/watch">
 <meta property="og:title" content="Watch: how AfterHarvest runs your 3-day virtual event">
@@ -2153,7 +2154,34 @@ hr {
   .icp .step-n, .vsl-step .step-n, .plan-book-head .step-n { font-family: var(--font-sans); font-size: 0.82em; font-weight: 600; letter-spacing: 0.01em; color: #954829; margin-right: 3px; }
   .vsl-step, .plan .icp, .plan-book-head { color: #4F4C46; }
 </style>
-  </head>
+  <style>
+  /* ---------- phones: bigger headlines, a shorter opening, and both next steps always in reach ---------- */
+  @media (max-width: 600px){
+    .hero h1.headline { font-size: clamp(30px, 9.4vw, 42px); line-height: 1.05; }
+    .hero .sub .sub-more { display: none; }
+    .results .results-head h2, .plan-head h2 { font-size: clamp(28px, 8.2vw, 34px); line-height: 1.1; }
+    .plan-head p { display: none; }
+  }
+  .mbar { display: none; }
+  @media (max-width: 900px){
+    .mbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 70; display: flex; gap: 10px; isolation: isolate;
+      padding: 14px 14px calc(12px + env(safe-area-inset-bottom)); transform: translateY(120%); transition: transform 0.38s var(--ease-out); }
+    .mbar::before { content: ""; position: absolute; inset: -14px 0 0; z-index: -1; background: var(--eggshell);
+      -webkit-mask-image: linear-gradient(transparent, #000 42%); mask-image: linear-gradient(transparent, #000 42%); }
+    .mbar[hidden] { display: none; }
+    .mbar[data-in="1"] { transform: none; }
+    .mbar a { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; height: 52px; white-space: nowrap;
+      font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 16px; font-weight: 600; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+    .mbar-call { color: var(--ink); background: var(--card); border: 1.5px solid var(--ink); border-radius: 3px; }
+    .mbar-plan { flex: 1.4 !important; color: var(--eggshell); background: var(--ink); clip-path: var(--gem); }
+    .mbar-plan .arrow { color: var(--wheat); }
+    .mbar a:focus-visible { outline: 2px solid var(--wheat); outline-offset: 2px; }
+    .foot { padding-bottom: calc(90px + env(safe-area-inset-bottom)) !important; }
+  }
+  @media (prefers-reduced-motion: reduce){ .mbar { transition: none; } }
+</style>
+<link rel="stylesheet" href="assets/dark.css" media="(prefers-color-scheme: dark)">
+</head>
 <body>
 
   
@@ -2195,7 +2223,7 @@ hr {
           <div class="cats">Courses <em>·</em> Cohorts <em>·</em> Memberships <em>·</em> Communities</div>
         </div>
         <h1 class="headline">Learn How Our Clients Got <br class="wide">Their Biggest Revenue Months With<br><span class="hword">3-Day Virtual Events</span></h1>
-        <p class="sub">AfterHarvest builds and runs the entire event, you show up and teach, and we only get paid from what the launch collects. It’s $0 upfront, with a revenue floor we put in writing before we start. The exact plan, our entire offer, and our two guarantees are all in the video below.</p>
+        <p class="sub">AfterHarvest builds and runs the entire event, you show up and teach, and we only get paid from what the launch collects. It’s $0 upfront, with a revenue floor we put in writing before we start.<span class="sub-more"> The exact plan, our entire offer, and our two guarantees are all in the video below.</span></p>
       </div>
 
       <!-- ============ 16:9 VIDEO EMBED SLOT ============
@@ -3862,7 +3890,7 @@ hr {
 
   Cal.ns["3-day-event"]("inline", {
     elementOrSelector: "#cal-3-day-event",
-    config: {"layout":"month_view","useSlotsViewOnSmallScreen":"true","theme":"light"},
+    config: {"layout":"month_view","useSlotsViewOnSmallScreen":"true","theme":(window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")},
     calLink: "team/afterharvest/3-day-event"
   });
 
@@ -3873,6 +3901,45 @@ hr {
        Layout follows the pattern Sean asked for: person, offer, day chips, one action.
        Styling stays AfterHarvest. Chips are the next five days; each opens Cal on that
        date. Real availability would need a Cal API key, which cannot live in a static page. -->
+    <!-- ============ PHONE ACTION BAR ============
+       On phones the booking dock never shows, so both next steps sit at the thumb:
+       it slides up once the hero button has scrolled away, and steps aside wherever
+       the form, the calendar or the footer already offer them. -->
+  <nav class="mbar" id="mbar" aria-label="Next steps" hidden>
+    <a class="mbar-call" href="#book-call">Book a call</a>
+    <a class="mbar-plan" href="#plan-form"><span>Get my free plan</span><span class="arrow" aria-hidden="true">→</span></a>
+  </nav>
+  <script>
+  (function(){
+    var bar = document.getElementById('mbar'); if (!bar || !('IntersectionObserver' in window)) return;
+    var mq = window.matchMedia('(max-width: 900px)');
+    var start = document.querySelector('.hero .cta-row');
+    var stops = [document.querySelector('.pf'), document.getElementById('book-call'), document.querySelector('.foot')].filter(Boolean);
+    var past = false, inView = [];
+    function set(){
+      var on = mq.matches && past && !inView.length;
+      if (on) { bar.hidden = false; requestAnimationFrame(function(){ bar.setAttribute('data-in', '1'); }); }
+      else bar.setAttribute('data-in', '0');
+    }
+    if (start) new IntersectionObserver(function(e){ var r = e[0].boundingClientRect; past = !e[0].isIntersecting && r.top < 0; set(); }).observe(start);
+    var io = new IntersectionObserver(function(list){
+      list.forEach(function(e){ var i = inView.indexOf(e.target); if (e.isIntersecting && i < 0) inView.push(e.target); if (!e.isIntersecting && i >= 0) inView.splice(i, 1); });
+      set();
+    }, { rootMargin: '0px 0px -25% 0px' });
+    stops.forEach(function(s){ io.observe(s); });
+    if (mq.addEventListener) mq.addEventListener('change', set);
+    // the calendar opens straight over the page; the link to the calendar section is the fallback
+    bar.querySelector('.mbar-call').addEventListener('click', function(e){
+      if (!(window.Cal && Cal.ns && Cal.ns['3-day-event'])) return;
+      try {
+        Cal.ns['3-day-event']('modal', { calLink: 'team/afterharvest/3-day-event', config: { layout: 'month_view', useSlotsViewOnSmallScreen: 'true',
+          theme: (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') } });
+        e.preventDefault();
+      } catch(err){}
+    });
+  })();
+  </script>
+
   <aside class="dock" id="book-dock" aria-label="Book a call" hidden>
     <span class="dock-bird" aria-hidden="true"></span>
     <div class="dock-card">
@@ -4056,7 +4123,7 @@ hr {
     // opens over the page; returns false so the href can still act as a fallback
     function openCal(iso){
       if (!(window.Cal && Cal.ns && Cal.ns['3-day-event'])) return false;
-      var cfg = { layout: 'month_view', useSlotsViewOnSmallScreen: 'true' };
+      var cfg = { layout: 'month_view', useSlotsViewOnSmallScreen: 'true', theme: (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') };
       if (iso) { cfg.date = iso; cfg.month = iso.slice(0, 7); }
       try { Cal.ns['3-day-event']('modal', { calLink: LINK, config: cfg }); return true; }
       catch(e) { return false; }
