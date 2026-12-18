@@ -2167,6 +2167,16 @@ hr {
     .results .results-head h2, .plan-head h2 { font-size: clamp(28px, 8.2vw, 34px); line-height: 1.1; }
     .plan-head p { display: none; }
   }
+  /* ---------- who it is for: two groups of labels that stack on a phone ---------- */
+  .hero .cats .cg { display: inline-flex; align-items: center; gap: inherit; }
+  @media (max-width: 600px){
+    .hero .icp { text-wrap: balance; max-width: 19em; margin-left: auto; margin-right: auto; }
+    .hero .cats { flex-wrap: wrap; justify-content: center; row-gap: 2px; }
+    .hero .cats .cg-dot { display: none; }
+    .hero .cats .cg { flex-basis: 100%; justify-content: center; }
+  }
+  .plan-book .plan-book-alt { margin-top: -10px; font-size: 15.5px; }
+  .plan-book-alt b { font-weight: 600; color: var(--ink); }
   .mbar { display: none; }
   @media (max-width: 900px){
     .mbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 70; display: flex; gap: 10px; isolation: isolate;
@@ -2224,8 +2234,8 @@ hr {
       <div class="hero-inner">
         <div class="cats-wrap">
           <canvas class="cats-cv" aria-hidden="true"></canvas>
-          <div class="icp">For creators, experts, and educators</div>
-          <div class="cats">Courses <em>·</em> Cohorts <em>·</em> Memberships <em>·</em> Communities</div>
+          <div class="icp">For creators, experts, educators, and companies</div>
+          <div class="cats"><span class="cg">Courses <em>·</em> Cohorts <em>·</em> Memberships</span><em class="cg-dot">·</em><span class="cg">Communities <em>·</em> Summits</span></div>
         </div>
         <h1 class="headline">Learn How Our Clients Got <br class="wide">Their Biggest Revenue Months With<br><span class="hword">3-Day Virtual Events</span></h1>
         <p class="sub">AfterHarvest builds and runs the entire event, you show up and teach, and we only get paid from what the launch collects. It’s $0 upfront, with a revenue floor we put in writing before we start.<span class="sub-more"> The exact plan, our entire offer, and our two guarantees are all in the video below.</span></p>
@@ -2442,6 +2452,7 @@ hr {
         <p class="plan-book-lead">Already know you want to run one? Grab a time. Thirty minutes,
           and you&#x27;ll leave with the shape of your event and the revenue floor we&#x27;d put in
           writing.</p>
+        <p class="plan-book-lead plan-book-alt"><b>Planning an event for your company, or prefer different payment terms?</b> We&#x27;ll work out what suits you on the call.</p>
         <div class="plan-book-frame">
           <div id="cal-3-day-event"></div>
         </div>
