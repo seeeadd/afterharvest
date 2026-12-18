@@ -19,7 +19,7 @@
 body { background-image: linear-gradient(var(--eggshell) 0 110px, transparent 110px), url("paper-dark.webp"); }
 
 /* the hero's faceted crystal, turned to smoked glass */
-.hero-bg .crystal-cv, .cats-cv, .brief-crystal { filter: invert(1) hue-rotate(180deg) sepia(.35) brightness(.8) contrast(.92); }
+.hero-bg .crystal-cv, .cats-cv, .brief-crystal { filter: invert(1) hue-rotate(180deg) sepia(.4) brightness(2.2); }
 .hero-bg .halo { background: radial-gradient(46% 38% at 50% 40%, rgba(255,236,200,0.05), rgba(255,236,200,0) 72%); }
 .hero .cats { color: var(--umber); }
 
