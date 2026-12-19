@@ -2180,11 +2180,10 @@ hr {
   .plan-book .plan-book-alt { margin-top: -10px; font-size: 15.5px; }
   .plan-book-alt b { font-weight: 600; color: var(--ink); }
   /* plan: what the free plan shows, two columns */
-  .plan-head .plan-gets { list-style: none; padding: 0; margin: 22px auto 4px; max-width: 760px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 40px; text-align: left; }
-  .plan-gets li { position: relative; padding: 14px 0 0 24px; border-top: 1px solid var(--hairline); font-size: 16px; line-height: 1.5; color: var(--umber); }
-  .plan-gets li::before { content: ""; position: absolute; left: 2px; top: 20px; width: 11px; height: 11px;
-    background: linear-gradient(45deg, transparent 41%, #C0944A 41% 59%, transparent 59%), linear-gradient(-45deg, transparent 41%, #C0944A 41% 59%, transparent 59%); }
-  .plan-gets b { display: block; font-weight: 600; color: var(--ink); }
+  .plan-head .plan-gets { list-style: disc; padding: 0 0 0 1.2em; margin: 18px auto 0; max-width: 760px; columns: 2; column-gap: 48px; text-align: left; }
+  .plan-gets li { font-size: 16px; line-height: 1.5; color: var(--umber); margin: 0 0 8px; break-inside: avoid; }
+  .plan-gets li::marker { color: #C0944A; }
+  .plan-gets b { font-weight: 600; color: var(--ink); }
   .plan-head p.plan-after { margin-top: 18px; max-width: 760px; }
   .plan-head h2 .nw { white-space: nowrap; }
   .vsl-step > span { text-align: center; text-wrap: balance; }
@@ -2194,9 +2193,8 @@ hr {
   .results-next .results-cta .arrow { color: #C0944A; transition: transform .2s; }
   .results-next .results-cta:hover .arrow { transform: translateX(3px); }
   @media (max-width: 600px){
-    .plan-head .plan-gets { gap: 10px 16px; margin-top: 18px; }
-    .plan-gets li { padding: 10px 0 0 20px; font-size: 14.5px; }
-    .plan-gets li::before { top: 15px; width: 10px; height: 10px; }
+    .plan-head .plan-gets { column-gap: 28px; max-width: 330px; }
+    .plan-gets li { font-size: 15px; }
     .plan-gets li span { display: none; }
   }
   .mbar { display: none; }
