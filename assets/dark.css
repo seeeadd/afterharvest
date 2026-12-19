@@ -51,6 +51,5 @@ h1.headline .hword { background-image: linear-gradient(100deg, #E6DECD 0%, #E6DE
 /* small inks that were set by hand */
 .vsl-step, .plan .icp, .plan-book-head { color: var(--umber); }
 .icp .step-n, .vsl-step .step-n, .plan-book-head .step-n { color: #D99367; }
-.results .results-head h2 em { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 10' preserveAspectRatio='none'%3E%3Cpath fill='%23EFE9DD' d='M1 7.200C30 4.700 74 3 118 3.100c30 .1 56 1.100 81 2.900-27-.6-52-1-81-.9C76 5.200 34 6.300 1 7.200Z'/%3E%3C/svg%3E"); }
 .results .results-next .result-num { background-image: linear-gradient(90deg, #EFE9DD 34%, #D99367 66%, #E2B25A 100%); }
 .result-shot, .result-cutout, .result-scene { filter: brightness(0.94); }

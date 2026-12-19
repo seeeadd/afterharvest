@@ -1955,6 +1955,20 @@ hr {
   .results-stars svg:nth-child(2) { transform: translateY(1px) rotate(-6deg); }
   .results-stars svg:nth-child(4) { transform: translateY(1px) rotate(6deg); }
   .results-stars svg:nth-child(5) { transform: translateY(4px) rotate(12deg); }
+  /* stars: gold gradient, a soft glow, and a glint that runs across them */
+  .results-stars svg { width: 15px; height: 15px; fill: url(#starGold); stroke: #C89B4B; stroke-width: 0.9; overflow: visible;
+    filter: drop-shadow(0 0 2px rgba(214,164,79,.35)); animation: starGlow 4.8s ease-in-out infinite; }
+  .results-stars svg path { transform-box: fill-box; transform-origin: center; animation: starPop 4.8s ease-in-out infinite; }
+  .results-stars svg:nth-child(2), .results-stars svg:nth-child(2) path { animation-delay: .14s; }
+  .results-stars svg:nth-child(3), .results-stars svg:nth-child(3) path { animation-delay: .28s; }
+  .results-stars svg:nth-child(4), .results-stars svg:nth-child(4) path { animation-delay: .42s; }
+  .results-stars svg:nth-child(5), .results-stars svg:nth-child(5) path { animation-delay: .56s; }
+  @keyframes starGlow {
+    0%, 22%, 100% { filter: drop-shadow(0 0 2px rgba(214,164,79,.35)); }
+    9% { filter: brightness(1.28) drop-shadow(0 0 3px rgba(255,214,130,.95)) drop-shadow(0 0 9px rgba(240,186,92,.6)); }
+  }
+  @keyframes starPop { 0%, 22%, 100% { transform: scale(1); } 9% { transform: scale(1.16); } }
+  @media (prefers-reduced-motion: reduce) { .results-stars svg, .results-stars svg path { animation: none; } }
   /* a thin pen stroke in place of the flat bar */
   .results .results-head h2 em { border-bottom: 0; padding-bottom: 7px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 10' preserveAspectRatio='none'%3E%3Cpath fill='%23262119' d='M1 7.200C30 4.700 74 3 118 3.100c30 .1 56 1.100 81 2.900-27-.6-52-1-81-.9C76 5.200 34 6.300 1 7.200Z'/%3E%3C/svg%3E") center bottom / 100% 10px no-repeat; }
   .results-strip { --edge: max(40px, calc(50% - 500px)); display: flex; overflow-x: auto; overflow-y: hidden; padding: 24px var(--edge); scroll-padding-inline: var(--edge); scroll-snap-type: x proximity; overscroll-behavior-x: contain; scrollbar-width: none; cursor: grab; }
@@ -2180,6 +2194,13 @@ hr {
   .plan-book .plan-book-alt { margin-top: -10px; font-size: 15.5px; }
   .plan-book-alt b { font-weight: 600; color: var(--ink); }
   .plan-head h2 .nw { white-space: nowrap; }
+  /* one clean underline for both headings: the hero's hand-drawn rust line */
+  .plan-head h2 em, .results .results-head h2 em { position: relative; white-space: nowrap; border-bottom: 0 !important; padding-bottom: 0 !important; background: none !important; }
+  .plan-head h2 em::after, .results .results-head h2 em::after { content: ""; position: absolute; left: -2%; right: -2%; bottom: -0.1em; height: 0.2em; pointer-events: none;
+    background: currentColor;
+    -webkit-mask: no-repeat center/100% 100% url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 10' preserveAspectRatio='none'><path d='M2,6 C60,2 110,9 150,5 C195,1 250,8 298,4' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'/></svg>");
+            mask: no-repeat center/100% 100% url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 10' preserveAspectRatio='none'><path d='M2,6 C60,2 110,9 150,5 C195,1 250,8 298,4' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'/></svg>"); }
+  .plan-head:not(.results-head) h2 em::after { bottom: -0.24em; }
   .vsl-step > span { text-align: center; text-wrap: balance; }
   /* three small arrows under Step 01, pointing at the video; each lights up in turn */
   .hero .vsl-step { flex-direction: column; gap: 4px; }
@@ -2260,7 +2281,7 @@ hr {
           <div class="cats"><span class="cg">Courses <em>·</em> Cohorts <em>·</em> Memberships</span><em class="cg-dot">·</em><span class="cg">Communities <em>·</em> Summits</span></div>
         </div>
         <h1 class="headline">Learn How Our Clients Got <br class="wide">Their Biggest Revenue Months With<br><span class="hword">3-Day Virtual Events</span></h1>
-        <p class="sub">We plan, build and run your 3-day live event, from the first email to the last sale. You show up and teach. It’s $0 upfront, with a revenue floor in writing before we start.<span class="sub-more"> The exact plan, our entire offer, and our two guarantees are all in the video below.</span></p>
+        <p class="sub">We plan, build and run your 3-day live event or challenge, from the first email to the last sale. You show up and teach. It’s $0 upfront, with a revenue floor in writing before we start.<span class="sub-more"> The exact plan, our entire offer, and our two guarantees are all in the video below.</span></p>
       </div>
 
       <!-- ============ 16:9 VIDEO EMBED SLOT ============
@@ -2336,7 +2357,7 @@ hr {
   <section class="results" id="case-studies" aria-labelledby="case-studies-title">
     <div class="wrap">
       <div class="plan-head results-head">
-        <div class="results-stars" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10.0 1.2L12.5 6.9L18.7 7.6L14.1 11.7L15.4 17.8L10.0 14.7L4.6 17.8L5.9 11.7L1.3 7.6L7.5 6.9Z"/></svg><svg viewBox="0 0 20 20"><path d="M10.0 1.2L12.5 6.9L18.7 7.6L14.1 11.7L15.4 17.8L10.0 14.7L4.6 17.8L5.9 11.7L1.3 7.6L7.5 6.9Z"/></svg><svg viewBox="0 0 20 20"><path d="M10.0 1.2L12.5 6.9L18.7 7.6L14.1 11.7L15.4 17.8L10.0 14.7L4.6 17.8L5.9 11.7L1.3 7.6L7.5 6.9Z"/></svg><svg viewBox="0 0 20 20"><path d="M10.0 1.2L12.5 6.9L18.7 7.6L14.1 11.7L15.4 17.8L10.0 14.7L4.6 17.8L5.9 11.7L1.3 7.6L7.5 6.9Z"/></svg><svg viewBox="0 0 20 20"><path d="M10.0 1.2L12.5 6.9L18.7 7.6L14.1 11.7L15.4 17.8L10.0 14.7L4.6 17.8L5.9 11.7L1.3 7.6L7.5 6.9Z"/></svg></div>
+        <div class="results-stars" aria-hidden="true"><svg viewBox="0 0 20 20"><defs><linearGradient id="starGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7DC98"/><stop offset=".48" stop-color="#D6A44F"/><stop offset="1" stop-color="#A0702E"/></linearGradient></defs><path d="M10.0 1.2L12.5 6.9L18.7 7.6L14.1 11.7L15.4 17.8L10.0 14.7L4.6 17.8L5.9 11.7L1.3 7.6L7.5 6.9Z"/></svg><svg viewBox="0 0 20 20"><path d="M10.0 1.2L12.5 6.9L18.7 7.6L14.1 11.7L15.4 17.8L10.0 14.7L4.6 17.8L5.9 11.7L1.3 7.6L7.5 6.9Z"/></svg><svg viewBox="0 0 20 20"><path d="M10.0 1.2L12.5 6.9L18.7 7.6L14.1 11.7L15.4 17.8L10.0 14.7L4.6 17.8L5.9 11.7L1.3 7.6L7.5 6.9Z"/></svg><svg viewBox="0 0 20 20"><path d="M10.0 1.2L12.5 6.9L18.7 7.6L14.1 11.7L15.4 17.8L10.0 14.7L4.6 17.8L5.9 11.7L1.3 7.6L7.5 6.9Z"/></svg><svg viewBox="0 0 20 20"><path d="M10.0 1.2L12.5 6.9L18.7 7.6L14.1 11.7L15.4 17.8L10.0 14.7L4.6 17.8L5.9 11.7L1.3 7.6L7.5 6.9Z"/></svg></div>
         <div class="icp">Client highlights</div>
         <h2 id="case-studies-title">The <em>launch team</em> behind top creators and companies across industries</h2>
       </div>
