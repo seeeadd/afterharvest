@@ -2179,23 +2179,25 @@ hr {
   #case-studies-title { max-width: 19em; margin-left: auto; margin-right: auto; text-wrap: balance; }
   .plan-book .plan-book-alt { margin-top: -10px; font-size: 15.5px; }
   .plan-book-alt b { font-weight: 600; color: var(--ink); }
-  /* plan: what the free plan shows, two columns */
-  .plan-head .plan-gets { list-style: disc; padding: 0 0 0 1.2em; margin: 18px auto 0; max-width: 760px; columns: 2; column-gap: 48px; text-align: left; }
-  .plan-gets li { font-size: 16px; line-height: 1.5; color: var(--umber); margin: 0 0 8px; break-inside: avoid; }
-  .plan-gets li::marker { color: #C0944A; }
-  .plan-gets b { font-weight: 600; color: var(--ink); }
-  .plan-head p.plan-after { margin-top: 18px; max-width: 760px; }
   .plan-head h2 .nw { white-space: nowrap; }
   .vsl-step > span { text-align: center; text-wrap: balance; }
+  /* three small arrows under Step 01, pointing at the video; each lights up in turn */
+  .hero .vsl-step { flex-direction: column; gap: 4px; }
+  .vsl-arrows { display: flex; flex-direction: column; align-items: center; }
+  .vsl-arrows i { display: block; width: 9px; height: 9px; margin-top: -3px; border-right: 2px solid #A9834A; border-bottom: 2px solid #A9834A; transform: rotate(45deg); opacity: .25; animation: vslArrow 1.8s ease-in-out infinite; }
+  .vsl-arrows i:nth-child(2) { animation-delay: .2s; }
+  .vsl-arrows i:nth-child(3) { animation-delay: .4s; }
+  @keyframes vslArrow {
+    0%, 70%, 100% { opacity: .25; border-color: #A9834A; filter: none; }
+    30% { opacity: 1; border-color: #E2B15E; filter: drop-shadow(0 0 3px rgba(240,190,100,.9)) drop-shadow(0 0 7px rgba(240,190,100,.55)); }
+  }
+  @media (prefers-reduced-motion: reduce) { .vsl-arrows i { animation: none; opacity: .6; } }
   .results-next .results-cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; font-family: var(--font-sans); font-size: 17px; font-weight: 600; color: var(--ink); text-decoration: none; }
   .results-next .results-cta .u { text-decoration: underline; text-decoration-color: var(--hairline); text-underline-offset: 5px; }
   .results-next .results-cta:hover .u { text-decoration-color: currentColor; }
   .results-next .results-cta .arrow { color: #C0944A; transition: transform .2s; }
   .results-next .results-cta:hover .arrow { transform: translateX(3px); }
   @media (max-width: 600px){
-    .plan-head .plan-gets { column-gap: 28px; max-width: 330px; }
-    .plan-gets li { font-size: 15px; }
-    .plan-gets li span { display: none; }
   }
   .mbar { display: none; }
   @media (max-width: 900px){
@@ -2267,6 +2269,7 @@ hr {
            (or keep the branded poster and set data-vsl-src on .vsl to a direct video file URL). -->
       <div class="vsl-step" aria-label="Step 1 of 3">
         <span><span class="step-n">Step 01</span> &middot; Give me 12 minutes. I’ll show you how we’d run yours.</span>
+        <span class="vsl-arrows" aria-hidden="true"><i></i><i></i><i></i></span>
       </div>
       <div class="vsl" id="watch" data-vsl-src="">
         <div class="vsl-frame">
@@ -2441,14 +2444,7 @@ hr {
         <div class="plan-head">
           <div class="icp" aria-label="Step 2 of 3"><span><span class="step-n">Step 02</span> &middot; Get your free launch plan</span></div>
           <h2>Want a free <span class="nw">3-day</span> live event <em>plan</em>?</h2>
-          <p>Wondering if a 3-day event would work for your offer specifically? We’ll make you a plan built around your own offer, numbers, and audience.</p>
-          <ul class="plan-gets">
-            <li><b>What we’d run.</b> <span>The event topic we’d pick, and why people would sign up.</span></li>
-            <li><b>What you’d teach.</b> <span>All three days, and where your offer comes in.</span></li>
-            <li><b>What we’d expect.</b> <span>Projected sign-ups, attendance, sales and revenue.</span></li>
-            <li><b>What we’d do next.</b> <span>How we’d run your launch if we work together.</span></li>
-          </ul>
-          <p class="plan-after">Answer the questions below. Takes ~5 minutes, and <em>the AfterHarvest team will send you the plan in 24–48 hours</em>.</p>
+          <p>Wondering if a 3-day event would work for your offer specifically? We’ll make you a plan built around your own offer, numbers, and audience: the topic, all three days, and the numbers we’d expect. Answer the questions below. Takes ~5 minutes, and <em>the AfterHarvest team will send you the plan in 24–48 hours</em>.</p>
         </div>
         <!-- ===== PLAN FORM (own build, replaces Fillout) =====
              Screens + copy live in the SCREENS array in the script at the end of this file.
