@@ -1,4 +1,4 @@
-/* AfterHarvest dark mode. Loaded only when the device asks for dark
+/* Afterharvest dark mode. Loaded only when the device asks for dark
    (link media="(prefers-color-scheme: dark)"), so light mode is untouched.
    The page is linen at night: warm near-black paper, cream ink, the same gold. */
 :root {
